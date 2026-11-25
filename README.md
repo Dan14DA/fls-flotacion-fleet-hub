@@ -22,6 +22,55 @@ Prototipo de demostración, en un solo archivo HTML, para el control logístico,
 
 Equipos modelados: WEMCO II, mixedROW, aire forzado nextSTEP, columna, REFLUX, coarseAIR y atricionador WEMCO. Detalle de sensores y umbrales en [docs/sensores.md](docs/sensores.md).
 
+## Capturas
+
+Recorrido en el mismo orden que la barra superior de la app (modo oscuro; datos simulados). Para una demo guiada de 5 minutos, ver la [guía de uso](docs/guia-de-uso.md).
+
+### 1. Base Instalada Chile
+![Base Instalada Chile](docs/img/01-base-instalada.png)
+Los 100 equipos en 12 faenas: mapa de Chile con filtro por faena, KPIs por estado (normal, alerta preventiva, en mantención) y tabla con búsqueda, filtros y acceso directo a la simulación de desgaste.
+
+### 2. Bodegas y Repuestos
+![Inventario consolidado](docs/img/02-bodegas-inventario.png)
+**Inventario consolidado:** catálogo de repuestos con stock en pañol de la faena y en el CD Santiago, y tiempos de entrega.
+
+![Flujo de abastecimiento](docs/img/03-bodegas-flujo-abastecimiento.png)
+**Flujo de abastecimiento:** tablero Kanban «planta FLS → CD Santiago → pañol de la faena», con órdenes en tránsito, atrasadas y repuestos sin stock; permite despachar órdenes y recibirlas (suma las unidades al stock).
+
+### 3. Simulador Predict+
+![Simulador Predict+](docs/img/04-simulador-predict.png)
+Curva de desgaste y vida útil restante de un repuesto según abrasividad y carga, con el escenario de stock (pañol, CD Santiago o fábrica), la decisión automática y la bitácora IoT.
+
+### 4. Gemelo Digital
+![Gemelo digital](docs/img/05-gemelo-digital.png)
+Activo real y gemelo digital lado a lado, con condiciones de operación ajustables, escala de tiempo y una falla inyectada solo en el activo real (aquí, rodamiento de agitador).
+
+![Diagnóstico del gemelo](docs/img/06-gemelo-diagnostico.png)
+Diferencia entre lo medido y lo esperado por el gemelo: la salud baja, el estado pasa a «Crítico» y las curvas muestran la desviación frente al umbral de alarma.
+
+![Detalle Modelo 3D](docs/img/07-gemelo-detalle-modelo-3d.png)
+**Detalle Modelo 3D:** árbol de partes, despiece, corte, rayos X, sensores y lista de repuestos para mantención, con exportación a PNG, GLB y JSON.
+
+### 5. Dashboard Sensores
+![Dashboard de sensores](docs/img/08-dashboard-sensores.png)
+Vista global de los 100 equipos × 5 sensores: semáforo con conteo de alertas, tendencias en vivo, mapa de faenas con estado y filtros por faena, modelo y estado.
+
+![Detalle de un equipo](docs/img/09-dashboard-detalle-equipo.png)
+Al hacer clic en un equipo: valor real frente al esperado, umbrales y límite de cada sensor, falla activa, y accesos al gemelo digital y a la base instalada.
+
+### 6. Pronóstico
+![Pronóstico](docs/img/11-pronostico.png)
+Vida remanente con incertidumbre (Monte Carlo): percentiles P10/P50/P90, probabilidad de falla a 30, 60 y 90 días y fecha sugerida de pedido.
+
+### 7. Agenda de mantenciones
+![Agenda de mantenciones](docs/img/12-agenda-mantenciones.png)
+Calendario con la fecha sugerida de cambio del repuesto principal de cada equipo, priorizada por urgencia, con exportación a Excel y a calendario (.ics).
+
+### Modo claro
+![Dashboard en modo claro](docs/img/10-dashboard-modo-claro.png)
+![Base Instalada en modo claro](docs/img/13-base-instalada-modo-claro.png)
+El semáforo se distingue también en modo claro: los estados llevan símbolo (✓ ▲ ✖), además de color.
+
 ## Cómo ejecutarlo
 
 1. Abrir `index.html` en Chrome o Edge.
@@ -35,6 +84,8 @@ Hoy el archivo carga Tailwind, three.js, xlsx, Font Awesome y las fuentes de Goo
 index.html                       La aplicación completa
 netlify.toml                     Configuración de despliegue (y noindex)
 NOTICE.md                        Aviso: prototipo con datos simulados, marcas de terceros
+docs/guia-de-uso.md              Guía de uso: demo guiada de 5 minutos (EN: guia-de-uso.en.md)
+docs/img/                        Capturas de pantalla de la app
 docs/arquitectura.md             Arquitectura actual y objetivo (fase 2)
 docs/sensores.md                 Sensores, variables y umbrales por equipo
 docs/fase2-base-de-datos.sql     Esquema propuesto de la base de datos (Supabase/Postgres)

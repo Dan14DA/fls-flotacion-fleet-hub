@@ -1,5 +1,10 @@
 # Historial de versiones / Changelog
 
+## Documentación (sin cambios en la app)
+- Galería de capturas en los README (es/en) y `docs/img/`.
+- Guía de uso con demo guiada de 5 minutos: `docs/guia-de-uso.md` / `docs/guia-de-uso.en.md`.
+- Enlace a la demo en vivo en los README.
+
 ## v3.3
 - Base Instalada: iconos en las 4 tarjetas KPI (Total, Normal, Alerta Preventiva, En Mantención), con el mismo estilo que las de Bodegas.
 - Modo claro: advertencia dorada y alarma roja viva, bien diferenciadas en toda la app.

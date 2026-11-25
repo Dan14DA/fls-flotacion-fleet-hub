@@ -22,6 +22,55 @@ A single-file HTML demo prototype for logistics control, component selection and
 
 Modeled equipment: WEMCO II, mixedROW, nextSTEP forced-air, column, REFLUX, coarseAIR and WEMCO attrition scrubber. Sensor and threshold details are in [docs/sensores.md](docs/sensores.md).
 
+## Screenshots
+
+A walkthrough in the same order as the app's top bar (dark mode; simulated data). For a guided 5-minute demo, see the [usage guide](docs/guia-de-uso.en.md).
+
+### 1. Base Instalada Chile (installed base)
+![Installed base](docs/img/01-base-instalada.png)
+All 100 units across 12 mine sites: a map of Chile with site filter, KPIs by status (normal, preventive alert, under maintenance) and a table with search, filters and a shortcut to wear simulation.
+
+### 2. Bodegas y Repuestos (warehouses and spares)
+![Consolidated inventory](docs/img/02-bodegas-inventario.png)
+**Consolidated inventory:** spare-parts catalog with stock at the site store and the Santiago distribution center, and lead times.
+
+![Supply flow](docs/img/03-bodegas-flujo-abastecimiento.png)
+**Supply flow:** a Kanban board «FLS plant → Santiago DC → site store», with orders in transit, late orders and parts out of stock; orders can be dispatched and received (receiving adds the units to stock).
+
+### 3. Predict+ simulator
+![Predict+ simulator](docs/img/04-simulador-predict.png)
+Wear curve and remaining life of a spare part by abrasiveness and load, with the stock scenario (site store, Santiago DC or factory), the automatic decision and the IoT log.
+
+### 4. Digital Twin
+![Digital twin](docs/img/05-gemelo-digital.png)
+Real asset and digital twin side by side, with adjustable operating conditions, time scale and a fault injected only into the real asset (here, agitator bearing).
+
+![Twin diagnostics](docs/img/06-gemelo-diagnostico.png)
+Difference between what is measured and what the twin expects: health drops, status turns «Crítico» and the curves show the deviation against the alarm threshold.
+
+![3D model detail](docs/img/07-gemelo-detalle-modelo-3d.png)
+**Detalle Modelo 3D (3D model detail):** parts tree, exploded view, section cut, X-ray, sensors and a maintenance spare-parts list, with PNG, GLB and JSON export.
+
+### 5. Sensor dashboard
+![Sensor dashboard](docs/img/08-dashboard-sensores.png)
+Global view of 100 units × 5 sensors: traffic-light status with alert counts, live trends, a site map with status, and filters by site, model and state.
+
+![Unit detail](docs/img/09-dashboard-detalle-equipo.png)
+Clicking a unit shows real vs expected value, thresholds and limit per sensor, the active fault, and links to the digital twin and the installed base.
+
+### 6. Forecast
+![Forecast](docs/img/11-pronostico.png)
+Remaining life with uncertainty (Monte Carlo): P10/P50/P90 percentiles, failure probability at 30, 60 and 90 days, and the suggested order date.
+
+### 7. Maintenance schedule
+![Maintenance schedule](docs/img/12-agenda-mantenciones.png)
+Calendar with the suggested replacement date of each unit's main spare part, prioritized by urgency, with Excel and calendar (.ics) export.
+
+### Light mode
+![Dashboard in light mode](docs/img/10-dashboard-modo-claro.png)
+![Installed base in light mode](docs/img/13-base-instalada-modo-claro.png)
+The traffic light stays readable in light mode: states carry a symbol (✓ ▲ ✖) in addition to color.
+
 ## How to run it
 
 1. Open `index.html` in Chrome or Edge.
@@ -35,6 +84,8 @@ Today the file loads Tailwind, three.js, xlsx, Font Awesome and Google Fonts fro
 index.html                       The whole application
 netlify.toml                     Deployment config (and noindex)
 NOTICE.md                        Notice: simulated-data prototype, third-party trademarks
+docs/guia-de-uso.en.md           Usage guide: guided 5-minute demo (ES: guia-de-uso.md)
+docs/img/                        App screenshots
 docs/arquitectura.md             Current and target (phase 2) architecture
 docs/sensores.md                 Sensors, variables and thresholds per equipment
 docs/fase2-base-de-datos.sql     Proposed database schema (Supabase/Postgres)
