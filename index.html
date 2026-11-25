@@ -3139,7 +3139,7 @@ html:not(.dark) .border-rose-500\/30,html:not(.dark) .border-rose-500\/40{border
         function twLoop(t) {
             if (!twVW.length || !twActive) { twVRun = false; return; }
             requestAnimationFrame(twLoop);
-            const dt = Math.min(.05, (t - twVLast) / 1000); twVLast = t;
+            const dt = Math.max(0, Math.min(.05, (t - twVLast) / 1000)); twVLast = t;
             twVW.forEach(v => {
                 const w = v.el.clientWidth, hh = v.el.clientHeight;
                 if (v.cv.width !== Math.floor(w * v.rd.getPixelRatio()) || v.cv.height !== Math.floor(hh * v.rd.getPixelRatio())) { v.rd.setSize(w, hh, false); v.cam.aspect = w / hh; v.cam.updateProjectionMatrix(); }

@@ -1,5 +1,8 @@
 # Historial de versiones / Changelog
 
+## v3.4
+- Gemelo Digital: corrige un error intermitente de consola («Cannot read properties of undefined (reading 'map')») en el primer cuadro de la animación 3D, cuando el tiempo entre cuadros salía negativo. Ahora se limita a ≥ 0 (`twLoop`). Sin otros cambios en la app.
+
 ## Documentación (sin cambios en la app)
 - Galería de capturas en los README (es/en) y `docs/img/`.
 - Guía de uso con demo guiada de 5 minutos: `docs/guia-de-uso.md` / `docs/guia-de-uso.en.md`.
