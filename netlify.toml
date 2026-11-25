@@ -1,0 +1,11 @@
+# Sitio estático: sin comando de build; se publica la raíz del repositorio.
+[build]
+  publish = "."
+
+# Es una demo con datos simulados: que los buscadores no la indexen.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
