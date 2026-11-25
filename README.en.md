@@ -2,6 +2,8 @@
 
 > 🇨🇱 [Versión en español](README.md)
 
+🔗 **Live demo:** [https://fls-flotacion.netlify.app/](https://fls-flotacion.netlify.app/) · restricted use: share only with intended recipients; all data is simulated.
+
 A single-file HTML demo prototype for logistics control, component selection and installed-base monitoring of mineral flotation equipment in Chile. It includes digital twins for 7 equipment types and a global sensor dashboard.
 
 > **Important:** all data is **simulated**, and thresholds, formulas, costs and maintenance intervals are **prototype estimates**. They are not calibrated with real plant data. See [NOTICE.md](NOTICE.md).
