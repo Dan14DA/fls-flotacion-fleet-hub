@@ -1,0 +1,14 @@
+table SimAbrasion
+	lineageTag: f0b2bbab-66f5-0d69-1619-a215cb9220df
+
+	column Abrasividad
+		dataType: int64
+		formatString: 0"%"
+		lineageTag: 53b3d383-c557-ad1d-2a8f-e61dcaae4a21
+		summarizeBy: none
+		sourceColumn: [Abrasividad]
+
+	partition SimAbrasion = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(80, 220, 10), "Abrasividad", [Value])
+

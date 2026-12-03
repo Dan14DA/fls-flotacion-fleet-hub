@@ -78,6 +78,17 @@ El semáforo se distingue también en modo claro: los estados llevan símbolo (�
 
 Hoy el archivo carga Tailwind, three.js, xlsx, Font Awesome y las fuentes de Google desde internet. Ver la hoja de ruta.
 
+## Fase 2: informe en Power BI
+
+La misma aplicación llevada a un informe de **Power BI Desktop**: 9 hojas, dos visuales propios (flota interactiva y gemelo digital 3D), seguimiento de un equipo entre hojas y contrato de servicio por faena. Usa los mismos datos simulados y las mismas fórmulas. Está en la carpeta [`powerbi/`](powerbi/README.md), con sus manuales:
+
+| Manual | Leer | Descargar |
+| --- | --- | --- |
+| Manual de usuario | [Markdown](powerbi/docs/manual-de-usuario.md) | [PDF](powerbi/docs/manual-de-usuario.pdf) |
+| Manual de desarrollador | [Markdown](powerbi/docs/manual-de-desarrollador.md) | [PDF](powerbi/docs/manual-de-desarrollador.pdf) |
+
+Para abrirlo: `powerbi/FLS-Flotacion.pbip` con Power BI Desktop. Esta carpeta no se publica en la demo de Netlify.
+
 ## Estructura del repositorio
 
 ```
@@ -86,18 +97,20 @@ netlify.toml                     Configuración de despliegue (y noindex)
 NOTICE.md                        Aviso: prototipo con datos simulados, marcas de terceros
 docs/guia-de-uso.md              Guía de uso: demo guiada de 5 minutos (EN: guia-de-uso.en.md)
 docs/img/                        Capturas de pantalla de la app
-docs/arquitectura.md             Arquitectura actual y objetivo (fase 2)
+docs/arquitectura.md             Arquitectura actual y objetivo (fase 3)
 docs/sensores.md                 Sensores, variables y umbrales por equipo
 docs/fase2-base-de-datos.sql     Esquema propuesto de la base de datos (Supabase/Postgres)
 docs/CHANGELOG.md                Historial de versiones
+powerbi/                         Fase 2: informe en Power BI, con sus manuales (Markdown y PDF)
 ```
 
 ## Hoja de ruta
 
 - [x] **Fase 1.** Aplicación con datos simulados en el navegador: base instalada, bodegas, gemelos digitales 3D, pronóstico, agenda y dashboard de sensores.
+- [x] **Fase 2. Informe en Power BI** con los mismos datos simulados y fórmulas, seguimiento de equipo entre hojas y manuales de usuario y desarrollador: ver [powerbi/](powerbi/README.md).
 - [ ] **Recursos locales.** Incluir en el repositorio las librerías (three.js, xlsx, Font Awesome, fuentes) y compilar Tailwind, para que funcione sin internet.
 - [ ] **Capa de datos.** Separar la simulación del dashboard en un «proveedor de datos» intercambiable.
-- [ ] **Fase 2, solo si se aprueba pasar a producción.** Base de datos en Supabase con las tablas de [docs/fase2-base-de-datos.sql](docs/fase2-base-de-datos.sql), simulador de sensores (Colab o tarea programada) que escribe en ella, y el HTML leyendo desde la API.
+- [ ] **Fase 3, solo si se aprueba pasar a producción.** Base de datos en Supabase con las tablas de [docs/fase2-base-de-datos.sql](docs/fase2-base-de-datos.sql), simulador de sensores (Colab o tarea programada) que escribe en ella, y el HTML leyendo desde la API.
 - [ ] **Calibración con datos reales** de una planta: etiquetas de sensores, frecuencia de lectura, calidad de dato y validación con ingeniería de proceso.
 
 ## Autor

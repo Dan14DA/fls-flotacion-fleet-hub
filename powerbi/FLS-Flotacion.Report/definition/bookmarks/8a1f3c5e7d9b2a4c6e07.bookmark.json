@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Vista flujo",
+  "name": "8a1f3c5e7d9b2a4c6e07",
+  "options": {
+    "targetVisualNames": [
+      "9c1d0e2f4a6b8c0d1e21",
+      "9c1d0e2f4a6b8c0d1e22",
+      "9c1d0e2f4a6b8c0d1e23",
+      "9c1d0e2f4a6b8c0d1e24",
+      "9c1d0e2f4a6b8c0d1e31",
+      "9c1d0e2f4a6b8c0d1e32",
+      "9c1d0e2f4a6b8c0d1e25",
+      "9c1d0e2f4a6b8c0d1e26",
+      "9c1d0e2f4a6b8c0d1e27",
+      "9c1d0e2f4a6b8c0d1e28",
+      "9c1d0e2f4a6b8c0d1e29",
+      "9c1d0e2f4a6b8c0d1e2a",
+      "9c1d0e2f4a6b8c0d1e2d"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "2996dd1df0a09850594e",
+    "sections": {
+      "2996dd1df0a09850594e": {
+        "visualContainers": {
+          "9c1d0e2f4a6b8c0d1e21": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "9c1d0e2f4a6b8c0d1e22": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "9c1d0e2f4a6b8c0d1e23": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "9c1d0e2f4a6b8c0d1e24": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "9c1d0e2f4a6b8c0d1e31": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "9c1d0e2f4a6b8c0d1e32": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "9c1d0e2f4a6b8c0d1e25": {
+            "singleVisual": {}
+          },
+          "9c1d0e2f4a6b8c0d1e26": {
+            "singleVisual": {}
+          },
+          "9c1d0e2f4a6b8c0d1e27": {
+            "singleVisual": {}
+          },
+          "9c1d0e2f4a6b8c0d1e28": {
+            "singleVisual": {}
+          },
+          "9c1d0e2f4a6b8c0d1e29": {
+            "singleVisual": {}
+          },
+          "9c1d0e2f4a6b8c0d1e2a": {
+            "singleVisual": {}
+          },
+          "9c1d0e2f4a6b8c0d1e2d": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

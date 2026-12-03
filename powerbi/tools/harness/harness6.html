@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>harness6</title><link rel="stylesheet" href="gem.css">
+<style>body{margin:0;background:#1e293b}#v{width:1868px;height:3605px;position:relative}</style></head><body><div id="v"></div>
+<script>window.powerbi={visuals:{plugins:{}}};</script><script src="gem.js"></script>
+<script>
+// hoja Gemelo Digital. up('tag|faena|tr|clave') simula un equipo en seguimiento
+window.D=[];const ALM={};window.MODO=new URLSearchParams(location.search).get('modo');const host={storageV2Service:{set:async(k,d)=>{ALM[k]=d},get:async k=>window.PRE||ALM[k]},downloadService:{exportVisualsContentExtended:async(c,n,t)=>{D.push({n,t,c});return{downloadCompleted:true}}}};
+const v=powerbi.visuals.plugins.gemeloDigital4C1D7A90E2B84F6FA35D0C9B71E8F246.create({element:document.getElementById('v'),host});
+window.up=(seg,tema)=>v.update({dataViews:[{metadata:{columns:[],objects:MODO?{vista:{modo:MODO}}:undefined},table:{columns:[{roles:{seg:true}},{roles:{tema:true}}],rows:[[seg||'-',tema||'oscuro']]}}],viewport:{},type:2});
+window.vis=v;up('FLS-CL-008|Los Bronces|15|wemco_ii');window.listo=true;
+</script></body></html>

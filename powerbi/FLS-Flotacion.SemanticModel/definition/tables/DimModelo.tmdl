@@ -1,0 +1,22 @@
+table DimModelo
+	lineageTag: 980f0141-932b-4b7a-9552-8cc50939c91c
+
+	column Modelo
+		dataType: string
+		lineageTag: ea41eddb-fd01-4b31-93db-4eed29bb8194
+		sourceColumn: Modelo
+
+	column Equipo_Key
+		dataType: string
+		lineageTag: 5861990d-bfb4-422b-8ac7-8dff3e6ac5c1
+		sourceColumn: Equipo_Key
+
+	column ParteTipica
+		dataType: string
+		lineageTag: fd82a003-612a-48f1-bc61-c41451f5614f
+		sourceColumn: ParteTipica
+
+	partition DimModelo = m
+		mode: import
+		source = let Origen = #table( type table [Modelo = text, Equipo_Key = text, ParteTipica = text], { {"Celda REFLUX™ RFC-600", "reflux", "Módulos Lamelares Reflux"}, {"WEMCO II 1500 Flotation", "wemco_ii", "Rotor Estrella Hybrid"}, {"mixedROW 600 Flotation System", "mixed_row", "Rotor nextSTEP™"}, {"Forced-Air Cell 300m³", "forced_air", "Anillo Difusor de Aire"}, {"FLS Column Flotation 4.5m", "column_flotation", "Sparger In-line Venturi"}, {"coarseAIR™ Cell 150m³", "coarseair", "Placa Deck Fluidizado"}, {"WEMCO Attrition Scrubber 56", "attrition_scrubber", "Impulsor Tri-Blade"} } ) in Origen
+

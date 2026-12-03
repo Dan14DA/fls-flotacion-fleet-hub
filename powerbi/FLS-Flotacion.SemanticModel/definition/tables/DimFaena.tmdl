@@ -1,0 +1,42 @@
+table DimFaena
+	lineageTag: 869f64d4-1f0d-4522-b75d-e059f08c08d1
+
+	column Faena
+		dataType: string
+		lineageTag: f40c7713-988c-44b5-83ab-05601933257d
+		sourceColumn: Faena
+
+	column Region
+		dataType: string
+		lineageTag: f8aa324f-f9af-4980-9ea1-2d3cb88f42a0
+		sourceColumn: Region
+
+	column Mineral
+		dataType: string
+		lineageTag: 26d0424b-c8d2-48c4-9833-f4b11d6e1cf5
+		sourceColumn: Mineral
+
+	column MapaX
+		dataType: double
+		lineageTag: 5e1dfd76-8d45-4852-8952-3561f32f04bd
+		sourceColumn: MapaX
+
+	column MapaY
+		dataType: double
+		lineageTag: 126f9d2e-2077-415b-a93c-b9b279ea2366
+		sourceColumn: MapaY
+
+	column MapaLado
+		dataType: string
+		lineageTag: 34b418ed-42eb-476e-951d-1a2ba3de94a5
+		sourceColumn: MapaLado
+
+	column MapaEtiquetaY
+		dataType: double
+		lineageTag: c7004d97-d36f-4d55-b1c8-2cb8c8d818e8
+		sourceColumn: MapaEtiquetaY
+
+	partition DimFaena = m
+		mode: import
+		source = let Origen = #table( type table [Faena = text, Region = text, Mineral = text, MapaX = number, MapaY = number, MapaLado = text, MapaEtiquetaY = number], { {"Escondida", "Antofagasta", "Cobre (Cu)", 213.2, 278.8, "R", 282}, {"Collahuasi", "Tarapacá", "Cobre (Cu)", 226.9, 147.2, "R", 147.2}, {"El Teniente", "O'Higgins", "Cobre (Cu)", 166.5, 671.6, "L", 671.6}, {"Chuquicamata", "Antofagasta", "Cobre (Cu)", 219.3, 199.2, "R", 196}, {"Los Pelambres", "Coquimbo", "Cobre (Cu)", 161.8, 576.8, "L", 576.8}, {"Candelaria", "Atacama", "Cobre (Cu)", 169.7, 408.4, "L", 408.4}, {"Spence", "Antofagasta", "Cobre (Cu)", 206.7, 220, "R", 232}, {"Centinela", "Antofagasta", "Cobre (Cu)", 212.1, 228, "R", 250}, {"Los Bronces", "Valparaíso", "Cobre (Cu)", 169.7, 634, "L", 634}, {"Salvador", "Atacama", "Molibdeno (Mo)", 193.1, 358, "L", 358}, {"Ministro Hales", "Antofagasta", "Molibdeno (Mo)", 218.2, 206.4, "R", 214}, {"Radomiro Tomic", "Antofagasta", "Oro (Au)", 220, 192, "R", 178} } ) in Origen
+

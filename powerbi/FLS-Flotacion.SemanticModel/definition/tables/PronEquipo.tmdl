@@ -1,0 +1,79 @@
+table PronEquipo
+	lineageTag: 05e41550-de73-d0ce-8002-cc97a0ec0bba
+
+	column EquipoId
+		dataType: int64
+		lineageTag: dc05e43a-44d3-7424-8726-eaedfb1d32fc
+		summarizeBy: none
+		sourceColumn: [EquipoId]
+
+	column Tag
+		dataType: string
+		lineageTag: f41ffa70-742c-22bc-5677-73fc7977da98
+		summarizeBy: none
+		sourceColumn: [Tag]
+
+	column Faena
+		dataType: string
+		lineageTag: 0ed9e8cc-646d-69e9-32b3-eec12c55b24e
+		summarizeBy: none
+		sourceColumn: [Faena]
+
+	column Repuesto
+		dataType: string
+		lineageTag: 178bff48-2121-b4be-0e17-6bc280ea0eab
+		summarizeBy: none
+		sourceColumn: [Repuesto]
+
+	column SKU
+		dataType: string
+		lineageTag: 56fb1dc0-58c4-4f7a-e1d4-96b743ae7c03
+		summarizeBy: none
+		sourceColumn: [SKU]
+
+	column TRPct
+		dataType: int64
+		lineageTag: de8eb10d-6b0e-c9de-389c-0ceee79a846d
+		summarizeBy: none
+		sourceColumn: [TRPct]
+
+	column VidaBaseDias
+		dataType: int64
+		lineageTag: 8ee76f78-286e-a797-497e-76272a1c9d5e
+		summarizeBy: none
+		sourceColumn: [VidaBaseDias]
+
+	column LtPanol
+		dataType: int64
+		lineageTag: 51e1389a-f4fb-8baa-df49-60707659d1fa
+		summarizeBy: none
+		sourceColumn: [LtPanol]
+
+	column LtSantiago
+		dataType: int64
+		lineageTag: fb183539-9bf2-eb93-937f-87dd24139737
+		summarizeBy: none
+		sourceColumn: [LtSantiago]
+
+	column LtFabrica
+		dataType: int64
+		lineageTag: 9d249317-e5b1-aae4-def7-e1361af9a5f0
+		summarizeBy: none
+		sourceColumn: [LtFabrica]
+
+	column StockPanol
+		dataType: int64
+		lineageTag: 4c265436-9e36-34eb-cae1-4ca309c27fb6
+		summarizeBy: none
+		sourceColumn: [StockPanol]
+
+	column StockSantiago
+		dataType: int64
+		lineageTag: 5af35045-d137-c8f9-0cb2-6bc6881dbdad
+		summarizeBy: none
+		sourceColumn: [StockSantiago]
+
+	partition PronEquipo = calculated
+		mode: import
+		source = SELECTCOLUMNS(Flota, "EquipoId", Flota[EquipoId], "Tag", Flota[Tag], "Faena", Flota[Faena], "Repuesto", RELATED(DimRepuesto[Repuesto]), "SKU", RELATED(DimRepuesto[SKU]), "TRPct", Flota[TRPct], "VidaBaseDias", RELATED(DimRepuesto[VidaBaseDias]), "LtPanol", RELATED(DimRepuesto[LeadTimePanolDias]), "LtSantiago", RELATED(DimRepuesto[LeadTimeSantiagoDias]), "LtFabrica", RELATED(DimRepuesto[LeadTimeFabricaDias]), "StockPanol", LOOKUPVALUE(Bodega[StockPanol], Bodega[SKU], RELATED(DimRepuesto[SKU])), "StockSantiago", LOOKUPVALUE(Bodega[StockSantiago], Bodega[SKU], RELATED(DimRepuesto[SKU])))
+

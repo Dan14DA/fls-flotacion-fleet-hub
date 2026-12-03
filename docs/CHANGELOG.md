@@ -1,5 +1,10 @@
 # Historial de versiones / Changelog
 
+## Fase 2: informe en Power BI
+- Nueva carpeta `powerbi/`: informe de Power BI Desktop (PBIP) con las 7 pestañas de la app, carátula y detalle 3D, dos visuales propios y seguimiento de un equipo entre hojas.
+- Manuales de usuario y de desarrollador en Markdown y PDF (`powerbi/docs/`).
+- Netlify no publica la carpeta `powerbi/`.
+
 ## v3.4
 - Gemelo Digital: corrige un error intermitente de consola («Cannot read properties of undefined (reading 'map')») en el primer cuadro de la animación 3D, cuando el tiempo entre cuadros salía negativo. Ahora se limita a ≥ 0 (`twLoop`). Sin otros cambios en la app.
 

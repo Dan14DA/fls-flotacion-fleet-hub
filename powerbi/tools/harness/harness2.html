@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>harness2</title>
+<link rel="stylesheet" href="visual.css">
+<style>
+body{margin:0;background:#1a2034;font-family:Segoe UI,Arial;color:#ddd;width:1300px;height:340px;position:relative;overflow:hidden}
+.abs{position:absolute}
+iframe{border:0}
+#log{position:absolute;left:10px;top:320px;font:11px Consolas;white-space:pre;color:#9fe}
+</style></head><body>
+<!-- origen de la pagina: x=10,y=876 -> aqui (10,16) ; desplazamiento dy = -860 -->
+<iframe class="abs" src="panel.html" style="left:10px;top:16px;width:1260px;height:190px"></iframe>
+<iframe class="abs" src="avance.html" style="left:10px;top:216px;width:1260px;height:96px"></iframe>
+<div id="v" class="abs" style="left:24px;top:112px;width:1232px;height:188px"></div>
+<div id="log"></div>
+<script>window.powerbi={visuals:{plugins:{}}};window.__calls=[];</script>
+<script src="visual.js"></script>
+<script>
+try{
+const P=powerbi.visuals.plugins.flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A;
+const host={createSelectionManager:()=>({registerOnSelectCallback(){},select(){return Promise.resolve([])},clear(){return Promise.resolve()},getSelectionIds(){return[]},hasSelection(){return false}}),
+ createSelectionIdBuilder:()=>({withTable(){return this},withCategory(){return this},createSelectionId(){return{}}}),
+ applyJsonFilter:(f,o,p,a)=>{window.__calls.push(JSON.stringify({a,f:(f||[]).map?f.map(x=>x.target.column+'='+x.values[0]):f}));document.getElementById('log').textContent=window.__calls.slice(-6).join('\n')},
+ colorPalette:{},tooltipService:{show(){},hide(){}},eventService:{renderingStarted(){},renderingFinished(){},renderingFailed(){}},persistProperties(){},hostCapabilities:{}};
+const el=document.getElementById('v');const v=P.create({element:el,host});
+const mk=(tema,span)=>({metadata:{columns:[],objects:{vista:{modo:'simall'}}},table:{columns:[{displayName:'Tema Sim Span',queryName:'_Medidas.Tema Sim Span',roles:{total:true},type:{numeric:true}},{displayName:'Tema Texto',queryName:'_Medidas.Tema Texto',roles:{tema:true},type:{text:true}}],rows:[[span,tema]]}});
+window.setTema=(t)=>v.update({dataViews:[mk(t,158)],viewport:{width:1232,height:188},type:2,viewMode:1});
+window.setTema('oscuro');
+}catch(e){document.getElementById('log').textContent='ERR '+e+'\n'+(e.stack||'')}
+</script></body></html>

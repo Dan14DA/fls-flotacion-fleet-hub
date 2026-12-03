@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>harness11</title><link rel="stylesheet" href="visual.css"><style>body{margin:0;background:#1e293b}#s{position:absolute;left:0;top:60px;width:1868px;height:1110px}#l{position:absolute;left:700px;top:6px;width:460px;height:48px}</style></head><body><div id="l"></div><div id="s"></div>
+<script>window.powerbi={visuals:{plugins:{}}};</script><script src="visual.js"></script>
+<script>
+// Sensores + etiqueta de seguimiento (syncrt), con retardos. EQ = filtro sincronizado; FS = filtro breve del visual de sensores
+window.EQ = ''; window.FS = ''; window.LOG = []; const V = {};
+(async () => {
+  const snap = await (await fetch('/tools/data/sen_snapshot.json')).json(), fm = {}; snap.faenaMap.forEach(f => fm[f.name] = f); const tags = snap.units.map(u => u.pn);
+  const rs = ['tag', 'modelo', 'faena', 'region', 'componente', 'mineral', 'estado', 'tr', 'mapaX', 'mapaY', 'mapaLado', 'mapaEtiquetaY', 'snId', 'snEq', 'snLec', 'tema', 'seg'], base = [];
+  snap.units.forEach(u => u.sensors.forEach((s, i) => { const f = fm[u.faena]; base.push([u.pn, u.model, u.faena, u.region, u.component, u.mineral, u.status, u.tr, f.x, f.y, f.side, f.ly, u.id, [u.st, u.health, u.w, u.rul, u.h, u.f || '', u.sev, u.year, ''].join('~'), [i + 1, s.k, s.name, s.unit, s.dec, s.val, s.exp, s.state, s.warn, s.bad, s.lim || 0, s.hist.slice(-120).join(',')].join('~'), 'oscuro']); }));
+  const P = powerbi.visuals.plugins.flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A;
+  const upd = k => setTimeout(() => { const x = V[k]; if (!x) return; const jf = t => t ? [{ target: { table: 'Flota', column: 'Tag' }, values: [t] }] : [];
+    // etiqueta: no se filtra a si misma; sensores: ve el equipo por la medida (la etiqueta la filtra)
+    if (k === 'l') x.update({ viewport: {}, type: 2, jsonFilters: jf(EQ), dataViews: [{ metadata: { columns: [], objects: { vista: { modo: 'syncrt' } } }, table: { columns: [{ roles: { tag: true } }], rows: tags.filter(t => !FS || t === FS).map(t => [t]) } }] });
+    else x.update({ viewport: {}, type: 2, jsonFilters: jf(FS), dataViews: [{ metadata: { columns: [], objects: { vista: { modo: 'sensores' } } }, table: { columns: rs.map(r => ({ displayName: r, roles: { [r]: true } })), rows: base.map(r => [...r, EQ || '-']) } }] }); }, 60 + Math.random() * 240);
+  const set = (k, f, c) => { const g = [].concat(f)[0], v = c === 1 || !g ? '' : g.values[0]; LOG.push(k + '=' + (v || '-')); if (k === 'l') EQ = v; else FS = v; upd('l'); upd('s'); };
+  window.abre = () => { for (const k of ['l', 's']) { if (V[k]) V[k].destroy && V[k].destroy(); document.getElementById(k).replaceChildren(); V[k] = P.create({ element: document.getElementById(k), host: { createSelectionManager: () => ({}), applyJsonFilter: (f, a, b, c) => set(k, f, c) } }); upd(k); } };
+  window.esp = ms => new Promise(r => setTimeout(r, ms));
+  window.clic = t => [...document.querySelectorAll('.sd-card')].find(c => c.textContent.includes(t)).click();
+  window.est = () => [EQ || 'nadie', document.querySelectorAll('.sd-card').length + ' tarjetas', document.querySelector('#sd-dr').classList.contains('open') ? 'detalle ' + document.querySelector('#sd-dr h3').firstChild.textContent.trim() : 'cerrado', document.querySelector('#sd-jump').textContent, LOG.splice(0).join(' ')].join(' | ');
+  abre(); window.listo = true;
+})().catch(e => { window.listo = 'ERR ' + e.stack; });
+</script></body></html>

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3f6dcaef12016339e4cd",
+  "position": {
+    "x": 26,
+    "y": 136,
+    "z": 3,
+    "height": 894,
+    "width": 1874,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "gemeloDigital4C1D7A90E2B84F6FA35D0C9B71E8F246",
+    "query": {
+      "queryState": {
+        "seg": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tema Gem Equipo"
+                }
+              },
+              "queryRef": "_Medidas.Tema Gem Equipo",
+              "nativeQueryRef": "Tema Gem Equipo"
+            }
+          ]
+        },
+        "tema": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tema Texto Gem"
+                }
+              },
+              "queryRef": "_Medidas.Tema Texto Gem",
+              "nativeQueryRef": "Tema Texto Gem"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vista": [
+        {
+          "properties": {
+            "modo": {
+              "expr": {
+                "Literal": {
+                  "Value": "'detalle'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

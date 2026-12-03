@@ -1,0 +1,32 @@
+table ContratoFaena
+	lineageTag: 8789cbf9-4bf4-4fb0-9b45-acbb0a896c98
+
+	column Faena
+		dataType: string
+		lineageTag: a8831405-ff44-4ae8-b236-ece9cd36749d
+		sourceColumn: Faena
+
+	column ConContrato
+		dataType: boolean
+		lineageTag: 093c13d4-990a-45e0-bbb3-c18c5e85c0e7
+		sourceColumn: ConContrato
+
+	column Nivel
+		dataType: string
+		lineageTag: a330a81e-b691-4a2b-8ee4-0d12512cad2c
+		sourceColumn: Nivel
+
+	column VigenteHasta
+		dataType: dateTime
+		lineageTag: 7e5a9020-6084-4b2a-ac2b-a5aac98cf0c3
+		sourceColumn: VigenteHasta
+
+	column CumplimientoSLAPct
+		dataType: int64
+		lineageTag: add8ae76-9004-4404-9c5f-cb56ad782807
+		sourceColumn: CumplimientoSLAPct
+
+	partition ContratoFaena = m
+		mode: import
+		source = let Origen = Csv.Document(Text.ToBinary("Collahuasi;true;Platinum;2028-09-21;96#(lf)Radomiro Tomic;true;Gold;2028-04-24;96#(lf)Chuquicamata;true;Silver;2027-11-26;92#(lf)Ministro Hales;true;Gold;2028-01-25;93#(lf)Spence;true;Platinum;2029-06-18;96#(lf)Centinela;false;;;#(lf)Escondida;true;Gold;2029-03-20;94#(lf)Salvador;true;Silver;2027-09-27;90#(lf)Candelaria;false;;;#(lf)Los Pelambres;true;Gold;2029-06-18;94#(lf)Los Bronces;true;Silver;2028-10-21;93#(lf)El Teniente;true;Platinum;2027-11-26;96"), [Delimiter=";", Columns=5, Encoding=65001]), Tipos = Table.TransformColumnTypes(Table.RenameColumns(Origen, {{"Column1", "Faena"}, {"Column2", "ConContrato"}, {"Column3", "Nivel"}, {"Column4", "VigenteHasta"}, {"Column5", "CumplimientoSLAPct"}}), {{"Faena", type text}, {"ConContrato", type logical}, {"Nivel", type text}, {"VigenteHasta", type date}, {"CumplimientoSLAPct", Int64.Type}}, "en-US") in Tipos
+

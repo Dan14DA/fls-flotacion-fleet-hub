@@ -1,0 +1,69 @@
+{
+  "dataRoles": [
+    {
+      "displayName": "Equipo en seguimiento",
+      "name": "seg",
+      "kind": "Measure"
+    },
+    {
+      "displayName": "Tema",
+      "name": "tema",
+      "kind": "Measure"
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "conditions": [
+        {
+          "seg": {
+            "max": 1
+          },
+          "tema": {
+            "max": 1
+          }
+        }
+      ],
+      "table": {
+        "rows": {
+          "select": [
+            {
+              "for": {
+                "in": "seg"
+              }
+            },
+            {
+              "for": {
+                "in": "tema"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "objects": {
+    "vista": {
+      "displayName": "Vista",
+      "properties": {
+        "modo": {
+          "displayName": "Modo",
+          "type": {
+            "text": true
+          }
+        }
+      }
+    }
+  },
+  "privileges": [
+    {
+      "name": "ExportContent",
+      "essential": false
+    },
+    {
+      "name": "LocalStorage",
+      "essential": false
+    }
+  ],
+  "supportsLandingPage": false,
+  "supportsEmptyDataView": true
+}

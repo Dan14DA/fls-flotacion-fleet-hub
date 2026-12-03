@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>harness3</title>
+<link rel="stylesheet" href="visual.css">
+<style>
+body{margin:0;background:#1a2034;font-family:Segoe UI,Arial;color:#ddd;width:1920px;height:1290px;position:relative;overflow:hidden}
+#v{position:absolute;left:10px;top:130px;width:1900px;height:1140px}
+#log{position:absolute;left:10px;top:1274px;font:11px Consolas;color:#9fe}
+</style></head><body>
+<div id="v"></div><div id="log"></div>
+<script>window.powerbi={visuals:{plugins:{}}};</script>
+<script src="visual.js"></script>
+<script>
+(async()=>{ try{
+const snap=await (await fetch('/tools/data/sen_snapshot.json')).json(); const FA=await (await fetch('/tools/data/sen_faults.json')).json(); const cat=ek=>(FA[ek]||[]).map(f=>[f.key,f.name,Object.entries(f.fx).map(([k,v])=>k+'='+v).join(';'),f.desc].join('^')).join('||');
+const P=powerbi.visuals.plugins.flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A;
+const host={createSelectionManager:()=>({registerOnSelectCallback(){},select(){return Promise.resolve([])},clear(){return Promise.resolve()},getSelectionIds(){return[]},hasSelection(){return false}}),
+ createSelectionIdBuilder:()=>({withTable(){return this},withCategory(){return this},createSelectionId(){return{}}}),
+ applyJsonFilter(){},colorPalette:{},tooltipService:{show(){},hide(){}},eventService:{renderingStarted(){},renderingFinished(){},renderingFailed(){}},persistProperties(){},hostCapabilities:{}};
+const el=document.getElementById('v'); const v=P.create({element:el,host}); window.v=v;
+const fm={}; snap.faenaMap.forEach(f=>fm[f.name]=f);
+const roles=['tag','modelo','faena','region','componente','mineral','estado','tr','mapaX','mapaY','mapaLado','mapaEtiquetaY','snId','snEq','snLec','tema','seg']; window.SEG='-'; const rows=[]; snap.units.forEach(u=>u.sensors.forEach((s,i)=>{ const f=fm[u.faena]; const c=cat(u.eqKey); rows.push([u.pn,u.model,u.faena,u.region,u.component,u.mineral,u.status,u.tr,f.x,f.y,f.side,f.ly,u.id,[u.st,u.health,u.w,u.rul,u.h,u.f||'',u.sev,u.year,c].join('~'),[i+1,s.k,s.name,s.unit,s.dec,s.val,s.exp,s.state,s.warn,s.bad,s.lim||0,s.hist.slice(-120).join(',')].join('~'),'oscuro']); }));
+window.mkdv=(tema)=>({metadata:{columns:[],objects:{vista:{modo:'sensores'}}},table:{columns:roles.map(r=>({displayName:r,queryName:'t.'+r,roles:{[r]:true},type:{text:true}})),rows:rows.map(r=>{const c=r.slice();c[c.length-1]=tema;c.push(SEG);return c;})}});
+window.setTema=(t)=>v.update({dataViews:[mkdv(t)],viewport:{width:1900,height:1140},type:2,viewMode:1});
+window.setTema('oscuro');
+document.getElementById('log').textContent='ok rows='+rows.length;
+}catch(e){document.getElementById('log').textContent='ERR '+e+'\n'+(e.stack||'')}})();
+</script></body></html>

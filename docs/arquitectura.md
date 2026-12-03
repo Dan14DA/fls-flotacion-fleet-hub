@@ -20,7 +20,11 @@ Librerías cargadas desde internet: Tailwind (CDN), three.js r128, xlsx 0.18.5, 
 
 Cada vez que se carga la página se regeneran los datos aleatorios, así que las cifras cambian entre recargas.
 
-### Objetivo (fase 2, solo si se aprueba producción)
+### Fase 2: informe en Power BI
+
+Un proyecto de Power BI Desktop (PBIP) con los datos simulados guardados en el propio modelo y dos visuales propios. Detalle en el [manual de desarrollador](../powerbi/docs/manual-de-desarrollador.md).
+
+### Objetivo (fase 3, solo si se aprueba producción)
 
 ```
 Simulador de sensores (Python en Colab o tarea programada)   ← escribe con la llave de servicio
@@ -39,7 +43,7 @@ Decisiones de diseño:
 - **Colab no es continuo.** La sesión se corta por inactividad o tras varias horas. Sirve para cargar histórico y para demos cortas; para un flujo continuo conviene una tarea programada.
 - **Pausa por inactividad.** El plan gratuito de Supabase puede pausar proyectos sin uso. Verificar los límites vigentes antes de una demo.
 
-### Trabajo pendiente antes de la fase 2
+### Trabajo pendiente antes de la fase 3
 
 El dashboard de sensores calcula hoy sus datos dentro del mismo bloque de código (`build`, `evalU` y `tick`). Para leer desde la base hay que separar esa parte en un «proveedor de datos» con dos implementaciones, una simulada y otra que consulte la API. Las estructuras que usa el dashboard (equipo, lecturas reales, valores esperados) ya coinciden con las tablas propuestas.
 
@@ -63,7 +67,11 @@ Libraries loaded from the internet: Tailwind (CDN), three.js r128, xlsx 0.18.5, 
 
 Random data is regenerated on every page load, so figures change between reloads.
 
-### Target (phase 2, only if production is approved)
+### Phase 2: Power BI report
+
+A Power BI Desktop project (PBIP) with the simulated data stored in the model itself and two custom visuals. Details in the [developer manual](../powerbi/docs/manual-de-desarrollador.md) (in Spanish).
+
+### Target (phase 3, only if production is approved)
 
 ```
 Sensor simulator (Python on Colab or a scheduled job)   ← writes with the service key
@@ -82,6 +90,6 @@ Design decisions:
 - **Colab is not continuous.** The session ends after inactivity or several hours. It works for loading history and short demos; for a continuous flow, use a scheduled job.
 - **Inactivity pause.** Supabase's free plan may pause unused projects. Check current limits before a demo.
 
-### Pending work before phase 2
+### Pending work before phase 3
 
 The sensor dashboard currently computes its data inside the same code block (`build`, `evalU` and `tick`). To read from the database, that part must be split into a «data provider» with two implementations, one simulated and one querying the API. The structures the dashboard uses (unit, real readings, expected values) already match the proposed tables.

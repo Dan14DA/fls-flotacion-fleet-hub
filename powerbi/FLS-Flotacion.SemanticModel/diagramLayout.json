@@ -1,0 +1,656 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 760,
+            "y": 0
+          },
+          "nodeIndex": "DimModelo",
+          "nodeLineageTag": "980f0141-932b-4b7a-9552-8cc50939c91c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 220
+          },
+          "nodeIndex": "DimEquipo",
+          "nodeLineageTag": "342dd465-cddb-4e89-9573-ca4d06e245f9",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 220
+          },
+          "nodeIndex": "DimRepuesto",
+          "nodeLineageTag": "ad0c7eb7-fbf8-41c4-823a-634925832c69",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 760,
+            "y": 220
+          },
+          "nodeIndex": "Flota",
+          "nodeLineageTag": "62b6cd27-a3bf-4724-befb-f7749857c55a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1140,
+            "y": 220
+          },
+          "nodeIndex": "DimFaena",
+          "nodeLineageTag": "869f64d4-1f0d-4522-b75d-e059f08c08d1",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1520,
+            "y": 220
+          },
+          "nodeIndex": "ContratoFaena",
+          "nodeLineageTag": "8789cbf9-4bf4-4fb0-9b45-acbb0a896c98",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1900,
+            "y": 220
+          },
+          "nodeIndex": "DimSLA",
+          "nodeLineageTag": "4286737b-d93d-4b9f-9524-79c35de29975",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 600
+          },
+          "nodeIndex": "Bodega",
+          "nodeLineageTag": "db46b113-d30e-44d8-9f10-b04d18066176",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 600
+          },
+          "nodeIndex": "Transito",
+          "nodeLineageTag": "1b0350c1-7933-4b80-af7a-577899a9cf92",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 760,
+            "y": 600
+          },
+          "nodeIndex": "Agenda",
+          "nodeLineageTag": "c97c6a03-da13-6572-4708-14d69f226d67",
+          "size": {
+            "height": 344,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1140,
+            "y": 600
+          },
+          "nodeIndex": "SenEquipo",
+          "nodeLineageTag": "14a84509-2026-3bc2-039d-09d1558df45f",
+          "size": {
+            "height": 344,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1520,
+            "y": 600
+          },
+          "nodeIndex": "SenLectura",
+          "nodeLineageTag": "fca36379-26cb-35cd-e15d-e7508f4babe3",
+          "size": {
+            "height": 344,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 1040
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "6ec75973-9ed0-42c8-b1c4-3f7c35a60656",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 1040
+          },
+          "nodeIndex": "PronEquipo",
+          "nodeLineageTag": "05e41550-de73-d0ce-8002-cc97a0ec0bba",
+          "size": {
+            "height": 344,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 760,
+            "y": 1040
+          },
+          "nodeIndex": "SimEscenario",
+          "nodeLineageTag": "5cd9923f-7eb9-e108-6fd9-5eb857b203a8",
+          "size": {
+            "height": 80,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1140,
+            "y": 1040
+          },
+          "nodeIndex": "SimAvance",
+          "nodeLineageTag": "fd9761d6-998f-6378-a017-9de9205fc996",
+          "size": {
+            "height": 80,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 760,
+            "y": 1180
+          },
+          "nodeIndex": "SimCarga",
+          "nodeLineageTag": "bf9b3658-abd7-4d9d-b747-825e799e2456",
+          "size": {
+            "height": 80,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1140,
+            "y": 1180
+          },
+          "nodeIndex": "SimAbrasion",
+          "nodeLineageTag": "f0b2bbab-66f5-0d69-1619-a215cb9220df",
+          "size": {
+            "height": 80,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1520,
+            "y": 1040
+          },
+          "nodeIndex": "Tema",
+          "nodeLineageTag": "8f2b9891-50bb-4c0f-87aa-0b464b843074",
+          "size": {
+            "height": 80,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 380,
+            "y": 0
+          },
+          "nodeIndex": "DimModelo",
+          "nodeLineageTag": "980f0141-932b-4b7a-9552-8cc50939c91c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 220
+          },
+          "nodeIndex": "DimRepuesto",
+          "nodeLineageTag": "ad0c7eb7-fbf8-41c4-823a-634925832c69",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 220
+          },
+          "nodeIndex": "Flota",
+          "nodeLineageTag": "62b6cd27-a3bf-4724-befb-f7749857c55a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 760,
+            "y": 220
+          },
+          "nodeIndex": "DimFaena",
+          "nodeLineageTag": "869f64d4-1f0d-4522-b75d-e059f08c08d1",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1140,
+            "y": 220
+          },
+          "nodeIndex": "ContratoFaena",
+          "nodeLineageTag": "8789cbf9-4bf4-4fb0-9b45-acbb0a896c98",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1520,
+            "y": 220
+          },
+          "nodeIndex": "DimSLA",
+          "nodeLineageTag": "4286737b-d93d-4b9f-9524-79c35de29975",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "1 Flota y faenas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 2,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "DimEquipo",
+          "nodeLineageTag": "342dd465-cddb-4e89-9573-ca4d06e245f9",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 0
+          },
+          "nodeIndex": "DimRepuesto",
+          "nodeLineageTag": "ad0c7eb7-fbf8-41c4-823a-634925832c69",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 760,
+            "y": 0
+          },
+          "nodeIndex": "Flota",
+          "nodeLineageTag": "62b6cd27-a3bf-4724-befb-f7749857c55a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 380
+          },
+          "nodeIndex": "Bodega",
+          "nodeLineageTag": "db46b113-d30e-44d8-9f10-b04d18066176",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 380
+          },
+          "nodeIndex": "Transito",
+          "nodeLineageTag": "1b0350c1-7933-4b80-af7a-577899a9cf92",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "2 Repuestos y bodegas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 3,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "DimFaena",
+          "nodeLineageTag": "869f64d4-1f0d-4522-b75d-e059f08c08d1",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 0
+          },
+          "nodeIndex": "SenEquipo",
+          "nodeLineageTag": "14a84509-2026-3bc2-039d-09d1558df45f",
+          "size": {
+            "height": 344,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 760,
+            "y": 0
+          },
+          "nodeIndex": "SenLectura",
+          "nodeLineageTag": "fca36379-26cb-35cd-e15d-e7508f4babe3",
+          "size": {
+            "height": 344,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "3 Sensores",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 4,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "DimFaena",
+          "nodeLineageTag": "869f64d4-1f0d-4522-b75d-e059f08c08d1",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 0
+          },
+          "nodeIndex": "Flota",
+          "nodeLineageTag": "62b6cd27-a3bf-4724-befb-f7749857c55a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 760,
+            "y": 0
+          },
+          "nodeIndex": "Agenda",
+          "nodeLineageTag": "c97c6a03-da13-6572-4708-14d69f226d67",
+          "size": {
+            "height": 344,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1140,
+            "y": 0
+          },
+          "nodeIndex": "PronEquipo",
+          "nodeLineageTag": "05e41550-de73-d0ce-8002-cc97a0ec0bba",
+          "size": {
+            "height": 344,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "4 Agenda y pronóstico",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 5,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "SimEscenario",
+          "nodeLineageTag": "5cd9923f-7eb9-e108-6fd9-5eb857b203a8",
+          "size": {
+            "height": 80,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 0
+          },
+          "nodeIndex": "SimAvance",
+          "nodeLineageTag": "fd9761d6-998f-6378-a017-9de9205fc996",
+          "size": {
+            "height": 80,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 140
+          },
+          "nodeIndex": "SimCarga",
+          "nodeLineageTag": "bf9b3658-abd7-4d9d-b747-825e799e2456",
+          "size": {
+            "height": 80,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 140
+          },
+          "nodeIndex": "SimAbrasion",
+          "nodeLineageTag": "f0b2bbab-66f5-0d69-1619-a215cb9220df",
+          "size": {
+            "height": 80,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 760,
+            "y": 0
+          },
+          "nodeIndex": "Tema",
+          "nodeLineageTag": "8f2b9891-50bb-4c0f-87aa-0b464b843074",
+          "size": {
+            "height": 80,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1140,
+            "y": 0
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "6ec75973-9ed0-42c8-b1c4-3f7c35a60656",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "5 Simulador y apoyo",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

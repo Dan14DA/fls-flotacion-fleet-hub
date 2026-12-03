@@ -1,0 +1,27 @@
+table Bodega
+	lineageTag: db46b113-d30e-44d8-9f10-b04d18066176
+
+	column SKU
+		dataType: string
+		lineageTag: 28ab882f-57a1-4ba6-9f97-e1a1bd3f6864
+		sourceColumn: SKU
+
+	column StockPanol
+		dataType: int64
+		lineageTag: 08ec11f4-7829-4696-b2ca-3190a3a7d393
+		sourceColumn: StockPanol
+
+	column StockSantiago
+		dataType: int64
+		lineageTag: 19631931-12fa-4122-ba50-58b9bd56d91a
+		sourceColumn: StockSantiago
+
+	column EstadoStock = IF(Bodega[StockPanol] > 0, "Con stock en pañol", IF(Bodega[StockSantiago] > 0, "Sin stock en pañol", "Bajo pedido"))
+		dataType: string
+		lineageTag: b8617aef-d8b4-49c0-a04b-f715c81beb4a
+		summarizeBy: none
+
+	partition Bodega = m
+		mode: import
+		source = let Origen = #table( type table [SKU = text, StockPanol = Int64.Type, StockSantiago = Int64.Type], { {"SKU-FLS-001", 3, 10}, {"SKU-FLS-002", 1, 23}, {"SKU-FLS-003", 4, 8}, {"SKU-FLS-004", 8, 21}, {"SKU-FLS-005", 0, 5}, {"SKU-FLS-006", 1, 28}, {"SKU-FLS-007", 6, 0}, {"SKU-FLS-008", 7, 18}, {"SKU-FLS-009", 4, 7}, {"SKU-FLS-010", 0, 25}, {"SKU-FLS-011", 1, 26}, {"SKU-FLS-012", 6, 18}, {"SKU-FLS-013", 7, 18}, {"SKU-FLS-014", 1, 0}, {"SKU-FLS-015", 0, 5}, {"SKU-FLS-016", 1, 10}, {"SKU-FLS-017", 4, 13}, {"SKU-FLS-018", 6, 18}, {"SKU-FLS-019", 3, 19}, {"SKU-FLS-020", 0, 11}, {"SKU-FLS-021", 5, 0}, {"SKU-FLS-022", 3, 27}, {"SKU-FLS-023", 1, 9}, {"SKU-FLS-024", 8, 12}, {"SKU-FLS-025", 0, 15}, {"SKU-FLS-026", 4, 27}, {"SKU-FLS-027", 7, 16}, {"SKU-FLS-028", 6, 0}, {"SKU-FLS-029", 2, 11} } ) in Origen
+

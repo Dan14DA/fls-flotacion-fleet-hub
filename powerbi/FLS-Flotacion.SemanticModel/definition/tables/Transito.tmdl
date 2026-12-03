@@ -1,0 +1,47 @@
+table Transito
+	lineageTag: 1b0350c1-7933-4b80-af7a-577899a9cf92
+
+	column OC
+		dataType: string
+		lineageTag: 3e89288e-c9d9-4323-b8d5-9f2e7d195cf5
+		sourceColumn: OC
+
+	column SKU
+		dataType: string
+		lineageTag: 2a614201-37b7-4283-a62e-b19cfb350bfe
+		sourceColumn: SKU
+
+	column Cantidad
+		dataType: int64
+		lineageTag: 4ec500c4-e7e7-4f6d-9d02-b41c6f644e15
+		sourceColumn: Cantidad
+
+	column Flujo
+		dataType: string
+		lineageTag: 42cd86f2-0ae4-4015-a1ea-6e511ca2ef78
+		sourceColumn: Flujo
+
+	column Etapa
+		dataType: string
+		lineageTag: a5876eee-7a5e-4a71-8293-e7c98a3a16bf
+		sourceColumn: Etapa
+
+	column DiasDespacho
+		dataType: int64
+		lineageTag: 70b4e6f5-6d0e-4c16-b315-85c955670761
+		sourceColumn: DiasDespacho
+
+	column ETADias
+		dataType: int64
+		lineageTag: bbea10b9-277f-44d0-bd9d-a7b1147855e3
+		sourceColumn: ETADias
+
+	column Via
+		dataType: string
+		lineageTag: f33117f9-6da1-44dc-b521-775d54635fed
+		sourceColumn: Via
+
+	partition Transito = m
+		mode: import
+		source = let Origen = Csv.Document(Text.ToBinary("OC-450012;SKU-FLS-001;10;A;t1;0;16;Marítimo#(lf)OC-450013;SKU-FLS-001;3;B;t2;0;3;Terrestre#(lf)OC-450014;SKU-FLS-003;4;A;t1;0;24;Marítimo#(lf)OC-450015;SKU-FLS-005;5;B;t2;0;-4;Terrestre#(lf)OC-450016;SKU-FLS-006;2;B;t2;0;-1;Terrestre#(lf)OC-450017;SKU-FLS-007;4;A;t1;0;-2;Marítimo#(lf)OC-450018;SKU-FLS-007;4;B;cd;1;5;Terrestre#(lf)OC-450019;SKU-FLS-008;10;A;planta;35;57;Marítimo#(lf)OC-450020;SKU-FLS-009;3;B;t2;0;-2;Terrestre#(lf)OC-450021;SKU-FLS-010;4;A;t1;0;-3;Aéreo#(lf)OC-450022;SKU-FLS-010;3;B;t2;0;9;Terrestre#(lf)OC-450023;SKU-FLS-012;10;A;t1;0;9;Marítimo#(lf)OC-450024;SKU-FLS-012;5;B;t2;0;-4;Terrestre#(lf)OC-450025;SKU-FLS-013;3;B;cd;2;6;Terrestre#(lf)OC-450026;SKU-FLS-014;4;B;t2;0;1;Terrestre#(lf)OC-450027;SKU-FLS-017;3;B;t2;0;0;Terrestre#(lf)OC-450028;SKU-FLS-018;5;A;t1;0;6;Marítimo#(lf)OC-450029;SKU-FLS-018;5;B;t2;0;1;Terrestre#(lf)OC-450030;SKU-FLS-021;9;A;t1;0;18;Marítimo#(lf)OC-450031;SKU-FLS-022;6;A;planta;28;50;Marítimo#(lf)OC-450032;SKU-FLS-022;2;B;t2;0;1;Terrestre#(lf)OC-450033;SKU-FLS-024;2;B;t2;0;4;Terrestre#(lf)OC-450034;SKU-FLS-025;4;B;cd;2;6;Terrestre#(lf)OC-450035;SKU-FLS-026;4;B;t2;0;-2;Terrestre#(lf)OC-450036;SKU-FLS-027;6;A;planta;32;54;Aéreo#(lf)OC-450037;SKU-FLS-027;1;B;cd;2;6;Terrestre#(lf)OC-450038;SKU-FLS-028;9;A;planta;5;27;Marítimo#(lf)OC-450039;SKU-FLS-029;4;A;t1;0;-3;Marítimo"), [Delimiter=";", Columns=8, Encoding=65001]), Tipos = Table.TransformColumnTypes(Table.RenameColumns(Origen, {{"Column1", "OC"}, {"Column2", "SKU"}, {"Column3", "Cantidad"}, {"Column4", "Flujo"}, {"Column5", "Etapa"}, {"Column6", "DiasDespacho"}, {"Column7", "ETADias"}, {"Column8", "Via"}}), {{"OC", type text}, {"SKU", type text}, {"Cantidad", Int64.Type}, {"Flujo", type text}, {"Etapa", type text}, {"DiasDespacho", Int64.Type}, {"ETADias", Int64.Type}, {"Via", type text}}, "en-US") in Tipos
+

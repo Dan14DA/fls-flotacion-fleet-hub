@@ -1,0 +1,341 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6b26d9a7912280e18d60",
+  "position": {
+    "x": 10,
+    "y": 130,
+    "z": 3,
+    "height": 2930,
+    "width": 1900,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A",
+    "query": {
+      "queryState": {
+        "snId": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PronEquipo"
+                    }
+                  },
+                  "Property": "EquipoId"
+                }
+              },
+              "queryRef": "PronEquipo.EquipoId",
+              "nativeQueryRef": "EquipoId"
+            }
+          ]
+        },
+        "tag": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PronEquipo"
+                    }
+                  },
+                  "Property": "Tag"
+                }
+              },
+              "queryRef": "PronEquipo.Tag",
+              "nativeQueryRef": "Tag"
+            }
+          ]
+        },
+        "faena": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PronEquipo"
+                    }
+                  },
+                  "Property": "Faena"
+                }
+              },
+              "queryRef": "PronEquipo.Faena",
+              "nativeQueryRef": "Faena"
+            }
+          ]
+        },
+        "componente": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PronEquipo"
+                    }
+                  },
+                  "Property": "Repuesto"
+                }
+              },
+              "queryRef": "PronEquipo.Repuesto",
+              "nativeQueryRef": "Repuesto"
+            }
+          ]
+        },
+        "sku": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PronEquipo"
+                    }
+                  },
+                  "Property": "SKU"
+                }
+              },
+              "queryRef": "PronEquipo.SKU",
+              "nativeQueryRef": "SKU"
+            }
+          ]
+        },
+        "tr": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PronEquipo"
+                    }
+                  },
+                  "Property": "TRPct"
+                }
+              },
+              "queryRef": "PronEquipo.TRPct",
+              "nativeQueryRef": "TRPct"
+            }
+          ]
+        },
+        "dias": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PronEquipo"
+                    }
+                  },
+                  "Property": "VidaBaseDias"
+                }
+              },
+              "queryRef": "PronEquipo.VidaBaseDias",
+              "nativeQueryRef": "VidaBaseDias"
+            }
+          ]
+        },
+        "ltPanol": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PronEquipo"
+                    }
+                  },
+                  "Property": "LtPanol"
+                }
+              },
+              "queryRef": "PronEquipo.LtPanol",
+              "nativeQueryRef": "LtPanol"
+            }
+          ]
+        },
+        "ltCD": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PronEquipo"
+                    }
+                  },
+                  "Property": "LtSantiago"
+                }
+              },
+              "queryRef": "PronEquipo.LtSantiago",
+              "nativeQueryRef": "LtSantiago"
+            }
+          ]
+        },
+        "ltFab": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PronEquipo"
+                    }
+                  },
+                  "Property": "LtFabrica"
+                }
+              },
+              "queryRef": "PronEquipo.LtFabrica",
+              "nativeQueryRef": "LtFabrica"
+            }
+          ]
+        },
+        "stockPanol": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PronEquipo"
+                    }
+                  },
+                  "Property": "StockPanol"
+                }
+              },
+              "queryRef": "PronEquipo.StockPanol",
+              "nativeQueryRef": "StockPanol"
+            }
+          ]
+        },
+        "stockCD": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PronEquipo"
+                    }
+                  },
+                  "Property": "StockSantiago"
+                }
+              },
+              "queryRef": "PronEquipo.StockSantiago",
+              "nativeQueryRef": "StockSantiago"
+            }
+          ]
+        },
+        "tema": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tema Texto Pron"
+                }
+              },
+              "queryRef": "_Medidas.Tema Texto Pron",
+              "nativeQueryRef": "Tema Texto Pron"
+            }
+          ]
+        },
+        "seg": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tema Pron Equipo"
+                }
+              },
+              "queryRef": "_Medidas.Tema Pron Equipo",
+              "nativeQueryRef": "Tema Pron Equipo"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vista": [
+        {
+          "properties": {
+            "modo": {
+              "expr": {
+                "Literal": {
+                  "Value": "'pronostico'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

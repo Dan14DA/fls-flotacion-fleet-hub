@@ -1,0 +1,14 @@
+table SimCarga
+	lineageTag: bf9b3658-abd7-4d9d-b747-825e799e2456
+
+	column Carga
+		dataType: int64
+		formatString: 0"%"
+		lineageTag: a3cb6e19-58f0-e7fc-cbe8-8cfe1f11c372
+		summarizeBy: none
+		sourceColumn: [Carga]
+
+	partition SimCarga = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(70, 140, 5), "Carga", [Value])
+

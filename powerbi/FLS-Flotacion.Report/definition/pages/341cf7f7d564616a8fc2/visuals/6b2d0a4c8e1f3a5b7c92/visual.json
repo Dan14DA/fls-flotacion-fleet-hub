@@ -1,0 +1,333 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6b2d0a4c8e1f3a5b7c92",
+  "position": {
+    "x": 584,
+    "y": 250,
+    "z": 2000,
+    "height": 470,
+    "width": 1316,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A",
+    "query": {
+      "queryState": {
+        "tag": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flota"
+                    }
+                  },
+                  "Property": "Tag"
+                }
+              },
+              "queryRef": "Flota.Tag",
+              "nativeQueryRef": "Tag"
+            }
+          ]
+        },
+        "modelo": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flota"
+                    }
+                  },
+                  "Property": "Modelo"
+                }
+              },
+              "queryRef": "Flota.Modelo",
+              "nativeQueryRef": "Modelo"
+            }
+          ]
+        },
+        "componente": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRepuesto"
+                    }
+                  },
+                  "Property": "Repuesto"
+                }
+              },
+              "queryRef": "DimRepuesto.Repuesto",
+              "nativeQueryRef": "Repuesto"
+            }
+          ]
+        },
+        "faena": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFaena"
+                    }
+                  },
+                  "Property": "Faena"
+                }
+              },
+              "queryRef": "DimFaena.Faena",
+              "nativeQueryRef": "Faena"
+            }
+          ]
+        },
+        "region": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFaena"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "DimFaena.Region",
+              "nativeQueryRef": "Region"
+            }
+          ]
+        },
+        "mineral": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFaena"
+                    }
+                  },
+                  "Property": "Mineral"
+                }
+              },
+              "queryRef": "DimFaena.Mineral",
+              "nativeQueryRef": "Mineral"
+            }
+          ]
+        },
+        "estado": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flota"
+                    }
+                  },
+                  "Property": "Estado"
+                }
+              },
+              "queryRef": "Flota.Estado",
+              "nativeQueryRef": "Estado"
+            }
+          ]
+        },
+        "tr": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Flota"
+                    }
+                  },
+                  "Property": "TRPct"
+                }
+              },
+              "queryRef": "Flota.TRPct",
+              "nativeQueryRef": "TRPct"
+            }
+          ]
+        },
+        "mapaX": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFaena"
+                    }
+                  },
+                  "Property": "MapaX"
+                }
+              },
+              "queryRef": "DimFaena.MapaX",
+              "nativeQueryRef": "MapaX"
+            }
+          ]
+        },
+        "mapaY": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFaena"
+                    }
+                  },
+                  "Property": "MapaY"
+                }
+              },
+              "queryRef": "DimFaena.MapaY",
+              "nativeQueryRef": "MapaY"
+            }
+          ]
+        },
+        "mapaLado": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFaena"
+                    }
+                  },
+                  "Property": "MapaLado"
+                }
+              },
+              "queryRef": "DimFaena.MapaLado",
+              "nativeQueryRef": "MapaLado"
+            }
+          ]
+        },
+        "mapaEtiquetaY": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFaena"
+                    }
+                  },
+                  "Property": "MapaEtiquetaY"
+                }
+              },
+              "queryRef": "DimFaena.MapaEtiquetaY",
+              "nativeQueryRef": "MapaEtiquetaY"
+            }
+          ]
+        },
+        "contrato": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ContratoFaena"
+                    }
+                  },
+                  "Property": "ConContrato"
+                }
+              },
+              "queryRef": "ContratoFaena.ConContrato",
+              "nativeQueryRef": "ConContrato"
+            }
+          ]
+        },
+        "tema": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tema Texto"
+                }
+              },
+              "queryRef": "_Medidas.Tema Texto",
+              "nativeQueryRef": "Tema Texto"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vista": [
+        {
+          "properties": {
+            "modo": {
+              "expr": {
+                "Literal": {
+                  "Value": "'tabla'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

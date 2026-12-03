@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>harness9</title><link rel="stylesheet" href="visual.css">
+<style>body{margin:0;background:#1e293b;position:relative;height:1300px}.v{position:absolute}.n{position:absolute;box-sizing:border-box;border-radius:10px;border:1px solid #334155;background:#0b1220;color:#94a3b8;font:700 14px Segoe UI;display:flex;align-items:center;justify-content:center}.n.on{background:#0f3d7a;border-color:#2563eb;color:#e2e8f0}</style></head><body>
+<div class="v" id="ta" style="left:26px;top:14px;width:1284px;height:440px"></div><div class="n" id="n1" style="left:1066px;top:23px;width:230px;height:34px"></div>
+<div class="v" id="di" style="left:10px;top:480px;width:600px;height:720px"></div>
+<div class="n d" style="left:26px;top:1152px;width:135px;height:34px">☰ Ver equipo</div><div class="n d" style="left:169px;top:1152px;width:135px;height:34px">↗ Simular</div><div class="n d" style="left:312px;top:1152px;width:135px;height:34px">▤ Bodega</div><div class="n d" style="left:455px;top:1152px;width:135px;height:34px">∿ Pronóstico</div>
+<div class="v" id="eq" style="left:680px;top:560px;width:570px;height:312px"></div><div class="n" id="n2" style="left:680px;top:880px;width:570px;height:46px"></div>
+<script>window.powerbi={visuals:{plugins:{}}};</script><script src="visual.js"></script>
+<script>
+// botones de salto. Simula el seguimiento: un filtro de Flota[Tag] de un visual lo recoge la etiqueta (EQ) y filtra la hoja. suelta() = la X
+window.EQ = ''; window.LOG = []; const V = {}; window.TEMA = 'oscuro'; window.SKU = ''; window.DIA = null;
+const mk = (id, modo) => { const host = { applyJsonFilter: (f, a, b, c) => { const x = c === 1 ? null : [].concat(f)[0]; LOG.push(id + ': ' + (x ? x.target.table + '.' + x.target.column + '=' + x.values : 'quitar')); V[id].jf = x ? [x] : []; if (x && x.target.table === 'Flota' && x.target.column === 'Tag' && x.values.length === 1) EQ = x.values[0]; setTimeout(pinta, 50); } };
+  V[id] = { jf: [], v: powerbi.visuals.plugins.flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A.create({ element: document.getElementById(id), host }), up(R, rows) { this.v.update({ dataViews: [{ metadata: { columns: [], objects: { vista: { modo } } }, table: { columns: R.map(r => ({ displayName: r, roles: { [r]: true } })), rows } }], jsonFilters: this.jf, viewport: {}, type: 2 }); } }; };
+mk('ta', 'tabla'); mk('di', 'dia'); mk('eq', 'eqsku');
+window.suelta = () => { EQ = ''; V.ta.jf = []; pinta(); };
+(async () => {
+  const t = await (await fetch('/tools/tables.json')).json(), o = n => t[n].rows.map(r => Object.fromEntries(t[n].cols.map((c, i) => [c[0], r[i]])));
+  const A = await (await fetch('/tools/data/agenda.json')).json(), F = o('Flota'), fa = Object.fromEntries(o('DimFaena').map(f => [f.Faena, f])), rep = Object.fromEntries(o('DimRepuesto').map(r => [r.Repuesto_Key, r]));
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0); const mas = n => new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + n);
+  window.pinta = () => {
+    const ok = x => !EQ || x === EQ;
+    V.ta.up(['tag', 'modelo', 'componente', 'faena', 'region', 'mineral', 'estado', 'tr', 'tema'], F.map(f => [f.Tag, f.Modelo, rep[f.Repuesto_Key].Repuesto, f.Faena, fa[f.Faena].Region, fa[f.Faena].Mineral, f.Estado, f.TRPct, TEMA]));
+    V.di.up(['agId', 'tag', 'modelo', 'componente', 'faena', 'estado', 'tr', 'fecha', 'pedir', 'dias', 'dur', 'nodo', 'atrasado', 'tema', 'seg'], A.filter(a => ok(a[1]) && (DIA === null || a[6] === DIA)).map(a => [a[0], a[1], a[2], a[4], a[3], a[6] <= 7 ? 'Urgente' : a[6] <= 30 ? 'Próxima' : 'Planificada', a[5], mas(a[6]), mas(a[6] - a[9]), a[6], a[7], a[8], a[6] <= a[9] ? 1 : 0, TEMA, EQ || '-']));
+    V.eq.up(['tag', 'faena', 'tr', 'sku', 'tema'], F.filter(f => ok(f.Tag) && (!SKU || rep[f.Repuesto_Key].SKU === SKU)).map(f => [f.Tag, f.Faena, f.TRPct, rep[f.Repuesto_Key].SKU, TEMA]));
+    document.querySelectorAll('.n').forEach(n => n.classList.toggle('on', !!EQ)); n1.textContent = EQ ? '↗ Simular ' + EQ : 'Elige un equipo'; n2.textContent = EQ ? '↗ SIMULAR EN PREDICT+ · ' + EQ : 'Elige un equipo de la lista para simular';
+  };
+  pinta(); window.listo = true;
+})().catch(e => { window.listo = 'ERR ' + e.stack; });
+</script></body></html>

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0c1f5e7a9b3d2e4f6a81",
+  "displayName": "Carátula",
+  "displayOption": "FitToWidth",
+  "height": 1280,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#1e293b'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#1e293b'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "9c5c08b78d5ae2991dd4",
+      "target": "c6808875f5b8d2a676cd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9c5c08b78d5ae2991dd4",
+      "target": "7e1a0c3b5d9f2a4c6e10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9c5c08b78d5ae2991dd4",
+      "target": "eff3250687d869a950c2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9c5c08b78d5ae2991dd4",
+      "target": "9ad73b5edc70481afb92",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Ver esquema",
+  "name": "8a1f3c5e7d9b2a4c6e02",
+  "options": {
+    "targetVisualNames": [
+      "5a1c0e9b7d3f2a4c6b80",
+      "5a1c0e9b7d3f2a4c6b81",
+      "5a1c0e9b7d3f2a4c6b82"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "341cf7f7d564616a8fc2",
+    "sections": {
+      "341cf7f7d564616a8fc2": {
+        "visualContainers": {
+          "5a1c0e9b7d3f2a4c6b80": {
+            "singleVisual": {}
+          },
+          "5a1c0e9b7d3f2a4c6b81": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "5a1c0e9b7d3f2a4c6b82": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

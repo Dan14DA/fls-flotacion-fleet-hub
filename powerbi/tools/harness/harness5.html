@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>harness5</title><link rel="stylesheet" href="visual.css">
+<style>body{margin:0;background:#1e293b}#v{width:1868px;height:2600px;position:relative}</style></head><body><div id="v"></div>
+<script>window.powerbi={visuals:{plugins:{}}};</script><script src="visual.js"></script>
+<script>
+// hoja Pronostico con los datos de tools/tables.json; compara() usa las funciones del HTML original
+(async () => {
+  const t = await (await fetch('/tools/tables.json')).json(), o = n => t[n].rows.map(r => Object.fromEntries(t[n].cols.map((c, i) => [c[0], r[i]])));
+  const rep = Object.fromEntries(o('DimRepuesto').map(r => [r.Repuesto_Key, r])), bod = Object.fromEntries(o('Bodega').map(r => [r.SKU, r]));
+  const roles = ['snId', 'tag', 'faena', 'componente', 'sku', 'tr', 'dias', 'ltPanol', 'ltCD', 'ltFab', 'stockPanol', 'stockCD', 'tema', 'seg'];
+  window.fl = o('Flota').map(f => { const r = rep[f.Repuesto_Key], b = bod[r.SKU]; return [f.EquipoId, f.Tag, f.Faena, r.Repuesto, r.SKU, f.TRPct, r.VidaBaseDias, r.LeadTimePanolDias, r.LeadTimeSantiagoDias, r.LeadTimeFabricaDias, b.StockPanol, b.StockSantiago]; });
+  window.C = [];
+  const host = { applyJsonFilter: (f, a, b, c) => C.push(c === 1 ? 'quitar' : f.target.column + '=' + f.values) };
+  const v = powerbi.visuals.plugins.flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A.create({ element: document.getElementById('v'), host });
+  window.up = (seg, tema) => v.update({ dataViews: [{ metadata: { columns: [], objects: { vista: { modo: 'pronostico' } } }, table: { columns: roles.map(r => ({ displayName: r, roles: { [r]: true } })), rows: fl.map(r => [...r, tema || 'oscuro', seg || '-']) } }], viewport: {}, type: 2 });
+  up();
+  window.compara = async (id, P) => {
+    const src = (await (await fetch('/FLS%20-%20Flotaci%C3%B3n_v4.html')).text()).split(/\r?\n/), i = src.findIndex(l => l.includes('function fcRng(')), j = src.findIndex(l => l.includes('// Nodos de abastecimiento'));
+    const k = src.findIndex(l => l.includes('function fcPar()')), k2 = src.findIndex(l => l.includes('// Una trayectoria:'));
+    const r = fl.find(x => x[0] === id), run = new Function('let fcSeed=20261102;' + src.slice(i, k).join('\n') + src.slice(k2, j).join('\n') + ';return fcRun')();
+    const R = run({ id, tr: r[5], baseDays: r[6] }, Object.assign({ abr: 1, abrSd: .15, load: 1, loadSd: .1, acc: .6, shock: .005, lifeSd: .08, ns: 90, gcv: .6, model: 'mc', n: 1000, H: 180 }, P));
+    return [R.p10, R.p50, R.p90, R.det].map(Math.round).concat([30, 60, 90].map(d => Math.round(R.pf(d) * 100))).join(' ');
+  };
+  window.kpi = () => [...document.querySelectorAll('#pr-kpi b')].map(b => b.textContent).slice(0, 7).map(x => parseInt(x)).join(' ');
+  window.listo = true;
+})();
+</script></body></html>

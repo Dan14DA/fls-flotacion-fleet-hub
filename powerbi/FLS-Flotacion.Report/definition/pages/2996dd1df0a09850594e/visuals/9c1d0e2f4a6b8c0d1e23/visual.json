@@ -1,0 +1,238 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9c1d0e2f4a6b8c0d1e23",
+  "position": {
+    "x": 10,
+    "y": 330,
+    "z": 2000,
+    "height": 940,
+    "width": 1250,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A",
+    "query": {
+      "queryState": {
+        "sku": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bodega"
+                    }
+                  },
+                  "Property": "SKU"
+                }
+              },
+              "queryRef": "Bodega.SKU",
+              "nativeQueryRef": "SKU"
+            }
+          ]
+        },
+        "repuesto": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRepuesto"
+                    }
+                  },
+                  "Property": "Repuesto"
+                }
+              },
+              "queryRef": "DimRepuesto.Repuesto",
+              "nativeQueryRef": "Repuesto"
+            }
+          ]
+        },
+        "equipo": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEquipo"
+                    }
+                  },
+                  "Property": "Equipo"
+                }
+              },
+              "queryRef": "DimEquipo.Equipo",
+              "nativeQueryRef": "Equipo"
+            }
+          ]
+        },
+        "stockPanol": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bodega"
+                    }
+                  },
+                  "Property": "StockPanol"
+                }
+              },
+              "queryRef": "Bodega.StockPanol",
+              "nativeQueryRef": "StockPanol"
+            }
+          ]
+        },
+        "stockCD": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Bodega"
+                    }
+                  },
+                  "Property": "StockSantiago"
+                }
+              },
+              "queryRef": "Bodega.StockSantiago",
+              "nativeQueryRef": "StockSantiago"
+            }
+          ]
+        },
+        "ltPanol": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRepuesto"
+                    }
+                  },
+                  "Property": "LeadTimePanolDias"
+                }
+              },
+              "queryRef": "DimRepuesto.LeadTimePanolDias",
+              "nativeQueryRef": "LeadTimePanolDias"
+            }
+          ]
+        },
+        "ltCD": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRepuesto"
+                    }
+                  },
+                  "Property": "LeadTimeSantiagoDias"
+                }
+              },
+              "queryRef": "DimRepuesto.LeadTimeSantiagoDias",
+              "nativeQueryRef": "LeadTimeSantiagoDias"
+            }
+          ]
+        },
+        "ltFab": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRepuesto"
+                    }
+                  },
+                  "Property": "LeadTimeFabricaDias"
+                }
+              },
+              "queryRef": "DimRepuesto.LeadTimeFabricaDias",
+              "nativeQueryRef": "LeadTimeFabricaDias"
+            }
+          ]
+        },
+        "tema": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tema Texto Inv"
+                }
+              },
+              "queryRef": "_Medidas.Tema Texto Inv",
+              "nativeQueryRef": "Tema Texto Inv"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vista": [
+        {
+          "properties": {
+            "modo": {
+              "expr": {
+                "Literal": {
+                  "Value": "'inventario'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

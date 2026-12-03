@@ -1,0 +1,52 @@
+table DimRepuesto
+	lineageTag: ad0c7eb7-fbf8-41c4-823a-634925832c69
+
+	column SKU
+		dataType: string
+		lineageTag: cf425fdb-f055-44dc-b856-23626d272d74
+		sourceColumn: SKU
+
+	column Repuesto_Key
+		dataType: string
+		lineageTag: 1f0a7cfc-90ea-41b5-87fb-f6822333df2a
+		sourceColumn: Repuesto_Key
+
+	column Equipo_Key
+		dataType: string
+		lineageTag: b485c4a7-6d5e-462e-be97-e34bad361101
+		sourceColumn: Equipo_Key
+
+	column Repuesto
+		dataType: string
+		lineageTag: 27a267b6-3bc5-4b9d-b6a1-ffd55ef0ee3c
+		sourceColumn: Repuesto
+
+	column VidaBaseDias
+		dataType: int64
+		lineageTag: 7144e23c-825d-4a3f-940e-e394983e59f9
+		sourceColumn: VidaBaseDias
+
+	column LeadTimePanolDias
+		dataType: int64
+		lineageTag: 9aa9711e-6125-453d-ae64-bdaad8833c88
+		sourceColumn: LeadTimePanolDias
+
+	column LeadTimeSantiagoDias
+		dataType: int64
+		lineageTag: da030c1f-2808-486a-aa2b-4bd286c64905
+		sourceColumn: LeadTimeSantiagoDias
+
+	column LeadTimeFabricaDias
+		dataType: int64
+		lineageTag: ed1a621f-b920-4abb-9378-82f3082f625c
+		sourceColumn: LeadTimeFabricaDias
+
+	column RepuestoBase = DimRepuesto[Repuesto] & " (Base: " & DimRepuesto[VidaBaseDias] & "d)"
+		dataType: string
+		lineageTag: 4591bc83-322a-778e-05bf-9ed7dfcfbfe3
+		summarizeBy: none
+
+	partition DimRepuesto = m
+		mode: import
+		source = let Origen = #table( type table [SKU = text, Repuesto_Key = text, Equipo_Key = text, Repuesto = text, VidaBaseDias = Int64.Type, LeadTimePanolDias = Int64.Type, LeadTimeSantiagoDias = Int64.Type, LeadTimeFabricaDias = Int64.Type], { {"SKU-FLS-001", "star_rotor", "wemco_ii", "Rotor Estrella Hybrid (M.O.R. Rubber)", 240, 5, 12, 110}, {"SKU-FLS-002", "disperser_poly", "wemco_ii", "Dispersor de Poliuretano", 210, 4, 10, 90}, {"SKU-FLS-003", "disperser_hood", "wemco_ii", "Capucha Dispersora (Sector Steel/Poly)", 320, 7, 14, 140}, {"SKU-FLS-004", "draft_tube", "wemco_ii", "Collar Tubo de Succión (Steel/Urethane)", 360, 7, 15, 150}, {"SKU-FLS-005", "dart_valve_wemco", "wemco_ii", "Ensamble Válvula Dart / Actuador", 180, 3, 8, 80}, {"SKU-FLS-006", "nextstep_rotor", "mixed_row", "Rotor nextSTEP™ Retrofit", 270, 6, 14, 120}, {"SKU-FLS-007", "nextstep_stator", "mixed_row", "Estator de Alta Eficiencia nextSTEP™", 310, 7, 15, 130}, {"SKU-FLS-008", "base_plate", "mixed_row", "Placa Base / Placa de Usura Inferior", 400, 8, 18, 160}, {"SKU-FLS-009", "drive_sheave", "mixed_row", "Polea de Transmisión y Correas 8VX", 190, 3, 9, 75}, {"SKU-FLS-010", "forced_rotor", "forced_air", "Rotor para Flotación Neumática", 250, 5, 12, 115}, {"SKU-FLS-011", "air_diffuser", "forced_air", "Anillo Difusor de Aire Forzado", 220, 4, 10, 95}, {"SKU-FLS-012", "hollow_shaft", "forced_air", "Eje Hueco de Inyección de Aire", 365, 7, 15, 140}, {"SKU-FLS-013", "pipe_manifold", "forced_air", "Manifold de Control de Aire Operativo", 300, 5, 12, 100}, {"SKU-FLS-014", "inline_sparger", "column_flotation", "Sparger In-line Tipo Venturi", 150, 4, 10, 90}, {"SKU-FLS-015", "krebs_wear_ring", "column_flotation", "Anillo de Desgaste Bomba KREBS® millMAX", 180, 5, 12, 105}, {"SKU-FLS-016", "krebs_impeller", "column_flotation", "Impulsor Slurry KREBS® millMAX", 210, 6, 14, 115}, {"SKU-FLS-017", "wash_water_tray", "column_flotation", "Bandeja / Distribuidor Agua de Lavado", 365, 7, 15, 150}, {"SKU-FLS-018", "lamellas", "reflux", "Módulos Lamelares Reflux (Canales)", 365, 7, 14, 190}, {"SKU-FLS-019", "nozzles", "reflux", "Inyectores de Agua y Gas Microburbuja", 120, 3, 10, 60}, {"SKU-FLS-020", "impeller", "reflux", "Rotor / Agitador de Celda RFC", 240, 5, 12, 120}, {"SKU-FLS-021", "dart_valve", "reflux", "Válvula Reguladora de Relaves RFC", 180, 4, 10, 90}, {"SKU-FLS-022", "aeration_core", "coarseair", "Núcleo de Aeración coarseAIR™", 200, 5, 12, 100}, {"SKU-FLS-023", "fluidizing_deck", "coarseair", "Placa / Deck Fluidizado Perforado", 300, 7, 15, 150}, {"SKU-FLS-024", "coarse_impeller", "coarseair", "Impulsor Partículas Gruesas", 220, 6, 14, 110}, {"SKU-FLS-025", "discharge_pinch", "coarseair", "Válvula Pinch de Descarga Gruesos", 150, 3, 9, 75}, {"SKU-FLS-026", "triple_blade_impeller", "attrition_scrubber", "Impulsor Tri-Blade (Paso Opuesto)", 160, 4, 10, 90}, {"SKU-FLS-027", "nihard_paddles", "attrition_scrubber", "Paletas Ni-Hard / Goma Anti-Abrasión", 130, 3, 8, 75}, {"SKU-FLS-028", "octagonal_liner", "attrition_scrubber", "Revestimiento Goma Tanque Octogonal", 330, 7, 16, 160}, {"SKU-FLS-029", "drive_shaft_scrubber", "attrition_scrubber", "Eje Impulsor Direct Drive", 450, 10, 20, 180} } ) in Origen
+
