@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><title>harness</title>
+<link rel="stylesheet" href="visual.css">
+<style>
+body{margin:0;background:#1a2034;font-family:Segoe UI,Arial;color:#ddd}
+.cell{position:absolute;overflow:hidden}
+.card{position:absolute;background:#00000a;border:1px solid #223;border-radius:12px}
+#log{position:absolute;left:10px;top:300px;font:12px Consolas;white-space:pre;color:#9fe}
+</style></head><body>
+<div class="card" style="left:20px;top:20px;width:600px;height:110px"></div>
+<div class="card" style="left:640px;top:20px;width:600px;height:110px"></div>
+<div id="v1" class="cell" style="left:30px;top:70px;width:580px;height:30px"></div>
+<div id="v2" class="cell" style="left:650px;top:70px;width:580px;height:30px"></div>
+<div id="v3" class="cell" style="left:20px;top:150px;width:1232px;height:72px"></div>
+<div id="log"></div>
+<script>window.powerbi={visuals:{plugins:{}}};window.__calls=[];</script>
+<script src="visual.js"></script>
+<script>
+try{
+const P=powerbi.visuals.plugins.flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A;
+const mk=(id,mode,cols,row)=>{
+  const host={createSelectionManager:()=>({registerOnSelectCallback(){},select(){return Promise.resolve([])},clear(){return Promise.resolve()},getSelectionIds(){return[]},hasSelection(){return false}}),
+    createSelectionIdBuilder:()=>({withTable(){return this},withCategory(){return this},createSelectionId(){return{}}}),
+    applyJsonFilter:(f,o,p,a)=>{window.__calls.push(JSON.stringify({o,p,a,f}));document.getElementById('log').textContent=window.__calls.slice(-6).join('\n')},
+    colorPalette:{},tooltipService:{show(){},hide(){}},eventService:{renderingStarted(){},renderingFinished(){},renderingFailed(){}},persistProperties(){},hostCapabilities:{}};
+  const el=document.getElementById(id);const v=P.create({element:el,host});
+  const dv={metadata:{columns:[],objects:{vista:{modo:mode}}},table:{columns:cols.map(c=>({displayName:c,queryName:'_Medidas.'+c,roles:{[c]:true},type:{text:true}})),rows:[row]}};
+  const w=el.clientWidth,h=el.clientHeight;
+  v.update({dataViews:[dv],viewport:{width:w,height:h},type:2,viewMode:1});
+  return v;
+};
+window.v1=mk('v1','simpar',['tema'],['Oscuro']);
+window.v2=mk('v2','simpar',['tema'],['Oscuro']);
+window.v3=mk('v3','simanim',['total','tema'],[120,'Oscuro']);
+document.getElementById('log').textContent='ok';
+}catch(e){document.getElementById('log').textContent='ERR '+e+'\n'+(e.stack||'')}
+</script></body></html>

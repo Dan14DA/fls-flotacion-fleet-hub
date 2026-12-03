@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4b2e1d0c9a8f7e6d5c35",
+  "position": {
+    "x": 42,
+    "y": 234,
+    "z": 14,
+    "height": 44,
+    "width": 1180,
+    "tabOrder": 14
+  },
+  "visual": {
+    "visualType": "flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A",
+    "query": {
+      "queryState": {
+        "faena": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "Faena"
+                }
+              },
+              "queryRef": "Agenda.Faena",
+              "nativeQueryRef": "Faena"
+            }
+          ]
+        },
+        "modelo": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "Modelo"
+                }
+              },
+              "queryRef": "Agenda.Modelo",
+              "nativeQueryRef": "Modelo"
+            }
+          ]
+        },
+        "estado": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "Prioridad"
+                }
+              },
+              "queryRef": "Agenda.Prioridad",
+              "nativeQueryRef": "Prioridad"
+            }
+          ]
+        },
+        "tema": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tema Texto Ag"
+                }
+              },
+              "queryRef": "_Medidas.Tema Texto Ag",
+              "nativeQueryRef": "Tema Texto Ag"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vista": [
+        {
+          "properties": {
+            "modo": {
+              "expr": {
+                "Literal": {
+                  "Value": "'filtros'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

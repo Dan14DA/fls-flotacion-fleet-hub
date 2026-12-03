@@ -1,0 +1,37 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CL
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+annotation PBI_QueryOrder = ["DimEquipo","DimRepuesto","Bodega","DimModelo","DimFaena","DimSLA","Flota","Transito","ContratoFaena","Agenda"]
+
+ref table DimEquipo
+ref table DimRepuesto
+ref table Bodega
+ref table DimModelo
+ref table DimFaena
+ref table DimSLA
+ref table Flota
+ref table Transito
+ref table ContratoFaena
+ref table _Medidas
+ref table Tema
+ref table Agenda
+ref table SimEscenario
+ref table SimAvance
+ref table SimCarga
+ref table SimAbrasion
+ref table SenLectura
+ref table SenEquipo
+ref table PronEquipo
+
+ref cultureInfo es-ES
+

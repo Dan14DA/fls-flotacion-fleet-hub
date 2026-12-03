@@ -3,6 +3,13 @@
   publish = "."
 
 # Es una demo con datos simulados: que los buscadores no la indexen.
+# La carpeta powerbi/ (informe de Power BI) vive en el repositorio, pero no se publica en la demo.
+[[redirects]]
+  from = "/powerbi/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

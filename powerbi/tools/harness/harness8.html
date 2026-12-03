@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>harness8</title><link rel="stylesheet" href="visual.css">
+<style>body{margin:0;background:#020617}.h{position:relative}#ag{width:446px;height:44px;margin:12px}#agl{width:446px;height:44px;margin:12px}#pr{width:1868px;height:2600px}#se{width:1868px;height:1100px}</style></head><body><div id="ag" class="h"></div><div id="agl" class="h"></div><div id="pr" class="h"></div><div id="se" class="h"></div>
+<script>window.powerbi={visuals:{plugins:{}}};</script><script src="visual.js"></script>
+<script>
+// descargas de Agenda, Pronostico y Sensores. BLOQ = true simula el bloqueo del administrador; guarda() escribe lo exportado en tools/data
+window.D = []; window.BLOQ = false;
+const host = { createSelectionManager: () => ({}), applyJsonFilter() { }, downloadService: { exportStatus: async () => BLOQ ? 3 : 0, exportVisualsContentExtended: async (c, n, t) => { D.push({ n, t, c }); return { downloadCompleted: true }; } } };
+const mk = (id, modo) => { const v = powerbi.visuals.plugins.flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A.create({ element: document.getElementById(id), host });
+  return (roles, rows) => v.update({ dataViews: [{ metadata: { columns: [], objects: { vista: { modo } } }, table: { columns: roles.map(r => ({ displayName: r, roles: { [r]: true } })), rows } }], jsonFilters: [], viewport: {}, type: 2 }); };
+window.guarda = async () => { for (const d of D) { const b = d.t === 'base64' ? Uint8Array.from(atob(d.c), c => c.charCodeAt(0)) : new TextEncoder().encode(d.c); await fetch('/save?name=' + encodeURIComponent('exp_' + d.n), { method: 'POST', body: b }); } return D.map(d => d.n); };
+(async () => {
+  const t = await (await fetch('/tools/tables.json')).json(), o = n => t[n].rows.map(r => Object.fromEntries(t[n].cols.map((c, i) => [c[0], r[i]])));
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0); const mas = n => new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + n);
+  const R = ['agId', 'tag', 'modelo', 'componente', 'faena', 'estado', 'tr', 'fecha', 'pedir', 'dias', 'dur', 'nodo', 'atrasado', 'mesIdx', 'total', 'tema'];
+  const A = (await (await fetch('/tools/data/agenda.json')).json()).map(r => Object.fromEntries(['AgendaId', 'Tag', 'Modelo', 'Faena', 'Parte', 'TRPct', 'DiasBase', 'DuracionH', 'Nodo', 'LtDias'].map((k, i) => [k, r[i]])));
+  const ag = tema => A.map(a => { const d = a.DiasBase, p = d <= 7 ? 'Urgente' : d <= 30 ? 'Próxima' : 'Planificada'; return [a.AgendaId, a.Tag, a.Modelo, a.Parte, a.Faena, p, a.TRPct, mas(d), mas(d - a.LtDias), d, a.DuracionH, a.Nodo, d - a.LtDias <= 0 ? 1 : 0, 0, 78, tema]; });
+  mk('ag', 'agexp')(R, ag('oscuro')); mk('agl', 'agexp')(R, ag('claro'));
+  const rep = Object.fromEntries(o('DimRepuesto').map(r => [r.Repuesto_Key, r])), bod = Object.fromEntries(o('Bodega').map(r => [r.SKU, r]));
+  const rp = ['snId', 'tag', 'faena', 'componente', 'sku', 'tr', 'dias', 'ltPanol', 'ltCD', 'ltFab', 'stockPanol', 'stockCD', 'tema', 'seg'];
+  mk('pr', 'pronostico')(rp, o('Flota').map(f => { const r = rep[f.Repuesto_Key], b = bod[r.SKU]; return [f.EquipoId, f.Tag, f.Faena, r.Repuesto, r.SKU, f.TRPct, r.VidaBaseDias, r.LeadTimePanolDias, r.LeadTimeSantiagoDias, r.LeadTimeFabricaDias, b.StockPanol, b.StockSantiago, 'oscuro', '-']; }));
+  const snap = await (await fetch('/tools/data/sen_snapshot.json')).json(), fm = {}; snap.faenaMap.forEach(f => fm[f.name] = f);
+  const FA = await (await fetch('/tools/data/sen_faults.json')).json(), cat = ek => (FA[ek] || []).map(f => [f.key, f.name, Object.entries(f.fx).map(([k, v]) => k + '=' + v).join(';'), f.desc].join('^')).join('||');
+  const rs = ['tag', 'modelo', 'faena', 'region', 'componente', 'mineral', 'estado', 'tr', 'mapaX', 'mapaY', 'mapaLado', 'mapaEtiquetaY', 'snId', 'snEq', 'snLec', 'tema', 'seg'], rows = [];
+  snap.units.forEach(u => u.sensors.forEach((s, i) => { const f = fm[u.faena]; rows.push([u.pn, u.model, u.faena, u.region, u.component, u.mineral, u.status, u.tr, f.x, f.y, f.side, f.ly, u.id, [u.st, u.health, u.w, u.rul, u.h, u.f || '', u.sev, u.year, cat(u.eqKey)].join('~'), [i + 1, s.k, s.name, s.unit, s.dec, s.val, s.exp, s.state, s.warn, s.bad, s.lim || 0, s.hist.slice(-120).join(',')].join('~'), 'oscuro', '-']); }));
+  mk('se', 'sensores')(rs, rows);
+  window.listo = true;
+})().catch(e => { window.listo = 'ERR ' + e.stack; });
+</script></body></html>

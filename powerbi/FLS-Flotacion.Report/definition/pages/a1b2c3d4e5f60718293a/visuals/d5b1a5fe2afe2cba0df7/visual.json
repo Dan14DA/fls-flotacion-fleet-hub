@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d5b1a5fe2afe2cba0df7",
+  "position": {
+    "x": 10,
+    "y": 130,
+    "z": 30,
+    "height": 66,
+    "width": 1900,
+    "tabOrder": 30
+  },
+  "visual": {
+    "visualType": "flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A",
+    "query": {
+      "queryState": {
+        "equipo": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEquipo"
+                    }
+                  },
+                  "Property": "Equipo"
+                }
+              },
+              "queryRef": "DimEquipo.Equipo",
+              "nativeQueryRef": "Equipo"
+            }
+          ]
+        },
+        "repuesto": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimRepuesto"
+                    }
+                  },
+                  "Property": "RepuestoBase"
+                }
+              },
+              "queryRef": "DimRepuesto.RepuestoBase",
+              "nativeQueryRef": "RepuestoBase"
+            }
+          ]
+        },
+        "tema": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tema Texto"
+                }
+              },
+              "queryRef": "_Medidas.Tema Texto",
+              "nativeQueryRef": "Tema Texto"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vista": [
+        {
+          "properties": {
+            "modo": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simctl'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

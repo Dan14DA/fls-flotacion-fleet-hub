@@ -78,6 +78,17 @@ The traffic light stays readable in light mode: states carry a symbol (✓ ▲ �
 
 Today the file loads Tailwind, three.js, xlsx, Font Awesome and Google Fonts from the internet. See the roadmap.
 
+## Phase 2: Power BI report
+
+The same application as a **Power BI Desktop** report: 9 pages, two custom visuals (interactive fleet and 3D digital twin), one unit tracked across pages and a service contract per mine site. It uses the same simulated data and formulas. It lives in the [`powerbi/`](powerbi/README.md) folder, with its manuals (in Spanish):
+
+| Manual | Read | Download |
+| --- | --- | --- |
+| User manual | [Markdown](powerbi/docs/manual-de-usuario.md) | [PDF](powerbi/docs/manual-de-usuario.pdf) |
+| Developer manual | [Markdown](powerbi/docs/manual-de-desarrollador.md) | [PDF](powerbi/docs/manual-de-desarrollador.pdf) |
+
+To open it: `powerbi/FLS-Flotacion.pbip` in Power BI Desktop. This folder is not published on the Netlify demo.
+
 ## Repository layout
 
 ```
@@ -86,18 +97,20 @@ netlify.toml                     Deployment config (and noindex)
 NOTICE.md                        Notice: simulated-data prototype, third-party trademarks
 docs/guia-de-uso.en.md           Usage guide: guided 5-minute demo (ES: guia-de-uso.md)
 docs/img/                        App screenshots
-docs/arquitectura.md             Current and target (phase 2) architecture
+docs/arquitectura.md             Current and target (phase 3) architecture
 docs/sensores.md                 Sensors, variables and thresholds per equipment
 docs/fase2-base-de-datos.sql     Proposed database schema (Supabase/Postgres)
 docs/CHANGELOG.md                Version history
+powerbi/                         Phase 2: Power BI report, with its manuals (Markdown and PDF)
 ```
 
 ## Roadmap
 
 - [x] **Phase 1.** App with browser-simulated data: installed base, warehouses, 3D digital twins, forecast, schedule and sensor dashboard.
+- [x] **Phase 2. Power BI report** with the same simulated data and formulas, one unit tracked across pages, and user and developer manuals: see [powerbi/](powerbi/README.md).
 - [ ] **Local assets.** Bundle the libraries (three.js, xlsx, Font Awesome, fonts) in the repository and compile Tailwind, so it works offline.
 - [ ] **Data layer.** Split the dashboard's simulation into a swappable «data provider».
-- [ ] **Phase 2, only if moving to production is approved.** A Supabase database using the tables in [docs/fase2-base-de-datos.sql](docs/fase2-base-de-datos.sql), a sensor simulator (Colab or a scheduled job) writing to it, and the HTML reading from the API.
+- [ ] **Phase 3, only if moving to production is approved.** A Supabase database using the tables in [docs/fase2-base-de-datos.sql](docs/fase2-base-de-datos.sql), a sensor simulator (Colab or a scheduled job) writing to it, and the HTML reading from the API.
 - [ ] **Calibration with real plant data:** sensor tags, sampling rate, data quality and validation with process engineering.
 
 ## Author

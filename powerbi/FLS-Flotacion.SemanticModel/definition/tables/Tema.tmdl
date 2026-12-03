@@ -1,0 +1,13 @@
+table Tema
+	lineageTag: 574961bb-892b-43ea-b8a7-67b9525ead7f
+
+	column Modo
+		dataType: string
+		lineageTag: db62d24f-2f0d-4bc9-b56d-99dc706c0a0a
+		summarizeBy: none
+		sourceColumn: [Modo]
+
+	partition Tema = calculated
+		mode: import
+		source = DATATABLE("Modo", STRING, {{"☾"}, {"☀"}})
+

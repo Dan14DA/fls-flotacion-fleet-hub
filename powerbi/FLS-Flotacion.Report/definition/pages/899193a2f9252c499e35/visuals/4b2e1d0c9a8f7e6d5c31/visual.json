@@ -1,0 +1,421 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4b2e1d0c9a8f7e6d5c31",
+  "position": {
+    "x": 10,
+    "y": 430,
+    "z": 4,
+    "height": 720,
+    "width": 1290,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A",
+    "query": {
+      "queryState": {
+        "agId": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "AgendaId"
+                }
+              },
+              "queryRef": "Agenda.AgendaId",
+              "nativeQueryRef": "AgendaId"
+            }
+          ]
+        },
+        "tag": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "Tag"
+                }
+              },
+              "queryRef": "Agenda.Tag",
+              "nativeQueryRef": "Tag"
+            }
+          ]
+        },
+        "modelo": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "Modelo"
+                }
+              },
+              "queryRef": "Agenda.Modelo",
+              "nativeQueryRef": "Modelo"
+            }
+          ]
+        },
+        "componente": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "Parte"
+                }
+              },
+              "queryRef": "Agenda.Parte",
+              "nativeQueryRef": "Parte"
+            }
+          ]
+        },
+        "faena": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "Faena"
+                }
+              },
+              "queryRef": "Agenda.Faena",
+              "nativeQueryRef": "Faena"
+            }
+          ]
+        },
+        "estado": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "Prioridad"
+                }
+              },
+              "queryRef": "Agenda.Prioridad",
+              "nativeQueryRef": "Prioridad"
+            }
+          ]
+        },
+        "tr": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "TRPct"
+                }
+              },
+              "queryRef": "Agenda.TRPct",
+              "nativeQueryRef": "TRPct"
+            }
+          ]
+        },
+        "fecha": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "Fecha"
+                }
+              },
+              "queryRef": "Agenda.Fecha",
+              "nativeQueryRef": "Fecha"
+            }
+          ]
+        },
+        "pedir": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "PedirAntes"
+                }
+              },
+              "queryRef": "Agenda.PedirAntes",
+              "nativeQueryRef": "PedirAntes"
+            }
+          ]
+        },
+        "dias": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "Dias"
+                }
+              },
+              "queryRef": "Agenda.Dias",
+              "nativeQueryRef": "Dias"
+            }
+          ]
+        },
+        "dur": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "DuracionH"
+                }
+              },
+              "queryRef": "Agenda.DuracionH",
+              "nativeQueryRef": "DuracionH"
+            }
+          ]
+        },
+        "nodo": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "Nodo"
+                }
+              },
+              "queryRef": "Agenda.Nodo",
+              "nativeQueryRef": "Nodo"
+            }
+          ]
+        },
+        "atrasado": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "PedidoAtrasado"
+                }
+              },
+              "queryRef": "Agenda.PedidoAtrasado",
+              "nativeQueryRef": "PedidoAtrasado"
+            }
+          ]
+        },
+        "mesIdx": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agenda"
+                    }
+                  },
+                  "Property": "MesIdx"
+                }
+              },
+              "queryRef": "Agenda.MesIdx",
+              "nativeQueryRef": "MesIdx"
+            }
+          ]
+        },
+        "total": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Agenda Total"
+                }
+              },
+              "queryRef": "_Medidas.Agenda Total",
+              "nativeQueryRef": "Agenda Total"
+            }
+          ]
+        },
+        "tema": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tema Texto Ag"
+                }
+              },
+              "queryRef": "_Medidas.Tema Texto Ag",
+              "nativeQueryRef": "Tema Texto Ag"
+            }
+          ]
+        },
+        "seg": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tema Ag Equipo"
+                }
+              },
+              "queryRef": "_Medidas.Tema Ag Equipo",
+              "nativeQueryRef": "Tema Ag Equipo"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vista": [
+        {
+          "properties": {
+            "modo": {
+              "expr": {
+                "Literal": {
+                  "Value": "'calendario'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "syncGroup": {
+      "groupName": "Mant",
+      "fieldChanges": true,
+      "filterChanges": true
+    }
+  }
+}

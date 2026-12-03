@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>harness12</title><link rel="stylesheet" href="visual.css"><style>body{margin:0;background:#1e293b}#s{position:absolute;left:0;top:20px;width:1200px;height:188px}</style></head><body><div id="s"></div>
+<script>window.powerbi={visuals:{plugins:{}}};</script><script src="visual.js"></script>
+<script>
+// Simulador: deslizadores y animacion. LENTO = lo que demora Power BI en devolver cada cambio. F = filtros guardados en la hoja (sobreviven al salir y volver)
+window.F = {}; window.KEY = 'FLS-CL-001|SKU-1'; window.LENTO = 150; window.LOG = []; let v;
+const P = powerbi.visuals.plugins.flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A;
+const upd = () => v.update({ viewport: {}, type: 2, jsonFilters: Object.keys(F).map(c => ({ target: { table: 'x', column: c }, values: [F[c]] })), dataViews: [{ metadata: { columns: [], objects: { vista: { modo: 'simall' } } }, table: { columns: ['seg', 'total', 'tema'].map(r => ({ roles: { [r]: true } })), rows: KEY ? [[KEY, 158, 'oscuro']] : [] } }] });
+window.equipo = k => { KEY = k; setTimeout(upd, LENTO); };
+window.abre = () => { if (v && v.destroy) v.destroy(); s.replaceChildren(); v = P.create({ element: s, host: { createSelectionManager: () => ({}), applyJsonFilter: (f, a, b, c) => { if (c === 1) F = {}; else [].concat(f).forEach(x => { F[x.target.column] = x.values[0]; }); LOG.push((F.Avance === undefined ? '-' : F.Avance) + '@' + (Date.now() - T0)); setTimeout(upd, LENTO); } } }); upd(); };
+window.T0 = Date.now(); window.esp = ms => new Promise(r => setTimeout(r, ms));
+window.est = () => ({ F: JSON.stringify(F), boton: s.querySelector('.pt').textContent, barra: s.querySelector('.fill').style.width });
+abre(); window.listo = true;
+</script></body></html>

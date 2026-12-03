@@ -1,0 +1,14 @@
+table SimAvance
+	lineageTag: fd9761d6-998f-6378-a017-9de9205fc996
+
+	column Avance
+		dataType: int64
+		formatString: 0"%"
+		lineageTag: 55667ae4-3a97-32d9-7bd5-c37358b96efe
+		summarizeBy: none
+		sourceColumn: [Avance]
+
+	partition SimAvance = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 100, 1), "Avance", [Value])
+

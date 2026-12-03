@@ -1,0 +1,395 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "afb36256a147fd965e58",
+  "position": {
+    "x": 10,
+    "y": 130,
+    "z": 3,
+    "height": 1140,
+    "width": 1900,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A",
+    "query": {
+      "queryState": {
+        "snId": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SenEquipo"
+                    }
+                  },
+                  "Property": "EquipoId"
+                }
+              },
+              "queryRef": "SenEquipo.EquipoId",
+              "nativeQueryRef": "EquipoId"
+            }
+          ]
+        },
+        "tag": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SenEquipo"
+                    }
+                  },
+                  "Property": "Tag"
+                }
+              },
+              "queryRef": "SenEquipo.Tag",
+              "nativeQueryRef": "Tag"
+            }
+          ]
+        },
+        "modelo": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SenEquipo"
+                    }
+                  },
+                  "Property": "Modelo"
+                }
+              },
+              "queryRef": "SenEquipo.Modelo",
+              "nativeQueryRef": "Modelo"
+            }
+          ]
+        },
+        "faena": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SenEquipo"
+                    }
+                  },
+                  "Property": "Faena"
+                }
+              },
+              "queryRef": "SenEquipo.Faena",
+              "nativeQueryRef": "Faena"
+            }
+          ]
+        },
+        "region": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SenEquipo"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "SenEquipo.Region",
+              "nativeQueryRef": "Region"
+            }
+          ]
+        },
+        "componente": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SenEquipo"
+                    }
+                  },
+                  "Property": "Componente"
+                }
+              },
+              "queryRef": "SenEquipo.Componente",
+              "nativeQueryRef": "Componente"
+            }
+          ]
+        },
+        "mineral": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SenEquipo"
+                    }
+                  },
+                  "Property": "Mineral"
+                }
+              },
+              "queryRef": "SenEquipo.Mineral",
+              "nativeQueryRef": "Mineral"
+            }
+          ]
+        },
+        "estado": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SenEquipo"
+                    }
+                  },
+                  "Property": "EstadoBase"
+                }
+              },
+              "queryRef": "SenEquipo.EstadoBase",
+              "nativeQueryRef": "EstadoBase"
+            }
+          ]
+        },
+        "tr": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SenEquipo"
+                    }
+                  },
+                  "Property": "TRPct"
+                }
+              },
+              "queryRef": "SenEquipo.TRPct",
+              "nativeQueryRef": "TRPct"
+            }
+          ]
+        },
+        "mapaX": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFaena"
+                    }
+                  },
+                  "Property": "MapaX"
+                }
+              },
+              "queryRef": "DimFaena.MapaX",
+              "nativeQueryRef": "MapaX"
+            }
+          ]
+        },
+        "mapaY": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFaena"
+                    }
+                  },
+                  "Property": "MapaY"
+                }
+              },
+              "queryRef": "DimFaena.MapaY",
+              "nativeQueryRef": "MapaY"
+            }
+          ]
+        },
+        "mapaLado": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFaena"
+                    }
+                  },
+                  "Property": "MapaLado"
+                }
+              },
+              "queryRef": "DimFaena.MapaLado",
+              "nativeQueryRef": "MapaLado"
+            }
+          ]
+        },
+        "mapaEtiquetaY": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFaena"
+                    }
+                  },
+                  "Property": "MapaEtiquetaY"
+                }
+              },
+              "queryRef": "DimFaena.MapaEtiquetaY",
+              "nativeQueryRef": "MapaEtiquetaY"
+            }
+          ]
+        },
+        "snEq": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SenEquipo"
+                    }
+                  },
+                  "Property": "DatosEquipo"
+                }
+              },
+              "queryRef": "SenEquipo.DatosEquipo",
+              "nativeQueryRef": "DatosEquipo"
+            }
+          ]
+        },
+        "snLec": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SenLectura"
+                    }
+                  },
+                  "Property": "DatosSensor"
+                }
+              },
+              "queryRef": "SenLectura.DatosSensor",
+              "nativeQueryRef": "DatosSensor"
+            }
+          ]
+        },
+        "tema": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tema Texto Sen"
+                }
+              },
+              "queryRef": "_Medidas.Tema Texto Sen",
+              "nativeQueryRef": "Tema Texto Sen"
+            }
+          ]
+        },
+        "seg": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tema Sen Equipo"
+                }
+              },
+              "queryRef": "_Medidas.Tema Sen Equipo",
+              "nativeQueryRef": "Tema Sen Equipo"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vista": [
+        {
+          "properties": {
+            "modo": {
+              "expr": {
+                "Literal": {
+                  "Value": "'sensores'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

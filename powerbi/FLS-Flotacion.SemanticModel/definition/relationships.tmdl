@@ -1,0 +1,49 @@
+relationship DimRepuesto_Equipo_Key_DimEquipo_Equipo_Key
+	fromColumn: DimRepuesto.Equipo_Key
+	toColumn: DimEquipo.Equipo_Key
+
+relationship Flota_Modelo_DimModelo_Modelo
+	fromColumn: Flota.Modelo
+	toColumn: DimModelo.Modelo
+
+relationship Flota_Repuesto_Key_DimRepuesto_Repuesto_Key
+	crossFilteringBehavior: bothDirections
+	fromColumn: Flota.Repuesto_Key
+	toColumn: DimRepuesto.Repuesto_Key
+
+relationship Flota_Faena_DimFaena_Faena
+	fromColumn: Flota.Faena
+	toColumn: DimFaena.Faena
+
+relationship ContratoFaena_Faena_DimFaena_Faena
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: ContratoFaena.Faena
+	toColumn: DimFaena.Faena
+
+relationship ContratoFaena_Nivel_DimSLA_Nivel
+	fromColumn: ContratoFaena.Nivel
+	toColumn: DimSLA.Nivel
+
+relationship Bodega_SKU_DimRepuesto_SKU
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Bodega.SKU
+	toColumn: DimRepuesto.SKU
+
+relationship Transito_SKU_DimRepuesto_SKU
+	fromColumn: Transito.SKU
+	toColumn: DimRepuesto.SKU
+
+relationship SenLectura_EquipoId_SenEquipo_EquipoId
+	fromColumn: SenLectura.EquipoId
+	toColumn: SenEquipo.EquipoId
+
+relationship SenEquipo_Faena_DimFaena_Faena
+	fromColumn: SenEquipo.Faena
+	toColumn: DimFaena.Faena
+
+relationship Agenda_Tag_Flota_Tag
+	fromColumn: Agenda.Tag
+	toColumn: Flota.Tag
+

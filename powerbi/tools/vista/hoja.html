@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Vista previa</title><link rel="stylesheet" href="../harness/visual.css"><link rel="stylesheet" href="../harness/gem.css">
+<style>body{margin:0}#pg{position:relative;overflow:hidden}.vx{position:absolute;box-sizing:border-box}.vx iframe{border:0;width:100%;height:100%;display:block}.bx{display:flex;align-items:center;justify-content:center;border:1px solid;box-sizing:border-box;font-family:"Segoe UI";font-weight:600;white-space:nowrap;overflow:hidden}</style></head><body><div id="pg"></div>
+<script>window.powerbi={visuals:{plugins:{}}};</script><script src="../harness/visual.js"></script><script src="../harness/gem.js"></script>
+<script>
+// hoja.html?p=<n de pagina>&t=claro|oscuro&ver=todo (incluye ocultos)
+(async () => {
+  const U = new URLSearchParams(location.search), claro = U.get('t') === 'claro', D = await (await fetch('datos/paginas.json')).json(), Q = await (await fetch('datos/resultados.json')).json();
+  const P = D.pages[+U.get('p') || 0], el = document.getElementById('pg'), MV = Q[claro ? D.mc : D.mo][0] || [], g = x => x && x.m ? MV[D.medidas.indexOf(x.m)] : x;
+  el.style.cssText += `width:${P.w}px;height:${P.h}px;background:${P.bg || '#1e293b'}`; document.title = P.name;
+  // margen que agrega el tema del informe cuando el visual no define el suyo
+  const PAD = [14, 16, 16, 16]; window.ERR = [];
+  for (const v of P.v) {
+    const bm = D.bm[U.get('bm')]; if (U.get('ver') !== 'todo' && (bm && v.id in bm ? bm[v.id] : v.oculto)) continue;
+    const d = document.createElement('div'); d.className = 'vx'; d.dataset.id = v.id; d.dataset.k = v.modo || (v.t.startsWith('html') ? 'html' : v.t); d.style.cssText = `left:${v.x}px;top:${v.y}px;width:${v.w}px;height:${v.h}px`;
+    if (v.t === 'actionButton') { d.classList.add('bx'); d.style.cssText += `;background:${g(v.fill)};color:${g(v.color)};border-color:${g(v.line)};border-radius:${Math.min(v.h / 2, g(v.rad) || 0)}px;font-size:${(g(v.size) || 10) * 4 / 3}px`; d.textContent = g(v.text) || ''; el.appendChild(d); continue; }
+    if (v.qo === undefined) { el.appendChild(d); continue; }
+    const p = v.pad ? v.pad.map((x, i) => x === undefined ? PAD[i] : +x) : PAD; d.style.padding = p.map(x => x + 'px').join(' '); el.appendChild(d);
+    const rows = Q[claro ? v.qc : v.qo] || [];
+    if (v.t.startsWith('htmlContent')) { const f = document.createElement('iframe'); f.srcdoc = `<!doctype html><body style="margin:0">${(rows[0] || [''])[0] || ''}</body>`; d.appendChild(f); continue; }
+    const pl = window.powerbi.visuals.plugins[v.t]; if (!pl) { d.style.outline = '1px dashed #666'; continue; }
+    const box = document.createElement('div'); box.style.cssText = 'position:relative;width:100%;height:100%;overflow:hidden'; d.appendChild(box);
+    try {
+      const host = { applyJsonFilter() { }, createSelectionManager: () => ({}), storageV2Service: { set: async () => { }, get: async () => '' }, downloadService: {} };
+      const t0 = performance.now(), o = pl.create({ element: box, host });
+      (window.VV = window.VV || {})[v.modo] = { pl, host, v, rows };
+      o.update({ viewport: { width: box.clientWidth, height: box.clientHeight }, type: 2, jsonFilters: [], dataViews: [{ metadata: { columns: [], objects: { vista: { modo: v.modo } } }, table: { columns: v.orden.map(r => ({ displayName: r, roles: { [r]: true } })), rows } }] });
+      (window.TT = window.TT || []).push([v.modo, Math.round(performance.now() - t0)]);
+    } catch (e) { ERR.push(v.modo + ': ' + e.stack); }
+  }
+  if (U.get('clic')) document.querySelector(U.get('clic')).click(); // clic=<selector>: hace un clic antes de la captura
+  window.listo = true;
+})().catch(e => { window.listo = 'ERR ' + e.stack; document.body.textContent = e.stack; });
+// revisa textos cortados o chicos y contraste bajo
+window.revisa = () => {
+  const out = [], lum = c => { const a = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * a[0] + .7152 * a[1] + .0722 * a[2]; }, rgb = s => { const m = (s.match(/[\d.]+/g) || []).map(Number); return s.startsWith('color(') ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] === undefined ? 1 : m[3]] : [m[0], m[1], m[2], m[3] === undefined ? 1 : m[3]]; };
+  const mira = (root, win, k, base) => { for (const e of root.querySelectorAll('*')) {
+    if (['STYLE', 'SCRIPT', 'OPTION'].includes(e.tagName) || e.closest('svg')) continue; const tx = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(' ').trim(); const cs = win.getComputedStyle(e), r = e.getBoundingClientRect(); if (!r.width || cs.visibility === 'hidden') continue;
+    if (['auto', 'hidden', 'scroll'].includes(cs.overflowX) && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 20) out.push([k, 'ancho cortado ' + (e.scrollWidth - e.clientWidth), (e.innerText || '').slice(0, 50)]);
+    if (cs.overflowY === 'hidden' && e.scrollHeight > e.clientHeight + 4 && e.clientHeight > 12) out.push([k, 'alto cortado ' + (e.scrollHeight - e.clientHeight), (e.innerText || '').slice(0, 50)]);
+    if (!tx) continue; const fs = parseFloat(cs.fontSize) * (k === 'sensores' ? .8 : 1); if (fs < 11.9) out.push([k, 'chico ' + fs.toFixed(1), tx.slice(0, 40)]);
+    let b = null, n = e; const capas = []; while (n && n.nodeType === 1) { const c = rgb(win.getComputedStyle(n).backgroundColor); if (c[3] > 0) { capas.push(c); if (c[3] >= .99) break; } n = n.parentElement; }
+    b = capas.length && capas[capas.length - 1][3] >= .99 ? capas.pop().slice(0, 3) : base; while (capas.length) { const c = capas.pop(); b = b.map((v, i) => v * (1 - c[3]) + c[i] * c[3]); }
+    const f = rgb(cs.color), ff = f.slice(0, 3).map((v, i) => v * f[3] + b[i] * (1 - f[3])), l1 = lum(ff), l2 = lum(b), ct = (Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05); if (ct < 3 && +cs.opacity > .5) out.push([k, 'contraste ' + ct.toFixed(1), tx.slice(0, 40)]); } };
+  const base = rgb(getComputedStyle(document.getElementById('pg')).backgroundColor).slice(0, 3);
+  document.querySelectorAll('.vx').forEach(d => { const f = d.querySelector('iframe'); if (f) mira(f.contentDocument.body, f.contentWindow, 'html ' + (f.contentDocument.body.innerText || '').trim().slice(0, 18), base); else if (d.classList.contains('bx')) { if (d.scrollWidth > d.clientWidth + 2) out.push(['boton', 'ancho cortado', d.textContent]); } else mira(d, window, d.dataset.k, base); });
+  const m = {}; out.forEach(o => { const k = o[0] + ' | ' + o[1].replace(/ [\d.]+$/, x => o[1].startsWith('chico') || o[1].startsWith('contr') ? x : ' ' + Math.round(+x)); (m[k] = m[k] || []).push(o[2]); }); return Object.entries(m).map(([k, v]) => k + ' x' + v.length + ': ' + [...new Set(v)].slice(0, 3).join(' / '));
+};
+// rendimiento: dibuja un visual con N veces mas filas (equipos inventados)
+window.crece = async (modo, N) => { const { pl, host, v, rows } = VV[modo], ix = r => v.orden.indexOf(r), big = []; for (let k = 0; k < N; k++) for (const r of rows) { const c = r.slice(); if (k) for (const q of ['tag', 'agId', 'snId']) if (ix(q) >= 0) c[ix(q)] = typeof c[ix(q)] === 'number' ? c[ix(q)] + k * 100000 : c[ix(q)] + '-' + k; big.push(c); } const d = document.createElement('div'); d.style.cssText = `position:absolute;left:0;top:0;width:${v.w}px;height:${v.h}px`; document.body.appendChild(d); const dv = () => ({ viewport: { width: v.w, height: v.h }, type: 2, jsonFilters: [], dataViews: [{ metadata: { columns: [], objects: { vista: { modo } } }, table: { columns: v.orden.map(r => ({ displayName: r, roles: { [r]: true } })), rows: big.slice() } }] }); const t0 = performance.now(), o = pl.create({ element: d, host }); o.update(dv()); d.offsetHeight; const t1 = performance.now(); o.update(dv()); d.offsetHeight; const t2 = performance.now(); return big.length + ' filas: ' + Math.round(t1 - t0) + ' / ' + Math.round(t2 - t1) + ' / ' + d.querySelectorAll('*').length; };
+// numeros grandes
+window.grandes = () => { const m = {}; const mira = (root, win, k, z) => root.querySelectorAll('*').forEach(e => { const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(''); const s = parseFloat(win.getComputedStyle(e).fontSize) * z; if (t && s >= 17 && !e.closest('svg')) (m[s.toFixed(1)] = m[s.toFixed(1)] || []).push(k + ':' + t.slice(0, 22)); }); document.querySelectorAll('.vx').forEach(d => { const f = d.querySelector('iframe'); f ? mira(f.contentDocument, f.contentWindow, 'html', 1) : mira(d, window, d.dataset.k, d.dataset.k === 'sensores' ? .8 : 1); }); for (const k in m) m[k] = [...new Set(m[k])].slice(0, 7).join(' · '); return m; };
+</script></body></html>

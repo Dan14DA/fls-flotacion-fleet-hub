@@ -1,0 +1,17 @@
+# Power BI: ajustes locales y cache
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+
+# Visuales: dependencias y compilados
+visuals/*/node_modules/
+visuals/*/dist/
+visuals/*/.tmp/
+visuals/*/webpack.statistics*.html
+
+# Pruebas y respaldos locales
+tools/harness/visual.*
+tools/harness/gem.*
+tools/vista/datos/
+_bak_*/
+*.bak*

@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>harness4</title><link rel="stylesheet" href="visual.css">
+<style>body{margin:0;background:#1e293b}div.h{position:relative;width:420px;height:48px;margin:8px}</style></head><body>
+<div class="h" id="tx"></div><div class="h" id="rx0"></div><div class="h" id="rx1"></div><div class="h" id="sim" style="width:1900px;height:66px"></div><div class="h" id="inv" style="width:1250px;height:500px"></div>
+<script>window.powerbi={visuals:{plugins:{}}};</script><script src="visual.js"></script>
+<script>
+// seguimiento de equipo entre hojas: emisor, receptor, simulador e inventario
+const P = powerbi.visuals.plugins.flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A;
+window.C = {};
+const mk = (id, mode) => {
+  C[id] = [];
+  const host = { createSelectionManager: () => ({}), applyJsonFilter: (f, o, p, a) => C[id].push(a === 1 ? 'quitar' : (Array.isArray(f) ? f : [f]).map(x => x.target.column + '=' + x.values).join(' & ')) };
+  const v = P.create({ element: document.getElementById(id), host });
+  return (roles, rows, jf) => v.update({ dataViews: [{ metadata: { columns: [], objects: { vista: { modo: mode } } }, table: { columns: roles.map(r => ({ displayName: r, roles: { [r]: true } })), rows } }], jsonFilters: jf || [], viewport: { width: 400, height: 48 }, type: 2 });
+};
+window.T = { tx: mk('tx', 'synctx'), rx0: mk('rx0', 'syncrx'), rx1: mk('rx1', 'syncrx'), sim: mk('sim', 'simctl'), inv: mk('inv', 'inventario') };
+</script></body></html>

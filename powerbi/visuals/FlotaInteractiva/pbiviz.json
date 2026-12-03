@@ -1,0 +1,26 @@
+{
+  "visual": {
+    "name": "flotaInteractiva",
+    "displayName": "FLS Flota Interactiva",
+    "guid": "flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A",
+    "visualClassName": "Visual",
+    "version": "1.23.0.0",
+    "description": "Mapa de faenas y tabla de flota con selección que filtra el informe",
+    "supportUrl": "https://example.com",
+    "gitHubUrl": ""
+  },
+  "apiVersion": "5.11.1",
+  "author": {
+    "name": "FLS Demo",
+    "email": "demo@example.com"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "externalJS": null,
+  "style": "style/visual.less",
+  "capabilities": "capabilities.json",
+  "dependencies": null,
+  "stringResources": [],
+  "version": "1.23.0.0"
+}

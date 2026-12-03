@@ -1,0 +1,6 @@
+// compara por contenido (no por formato) las paginas protegidas con un respaldo: node tools/compara.js _bak_xxx
+const fs=require('fs'),R=__dirname+'/../',B=R+process.argv[2]+'/',P='FLS-Flotacion.Report/definition/pages/';
+const n=o=>Array.isArray(o)?o.map(n):o&&typeof o==='object'?Object.fromEntries(Object.keys(o).sort().map(k=>[k,n(o[k])])):o,J=f=>JSON.stringify(n(JSON.parse(fs.readFileSync(f))));
+for(const p of ['0c1f5e7a9b3d2e4f6a81','341cf7f7d564616a8fc2','2996dd1df0a09850594e']){const a=fs.readdirSync(B+P+p+'/visuals'),b=fs.readdirSync(R+P+p+'/visuals');
+console.log(p,'nuevos:',b.filter(x=>!a.includes(x)).join(),'| quitados:',a.filter(x=>!b.includes(x)).join(),'| cambiados:',a.filter(x=>b.includes(x)&&J(B+P+p+'/visuals/'+x+'/visual.json')!==J(R+P+p+'/visuals/'+x+'/visual.json')).join());}
+const ids={};for(const p of fs.readdirSync(R+P)){if(!fs.existsSync(R+P+p+'/page.json'))continue;const v=fs.readdirSync(R+P+p+'/visuals'),j=JSON.parse(fs.readFileSync(R+P+p+'/page.json'));const m=(j.visualInteractions||[]).filter(i=>!v.includes(i.source)||!v.includes(i.target));const k=(j.visualInteractions||[]).map(i=>i.source+i.target);console.log(j.displayName,'interacciones',k.length,'rotas',m.length,'repetidas',k.length-new Set(k).size);}

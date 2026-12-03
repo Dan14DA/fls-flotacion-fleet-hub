@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>harness10</title><link rel="stylesheet" href="visual.css">
+<style>body{margin:0;background:#1e293b;position:relative;height:1500px}.v{position:absolute}</style></head><body>
+<div class="v" id="cal" style="left:10px;top:10px;width:1290px;height:720px"></div><div class="v" id="dia" style="left:1310px;top:10px;width:600px;height:720px"></div>
+<div class="v" id="mes" style="left:10px;top:740px;width:1900px;height:210px"></div><div class="v" id="prog" style="left:10px;top:960px;width:1900px;height:500px"></div>
+<script>window.powerbi={visuals:{plugins:{}}};</script><script src="visual.js"></script>
+<script>
+// Agenda completa: filtros entre visuales como en el informe. sigue(tag) = equipo en seguimiento. AUTO = el filtro propio tambien llega al propio visual (no se sabe si Power BI lo hace: probar ambos)
+window.F = {}; window.EQ = ''; window.AUTO = false; window.LOG = []; const V = {}, LL = { dia: ['cal', 'mes', 'prog'], cal: [], mes: [], prog: [] };
+const R = ['agId', 'tag', 'modelo', 'componente', 'faena', 'estado', 'tr', 'fecha', 'pedir', 'dias', 'dur', 'nodo', 'atrasado', 'mesIdx', 'total', 'tema', 'seg'];
+(async () => {
+  const A = await (await fetch('/tools/data/agenda.json')).json(), hoy = new Date(); hoy.setHours(0, 0, 0, 0); const mas = n => { const d = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + n), w = d.getDay(); d.setDate(d.getDate() - (w === 6 ? 1 : w === 0 ? 2 : 0)); return d; };
+  const rows = A.map(a => { const f = mas(a[6]); return [a[0], a[1], a[2], a[4], a[3], a[6] <= 7 ? 'Urgente' : a[6] <= 30 ? 'Próxima' : 'Planificada', a[5], f, mas(a[6] - a[9]), a[6], a[7], a[8], 0, (f.getFullYear() - hoy.getFullYear()) * 12 + f.getMonth() - hoy.getMonth(), 100, 'oscuro']; });
+  const upd = k => setTimeout(() => { let r = rows; if (EQ) r = r.filter(x => x[1] === EQ); for (const s of [...LL[k], ...(AUTO ? [k] : [])]) if (F[s]) r = r.filter(x => F[s].includes(x[0]));
+    V[k].update({ viewport: {}, type: 2, jsonFilters: F[k] ? [{ target: { table: 'Agenda', column: 'AgendaId' }, values: F[k] }] : [], dataViews: [{ metadata: { columns: [], objects: { vista: { modo: { cal: 'calendario', mes: 'meses', prog: 'programa', dia: 'dia' }[k] } } }, table: { columns: R.map(q => ({ displayName: q, roles: { [q]: true } })), rows: r.map(x => [...x, EQ || '-']) } }] }); }, 60);
+  const todo = () => Object.keys(V).forEach(upd);
+  for (const k of Object.keys(LL)) V[k] = powerbi.visuals.plugins.flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A.create({ element: document.getElementById(k), host: { applyJsonFilter: (f, a, b, c) => { const g = [].concat(f)[0]; if (g && g.target.table === 'Flota') { EQ = g.values[0]; todo(); return; } if (c === 1 && k === 'dia') return; F[k] = c === 1 || !g ? null : g.values; LOG.push(k + '=' + (F[k] || '-')); todo(); } } });
+  window.sigue = t => { EQ = t; todo(); }; window.esp = ms => new Promise(r => setTimeout(r, ms));
+  window.est = () => ({ mes: document.querySelector('#cal .ctitle').textContent, eventos: [...document.querySelectorAll('#cal .cnt')].reduce((a, e) => a + +e.textContent, 0), celda: [...document.querySelectorAll('#cal .cell.sel')].map(e => e.dataset.k).join(), dia: document.querySelector('#dia h3').textContent, tags: [...document.querySelectorAll('#dia .tag')].map(e => e.textContent).join(), prog: document.querySelectorAll('#prog tbody tr[data-i]').length, F: JSON.stringify(F), log: LOG.splice(0).join(' | ') });
+  todo(); window.listo = true;
+})().catch(e => { window.listo = 'ERR ' + e.stack; });
+</script></body></html>

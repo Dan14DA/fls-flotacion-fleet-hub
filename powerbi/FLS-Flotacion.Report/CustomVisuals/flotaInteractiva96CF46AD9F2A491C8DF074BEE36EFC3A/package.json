@@ -1,0 +1,29 @@
+{
+  "version": "1.23.0.0",
+  "author": {
+    "name": "FLS Demo",
+    "email": "demo@example.com"
+  },
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A.pbiviz.json"
+    }
+  ],
+  "visual": {
+    "name": "flotaInteractiva",
+    "displayName": "FLS Flota Interactiva",
+    "guid": "flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A",
+    "visualClassName": "Visual",
+    "version": "1.23.0.0",
+    "description": "Mapa de faenas y tabla de flota con selección que filtra el informe",
+    "supportUrl": "https://example.com",
+    "gitHubUrl": ""
+  },
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Vista inicial",
+  "name": "8a1f3c5e7d9b2a4c6e01",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "6b2d0a4c8e1f3a5b7c91",
+      "6b2d0a4c8e1f3a5b7c92"
+    ],
+    "suppressActiveSection": true,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "341cf7f7d564616a8fc2",
+    "sections": {
+      "341cf7f7d564616a8fc2": {
+        "visualContainers": {
+          "6b2d0a4c8e1f3a5b7c91": {
+            "singleVisual": {}
+          },
+          "6b2d0a4c8e1f3a5b7c92": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1004 @@
+/// Tabla contenedora de medidas DAX
+table _Medidas
+	lineageTag: 6ec75973-9ed0-42c8-b1c4-3f7c35a60656
+
+	measure Equipos = COUNTROWS(Flota)
+		formatString: #,0
+		displayFolder: Flota
+		lineageTag: a1ac3607-bdbb-4683-b5a1-28dbd065caac
+
+	measure 'Equipos En Mantención' = CALCULATE([Equipos], Flota[Estado] = "En Mantención")
+		formatString: #,0
+		displayFolder: Flota
+		lineageTag: 2122c2b7-bf7e-4e97-9aba-0eba032001cb
+
+	measure 'Equipos En Alerta' = CALCULATE([Equipos], Flota[Estado] = "Alerta Preventiva")
+		formatString: #,0
+		displayFolder: Flota
+		lineageTag: 9e986092-5ae9-4ecf-badb-6c6064a884f8
+
+	measure 'Equipos Normales' = CALCULATE([Equipos], Flota[Estado] = "Normal")
+		formatString: #,0
+		displayFolder: Flota
+		lineageTag: 993e582a-d27c-42e9-ba38-835b082b69a6
+
+	measure 'TR Promedio %' = AVERAGE(Flota[TRPct]) / 100
+		formatString: 0.0%
+		displayFolder: Flota
+		lineageTag: 8d38f806-6a2a-4106-bf4e-20c5d063cd88
+
+	measure 'Días Restantes Promedio' = AVERAGEX(Flota, RELATED(DimRepuesto[VidaBaseDias]) * Flota[TRPct] / 100)
+		formatString: #,0
+		displayFolder: Flota
+		lineageTag: 54455914-8049-4a22-863f-3021270deba9
+
+	measure 'Equipos Con Contrato' = CALCULATE([Equipos], ContratoFaena[ConContrato] = TRUE())
+		formatString: #,0
+		displayFolder: SLA
+		lineageTag: 930065e0-365e-4c48-87ae-421e621366b1
+
+	measure '% Equipos Con Contrato' = DIVIDE([Equipos Con Contrato], [Equipos])
+		formatString: 0%
+		displayFolder: SLA
+		lineageTag: 53113555-4292-4b52-9331-834a18b2e1b2
+
+	measure 'Faenas Con Contrato' = CALCULATE(COUNTROWS(ContratoFaena), ContratoFaena[ConContrato] = TRUE())
+		formatString: #,0
+		displayFolder: SLA
+		lineageTag: 5c159c16-a8e8-46c2-9e48-27230f25fa16
+
+	measure 'Cumplimiento SLA %' = AVERAGE(ContratoFaena[CumplimientoSLAPct]) / 100
+		formatString: 0.0%
+		displayFolder: SLA
+		lineageTag: 4acf2236-31c5-41d0-a9d5-65908bd93bda
+
+	measure 'Stock Pañol' = SUM(Bodega[StockPanol])
+		formatString: #,0
+		displayFolder: Bodega
+		lineageTag: d11ba85d-f05a-4ee7-b2a7-03ea0f5159f9
+
+	measure 'Stock Santiago' = SUM(Bodega[StockSantiago])
+		formatString: #,0
+		displayFolder: Bodega
+		lineageTag: 94ff832b-1dfd-4003-b614-ff75dffe4ff5
+
+	measure 'SKU Sin Stock Pañol' = COUNTROWS(FILTER(Bodega, Bodega[StockPanol] = 0))
+		formatString: #,0
+		displayFolder: Bodega
+		lineageTag: a00911e1-eec5-44b4-bda9-f370ff757f09
+
+	measure 'SKU Sin Stock Santiago' = COUNTROWS(FILTER(Bodega, Bodega[StockSantiago] = 0))
+		formatString: #,0
+		displayFolder: Bodega
+		lineageTag: e989f0a9-0f3d-408b-a22a-8fd82098e27c
+
+	measure 'Estado Stock Pañol' = VAR q = [Stock Pañol] RETURN IF(q = 0, "Sin stock", IF(q <= 2, "Bajo", "OK"))
+		displayFolder: Bodega
+		lineageTag: f53253f6-b0d3-49ed-a82d-665c62160256
+
+	measure 'Unidades En Tránsito' = CALCULATE(SUM(Transito[Cantidad]), Transito[Etapa] IN {"t1", "t2"})
+		formatString: #,0
+		displayFolder: Tránsito
+		lineageTag: 0841ad1d-7f14-4517-b878-711d0e011e66
+
+	measure 'Órdenes En Tránsito' = CALCULATE(COUNTROWS(Transito), Transito[Etapa] IN {"t1", "t2"})
+		formatString: #,0
+		displayFolder: Tránsito
+		lineageTag: 8d65aa75-3423-4399-9414-5580091e52fd
+
+	measure 'Órdenes Atrasadas' = CALCULATE(COUNTROWS(Transito), Transito[Etapa] IN {"t1", "t2"}, Transito[ETADias] < 0)
+		formatString: #,0
+		displayFolder: Tránsito
+		lineageTag: 70e2ad32-e2f8-4e7e-a375-376770983bd2
+
+	measure 'Órdenes En Planta' = CALCULATE(COUNTROWS(Transito), Transito[Etapa] = "planta")
+		formatString: #,0
+		displayFolder: Tránsito
+		lineageTag: 4c06e466-30e0-4ca4-9d09-1750e55416d7
+
+	measure 'Órdenes En CD Santiago' = CALCULATE(COUNTROWS(Transito), Transito[Etapa] = "cd")
+		formatString: #,0
+		displayFolder: Tránsito
+		lineageTag: 29f3a4d6-c70d-4b37-a5b8-4ce570977fd0
+
+	measure 'HTML Título Flota' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			"<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;padding:6px 16px;display:flex;align-items:center;gap:12px;background:var(--p);border:1px solid var(--b);border-radius:14px'><div style='width:40px;height:40px;border-radius:10px;background:#0b2a6b;border:1px solid #1d4ed8;color:#ffffff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center'>FLS</div><div><div style='display:flex;align-items:center;gap:10px'><span style='font-size:21.6px;font-weight:800;color:var(--t)'>FLS - Flotación</span><span style='font-size:12px;font-weight:700;color:var(--ok);background:color-mix(in srgb, var(--ok) 16%, transparent);border:1px solid color-mix(in srgb, var(--ok) 55%, transparent);border-radius:6px;padding:2px 8px'>Chile Fleet Hub</span></div><div style='font-size:15.4px;color:var(--m);margin-top:2px;white-space:nowrap'>Control Logístico, Selección de Componentes y Monitoreo de Base Instalada</div></div></div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: bc3a6815-d2d8-4bd3-8af3-e23c3e877144
+
+	measure 'HTML KPIs Flota' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			"<div style='display:flex;gap:12px;height:100vh;box-sizing:border-box;padding:2px'>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,Arial,sans-serif;'><div><div style='font-size:12.6px;color:var(--t);text-transform:uppercase;letter-spacing:.04em'>Total equipos Chile</div><div style='font-size:31.2px;font-weight:800;color:var(--c);font-family:Consolas,monospace;margin-top:2px'>" & FORMAT(COALESCE([Equipos],0),"#,0") & "</div></div><div style='width:46px;height:46px;border-radius:12px;background:color-mix(in srgb, var(--c) 14%, transparent);border:1px solid color-mix(in srgb, var(--c) 40%, transparent);display:flex;align-items:center;justify-content:center'><svg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M2.5 21.5V10.5l5.5 3.5v-3.5l5.5 3.5v-3.5l5.5 3.5V5h3v16.5z' fill='var(--c)'/><rect x='5' y='17' width='2.2' height='2.6' fill='var(--bg)'/><rect x='10' y='17' width='2.2' height='2.6' fill='var(--bg)'/><rect x='15' y='17' width='2.2' height='2.6' fill='var(--bg)'/></svg></div></div>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,Arial,sans-serif;'><div><div style='font-size:12.6px;color:var(--t);text-transform:uppercase;letter-spacing:.04em'>Estado normal</div><div style='font-size:31.2px;font-weight:800;color:var(--ok);font-family:Consolas,monospace;margin-top:2px'>" & FORMAT(COALESCE([Equipos Normales],0),"#,0") & "</div></div><div style='width:46px;height:46px;border-radius:12px;background:color-mix(in srgb, var(--ok) 14%, transparent);border:1px solid color-mix(in srgb, var(--ok) 40%, transparent);display:flex;align-items:center;justify-content:center'><svg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='10' fill='var(--ok)'/><path d='M7.2 12.4l3.2 3.2 6.4-6.8' fill='none' stroke='var(--bg)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg></div></div>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,Arial,sans-serif;'><div><div style='font-size:12.6px;color:var(--t);text-transform:uppercase;letter-spacing:.04em'>Alerta preventiva</div><div style='font-size:31.2px;font-weight:800;color:var(--w);font-family:Consolas,monospace;margin-top:2px'>" & FORMAT(COALESCE([Equipos En Alerta],0),"#,0") & "</div></div><div style='width:46px;height:46px;border-radius:12px;background:color-mix(in srgb, var(--w) 14%, transparent);border:1px solid color-mix(in srgb, var(--w) 40%, transparent);display:flex;align-items:center;justify-content:center'><svg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M12 2.8l10.2 17.6a.6.6 0 0 1-.5.9H2.3a.6.6 0 0 1-.5-.9z' fill='var(--w)'/><rect x='11' y='9' width='2' height='6' rx='1' fill='var(--bg)'/><circle cx='12' cy='17.6' r='1.2' fill='var(--bg)'/></svg></div></div>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,Arial,sans-serif;'><div><div style='font-size:12.6px;color:var(--t);text-transform:uppercase;letter-spacing:.04em'>En mantención</div><div style='font-size:31.2px;font-weight:800;color:var(--bad);font-family:Consolas,monospace;margin-top:2px'>" & FORMAT(COALESCE([Equipos En Mantención],0),"#,0") & "</div></div><div style='width:46px;height:46px;border-radius:12px;background:color-mix(in srgb, var(--bad) 14%, transparent);border:1px solid color-mix(in srgb, var(--bad) 40%, transparent);display:flex;align-items:center;justify-content:center'><svg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><g fill='none' stroke='var(--bad)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 19.5l8.2-8.2'/><path d='M15.2 8.8a3.6 3.6 0 1 1 3-3l-2 .6-.9-.9.6-2a3.6 3.6 0 0 0-1.9 2.4 3.6 3.6 0 0 0 1.2 3.9z' fill='var(--bad)' stroke='none'/><path d='M19.5 19.5l-8-8'/><path d='M6 4l3.2 1 1.2 3.4-2.4 2.4-3.4-1.2L3.6 6.4z' fill='var(--bad)' stroke='none'/></g></svg></div></div>" & "</div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: 59a7405a-697f-49e2-91cd-fa904b7cff13
+
+	measure 'HTML Panel SLA' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR f = IF(HASONEVALUE(DimFaena[Faena]), VALUES(DimFaena[Faena]), IF(HASONEVALUE(Flota[Faena]), VALUES(Flota[Faena])))
+			VAR one = NOT ISBLANK(f)
+			VAR con = LOOKUPVALUE(ContratoFaena[ConContrato], ContratoFaena[Faena], f) = TRUE()
+			VAR nivel = LOOKUPVALUE(ContratoFaena[Nivel], ContratoFaena[Faena], f)
+			VAR vig = LOOKUPVALUE(ContratoFaena[VigenteHasta], ContratoFaena[Faena], f)
+			VAR cumpl = LOOKUPVALUE(ContratoFaena[CumplimientoSLAPct], ContratoFaena[Faena], f)
+			VAR nEq = CALCULATE(COUNTROWS(Flota), REMOVEFILTERS(Flota), Flota[Faena] = f) + 0
+			VAR cc = IF(cumpl >= 97, "var(--ok)", IF(cumpl >= 93, "var(--w)", "var(--bad)"))
+			VAR nCon = COALESCE([Faenas Con Contrato], 0)
+			VAR nTot = COUNTROWS(ContratoFaena)
+			VAR plat = CALCULATE(COUNTROWS(ContratoFaena), ContratoFaena[Nivel] = "Platinum") + 0
+			VAR gold = CALCULATE(COUNTROWS(ContratoFaena), ContratoFaena[Nivel] = "Gold") + 0
+			VAR silv = CALCULATE(COUNTROWS(ContratoFaena), ContratoFaena[Nivel] = "Silver") + 0
+			VAR meses = DATEDIFF(TODAY(), vig, MONTH)
+			VAR head = "<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;padding:14px 16px;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);overflow:auto'>"
+			VAR resumen =
+			  "<div style='font-weight:800;font-size:15.6px'>▤ Contratos de servicio</div><div style='font-size:15px;line-height:1.6;color:var(--m);margin-top:8px'>"
+			  & nCon & " de " & nTot & " faenas tienen contrato de servicio. Selecciona una faena en el mapa para ver su contrato y sus SLA.</div><div style='margin-top:12px;font-size:15px;line-height:2'>"
+			  & "<div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:6px;background:linear-gradient(135deg,#f8fbff 0%,#c9d6e3 45%,#eef3f9 60%,#aebdcc 100%);border:1px solid #8a9bb0'></span>Platinum <b style='float:right;font-family:Consolas,monospace'>" & plat & "</b></div><div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:6px;background:linear-gradient(135deg,#fff1b8 0%,#e0b43c 45%,#ffe08a 60%,#b8860b 100%);border:1px solid #a87a10'></span>Gold <b style='float:right;font-family:Consolas,monospace'>" & gold & "</b></div><div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:6px;background:linear-gradient(135deg,#ffffff 0%,#c4c8cd 45%,#eceef0 60%,#9aa1a9 100%);border:1px solid #8b9198'></span>Silver <b style='float:right;font-family:Consolas,monospace'>" & silv & "</b></div></div>"
+			VAR sinContrato = "<div style='font-weight:800;font-size:15.6px'>▤ Contrato de servicio · " & f & "</div><div style='margin-top:10px'><span style='display:inline-block;padding:2px 10px;border-radius:999px;font-size:13.2px;font-weight:700;border:1px solid var(--bad);color:var(--bad)'>Sin contrato de servicio</span></div><div style='margin-top:12px;font-size:14.4px;color:var(--m);line-height:1.5'>Esta faena no cuenta con SLA de respuesta ni stock de seguridad. Oportunidad comercial.</div>"
+			VAR detalle = "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px'><div style='font-weight:800;font-size:15.6px'><span style='color:var(--ok)'>▤</span> Contrato de servicio · " & f & "</div><span style='padding:2px 12px;border-radius:999px;font-size:13.2px;font-weight:800;letter-spacing:.03em;box-shadow:inset 0 1px 0 rgba(255,255,255,.7);" & SWITCH(nivel, "Platinum", "background:linear-gradient(135deg,#f2f7ff 0%,#a9c1e2 45%,#e4edfb 60%,#7f9cc4 100%);color:#0f1f3a;border:1px solid #5f7fab", "Gold", "background:linear-gradient(135deg,#fff1b8 0%,#e0b43c 45%,#ffe08a 60%,#b8860b 100%);color:#3a2800;border:1px solid #a87a10", "background:linear-gradient(135deg,#ffffff 0%,#c4c8cd 45%,#eceef0 60%,#9aa1a9 100%);color:#1f2937;border:1px solid #8b9198") & "'>" & nivel & "</span></div><table style='width:100%;border-collapse:collapse;font-size:13.8px;font-family:Consolas,monospace'>"
+			  & "<tr style='border-bottom:1px solid var(--b)'><td style='padding:5px 0;color:var(--m)'>Respuesta a falla crítica</td><td style='padding:5px 0;text-align:right'>" & LOOKUPVALUE(DimSLA[Respuesta], DimSLA[Nivel], nivel) & "</td></tr>" & "<tr style='border-bottom:1px solid var(--b)'><td style='padding:5px 0;color:var(--m)'>Resolución</td><td style='padding:5px 0;text-align:right'>" & LOOKUPVALUE(DimSLA[Resolucion], DimSLA[Nivel], nivel) & "</td></tr>" & "<tr style='border-bottom:1px solid var(--b)'><td style='padding:5px 0;color:var(--m)'>Entrega de repuesto crítico</td><td style='padding:5px 0;text-align:right'>" & LOOKUPVALUE(DimSLA[Entrega], DimSLA[Nivel], nivel) & "</td></tr>" & "<tr style='border-bottom:1px solid var(--b)'><td style='padding:5px 0;color:var(--m)'>Disponibilidad de repuestos críticos</td><td style='padding:5px 0;text-align:right'>" & LOOKUPVALUE(DimSLA[Disponibilidad], DimSLA[Nivel], nivel) & "</td></tr>" & "<tr style='border-bottom:1px solid var(--b)'><td style='padding:5px 0;color:var(--m)'>Stock de seguridad en pañol</td><td style='padding:5px 0;text-align:right'>" & LOOKUPVALUE(DimSLA[StockSeguridad], DimSLA[Nivel], nivel) & "</td></tr>" & "<tr style='border-bottom:1px solid var(--b)'><td style='padding:5px 0;color:var(--m)'>Visitas preventivas</td><td style='padding:5px 0;text-align:right'>" & LOOKUPVALUE(DimSLA[Visitas], DimSLA[Nivel], nivel) & "</td></tr>" & "<tr style='border-bottom:1px solid var(--b)'><td style='padding:5px 0;color:var(--m)'>Soporte</td><td style='padding:5px 0;text-align:right'>" & LOOKUPVALUE(DimSLA[Soporte], DimSLA[Nivel], nivel) & "</td></tr>"
+			  & "<tr style='border-bottom:1px solid var(--b)'><td style='padding:5px 0;color:var(--m)'>Vigencia</td><td style='padding:5px 0;text-align:right'>" & "hasta " & FORMAT(vig, "mmm yyyy", "es-ES") & "</td></tr>"
+			  & "<tr style='border-bottom:1px solid var(--b)'><td style='padding:5px 0;color:var(--m)'>Cumplimiento SLA (12 meses)</td><td style='padding:5px 0;text-align:right'>" & "<b style='color:" & cc & "'>" & cumpl & " %</b>" & "</td></tr>"
+			  & "<tr style='border-bottom:1px solid var(--b)'><td style='padding:5px 0;color:var(--m)'>Equipos cubiertos</td><td style='padding:5px 0;text-align:right'>" & nEq & "</td></tr>" & "</table>"
+			RETURN head & IF(NOT one, resumen, IF(con, detalle, sinContrato)) & "</div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: 747fe029-23c5-4f37-9ebf-49a92a727397
+
+	measure 'HTML Ficha Equipo' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR tag = MIN(Flota[Tag])
+			VAR modelo = CALCULATE(MAX(Flota[Modelo]), Flota[Tag] = tag)
+			VAR trv = CALCULATE(MAX(Flota[TRPct]), Flota[Tag] = tag)
+			VAR faena = CALCULATE(MAX(Flota[Faena]), Flota[Tag] = tag)
+			VAR pk = CALCULATE(MAX(Flota[Repuesto_Key]), Flota[Tag] = tag)
+			VAR sku = LOOKUPVALUE(DimRepuesto[SKU], DimRepuesto[Repuesto_Key], pk)
+			VAR comp = LOOKUPVALUE(DimRepuesto[Repuesto], DimRepuesto[Repuesto_Key], pk)
+			VAR vida = LOOKUPVALUE(DimRepuesto[VidaBaseDias], DimRepuesto[Repuesto_Key], pk)
+			VAR ltp = LOOKUPVALUE(DimRepuesto[LeadTimePanolDias], DimRepuesto[Repuesto_Key], pk)
+			VAR lts = LOOKUPVALUE(DimRepuesto[LeadTimeSantiagoDias], DimRepuesto[Repuesto_Key], pk)
+			VAR ltf = LOOKUPVALUE(DimRepuesto[LeadTimeFabricaDias], DimRepuesto[Repuesto_Key], pk)
+			VAR pan = LOOKUPVALUE(Bodega[StockPanol], Bodega[SKU], sku)
+			VAR san = LOOKUPVALUE(Bodega[StockSantiago], Bodega[SKU], sku)
+			VAR eqk = LOOKUPVALUE(DimModelo[Equipo_Key], DimModelo[Modelo], modelo)
+			VAR dsc = LOOKUPVALUE(DimEquipo[Descripcion], DimEquipo[Equipo_Key], eqk)
+			VAR d1 = LOOKUPVALUE(DimEquipo[Destacado1], DimEquipo[Equipo_Key], eqk)
+			VAR d2 = LOOKUPVALUE(DimEquipo[Destacado2], DimEquipo[Equipo_Key], eqk)
+			VAR d3 = LOOKUPVALUE(DimEquipo[Destacado3], DimEquipo[Equipo_Key], eqk)
+			VAR lnk = LOOKUPVALUE(DimEquipo[EnlaceTexto], DimEquipo[Equipo_Key], eqk)
+			VAR foto = LOOKUPVALUE(DimEquipo[Foto], DimEquipo[Equipo_Key], eqk)
+			VAR region = LOOKUPVALUE(DimFaena[Region], DimFaena[Faena], faena)
+			VAR mineral = LOOKUPVALUE(DimFaena[Mineral], DimFaena[Faena], faena)
+			VAR dias = ROUND(vida * trv / 100, 0)
+			VAR fecha = TODAY() + dias
+			VAR prio = IF(dias <= 30, "Urgente", IF(dias <= 90, "Próxima", "Programada"))
+			VAR pcol = IF(dias <= 30, "var(--bad)", IF(dias <= 90, "var(--w)", "var(--ok)"))
+			VAR trc = IF(trv < 20, "var(--bad)", IF(trv < 40, "var(--w)", "var(--ok)"))
+			VAR cl1 = "<div style='background:var(--bg);border:1px solid var(--b);border-radius:8px;padding:6px 10px;min-height:52px;box-sizing:border-box'><div style='font-family:Segoe UI,Arial;font-size:12px;color:var(--mu);text-transform:uppercase'>"
+			VAR cl2 = "</div><div style='font-weight:800;font-size:14.4px;"
+			VAR cl3 = "</div></div>"
+			RETURN
+			"<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;padding:14px 18px 58px;color:var(--t);display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative'><div style='display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--b);padding-bottom:8px;height:36px;box-sizing:border-box;flex:none'><div style='font-size:14.4px;font-weight:800;letter-spacing:.05em;text-transform:uppercase'><span style='color:var(--c)'>◉</span> Ficha técnica &amp; detalles del equipo seleccionado</div><span style='font-family:Consolas,monospace;font-weight:800;font-size:14.4px;color:var(--c);background:color-mix(in srgb, var(--c) 18%, transparent);border:1px solid color-mix(in srgb, var(--c) 55%, transparent);border-radius:6px;padding:3px 10px'>" & tag & "</span></div><div style='display:flex;gap:18px;flex:1;min-height:0'>" &
+			"<div style='width:330px;flex:none;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:10px'><div style='width:100%;height:170px;flex:none;border-radius:10px;background:var(--p);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px;box-sizing:border-box'><img alt='' style='max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#ffffff;padding:4px' src='" & foto & "'/></div><div style='font-weight:800;font-size:15.6px'>" & modelo & " (" & tag & ")" & " <span style='display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid " & trc & ";color:" & trc & "'>TR " & trv & "%</span></div><div style='font-family:Consolas,monospace;font-size:13.2px;color:var(--m)'>Faena " & faena & " • Región de " & region & "</div></div>" &
+			"<div style='flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;overflow:hidden'><div style='font-size:14.4px;color:var(--t2);line-height:1.5;height:66px;flex:none;overflow:hidden'>" & dsc & "</div><div style='display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:62px 62px;gap:8px;font-family:Consolas,monospace;flex:none'>" &
+			cl1 & "Componente actual" & cl2 & "color:var(--c)'>" & comp & cl3 &
+			cl1 & "Mín. vida base" & cl2 & "color:var(--ok)'>" & vida & " Días" & cl3 &
+			cl1 & "Procesamiento mineral" & cl2 & "color:var(--c)'>" & mineral & cl3 &
+			cl1 & "Pañol faena" & cl2 & "color:" & IF(pan > 0, "var(--ok)", "var(--mu)") & "'>" & pan & " un</div><div style='font-size:12px;color:var(--m)'>LT " & ltp & " d" & cl3 &
+			cl1 & "CD Santiago" & cl2 & "color:" & IF(san > 0, "var(--w)", "var(--mu)") & "'>" & san & " un</div><div style='font-size:12px;color:var(--m)'>LT " & lts & " d" & cl3 &
+			cl1 & "Planta FLS" & cl2 & "color:var(--c)'>Bajo pedido</div><div style='font-size:12px;color:var(--m)'>LT " & ltf & " d" & cl3 &
+			"</div><div style='display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--b);border-radius:10px;padding:0 140px 0 12px;height:38px;flex:none;font-size:14.4px'><span style='color:var(--m)'><span style='color:var(--c)'>▦</span> Mantención programada</span><span style='font-family:Consolas,monospace;font-weight:800'>" & FORMAT(fecha, "dd mmm yyyy", "es-ES") & " <span style='color:var(--m);font-weight:400'>(en " & dias & " d)</span> <span style='margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid " & pcol & ";color:" & pcol & "'>" & prio & "</span></span></div>" &
+			"<div style='font-size:12px;font-weight:800;color:var(--m);text-transform:uppercase;letter-spacing:.04em'>Puntos destacados &amp; ventajas FLS:</div><ul style='margin:0;padding-left:18px;font-size:13.8px;line-height:1.55;color:var(--t2)'><li>" & d1 & "</li><li>" & d2 & "</li><li>" & d3 & "</li></ul><div style='font-size:13.8px;font-weight:700;color:var(--c)'>↗ " & lnk & "</div></div></div></div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: 7123d749-ec01-4931-919c-658846f5ca97
+
+	measure 'SKU Sin Cobertura' = COUNTROWS(FILTER(Bodega, Bodega[StockPanol] = 0 && CALCULATE(COUNTROWS(Transito), Transito[Flujo] = "B") = 0))
+		formatString: #,0
+		displayFolder: Bodega
+		lineageTag: f2ec3109-ad55-4ec1-9766-eb9eb3de6a62
+
+	measure 'HTML KPIs Bodega' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			"<div style='display:flex;gap:12px;height:100vh;box-sizing:border-box;padding:2px'>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,Arial,sans-serif;'><div><div style='font-size:12.6px;color:var(--t);text-transform:uppercase;letter-spacing:.04em'>Total SKUs registrados</div><div style='font-size:31.2px;font-weight:800;color:var(--c);font-family:Consolas,monospace;margin-top:2px'>" & FORMAT(COALESCE(COUNTROWS(Bodega), 0), "#,0") & "</div><div style='font-size:12px;color:var(--mu);margin-top:3px'>Catálogo FLS Chile</div></div><div style='width:46px;height:46px;border-radius:12px;background:color-mix(in srgb, var(--c) 14%, transparent);border:1px solid color-mix(in srgb, var(--c) 40%, transparent);display:flex;align-items:center;justify-content:center'><svg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M12 3l9 5-9 5-9-5z' fill='var(--c)'/><path d='M3 12l9 5 9-5M3 16l9 5 9-5' fill='none' stroke='var(--c)' stroke-width='2' stroke-linejoin='round'/></svg></div></div>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,Arial,sans-serif;'><div><div style='font-size:12.6px;color:var(--t);text-transform:uppercase;letter-spacing:.04em'>Stock pañol local (faena)</div><div style='font-size:31.2px;font-weight:800;color:var(--ok);font-family:Consolas,monospace;margin-top:2px'>" & FORMAT(COUNTROWS(FILTER(Bodega, Bodega[StockPanol] > 0)) + 0, "#,0") & "</div><div style='font-size:12px;color:var(--mu);margin-top:3px'>Lead Time Promedio: 5-7d</div></div><div style='width:46px;height:46px;border-radius:12px;background:color-mix(in srgb, var(--ok) 14%, transparent);border:1px solid color-mix(in srgb, var(--ok) 40%, transparent);display:flex;align-items:center;justify-content:center'><svg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M3 11l9-8 9 8v10h-6v-6H9v6H3z' fill='var(--ok)'/></svg></div></div>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,Arial,sans-serif;'><div><div style='font-size:12.6px;color:var(--t);text-transform:uppercase;letter-spacing:.04em'>Stock CD FLS Santiago</div><div style='font-size:31.2px;font-weight:800;color:var(--w);font-family:Consolas,monospace;margin-top:2px'>" & FORMAT(COUNTROWS(FILTER(Bodega, Bodega[StockSantiago] > 0)) + 0, "#,0") & "</div><div style='font-size:12px;color:var(--mu);margin-top:3px'>Lead Time Promedio: 10-15d</div></div><div style='width:46px;height:46px;border-radius:12px;background:color-mix(in srgb, var(--w) 14%, transparent);border:1px solid color-mix(in srgb, var(--w) 40%, transparent);display:flex;align-items:center;justify-content:center'><svg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M2 9l10-6 10 6v12H2z' fill='var(--w)'/><rect x='6' y='12' width='12' height='2' fill='var(--bg)'/><rect x='6' y='16' width='12' height='2' fill='var(--bg)'/></svg></div></div>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,Arial,sans-serif;'><div><div style='font-size:12.6px;color:var(--t);text-transform:uppercase;letter-spacing:.04em'>Bajo pedido (fábrica FLS)</div><div style='font-size:31.2px;font-weight:800;color:var(--bad);font-family:Consolas,monospace;margin-top:2px'>" & FORMAT(COUNTROWS(FILTER(Bodega, Bodega[StockPanol] = 0 && Bodega[StockSantiago] = 0)) + 0, "#,0") & "</div><div style='font-size:12px;color:var(--mu);margin-top:3px'>Lead Time Estándar: 90-190d</div></div><div style='width:46px;height:46px;border-radius:12px;background:color-mix(in srgb, var(--bad) 14%, transparent);border:1px solid color-mix(in srgb, var(--bad) 40%, transparent);display:flex;align-items:center;justify-content:center'><svg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M2.5 21.5V10.5l5.5 3.5v-3.5l5.5 3.5v-3.5l5.5 3.5V5h3v16.5z' fill='var(--bad)'/></svg></div></div>" & "</div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: 311ae669-219c-4206-affd-3f3f5b490be6
+
+	measure 'HTML Inventario' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR eqSel = IF(ISFILTERED(DimEquipo[Equipo]), CONCATENATEX(VALUES(DimEquipo[Equipo]), DimEquipo[Equipo], ", "), "Todos los equipos")
+			VAR total = CALCULATE(COUNTROWS(Bodega), REMOVEFILTERS(DimEquipo))
+			VAR shown = COUNTROWS(Bodega)
+			VAR filas =
+			  CONCATENATEX(
+			    Bodega,
+			    VAR pan = Bodega[StockPanol]
+			    VAR san = Bodega[StockSantiago]
+			    VAR ltp = RELATED(DimRepuesto[LeadTimePanolDias])
+			    VAR lts = RELATED(DimRepuesto[LeadTimeSantiagoDias])
+			    VAR ltf = RELATED(DimRepuesto[LeadTimeFabricaDias])
+			    VAR cp = IF(pan > 0, "var(--ok)", "var(--mu)")
+			    VAR cs = IF(san > 0, "var(--w)", "var(--mu)")
+			    RETURN "<tr style='border-bottom:1px solid var(--b)'>" & "<td style='padding:7px 10px;color:var(--c);font-family:Consolas,monospace;font-weight:700'>" & Bodega[SKU] & "</td>" & "<td style='padding:7px 10px;font-weight:700'>" & RELATED(DimRepuesto[Repuesto]) & "</td>" & "<td style='padding:7px 10px;color:var(--m)'>" & RELATED(DimEquipo[Equipo]) & "</td>" & "<td style='padding:7px 10px;text-align:center'>" & "<span style='display:inline-block;padding:2px 10px;border-radius:6px;font-size:13.2px;font-weight:700;font-family:Consolas,monospace;border:1px solid color-mix(in srgb, " & cp & " 45%, transparent);background:color-mix(in srgb, " & cp & " 14%, transparent);color:" & cp & "'>" & IF(pan > 0, pan & " un (" & ltp & "d)", "0 un") & "</span>" & "</td>" & "<td style='padding:7px 10px;text-align:center'>" & "<span style='display:inline-block;padding:2px 10px;border-radius:6px;font-size:13.2px;font-weight:700;font-family:Consolas,monospace;border:1px solid color-mix(in srgb, " & cs & " 45%, transparent);background:color-mix(in srgb, " & cs & " 14%, transparent);color:" & cs & "'>" & IF(san > 0, san & " un (" & lts & "d)", "0 un") & "</span>" & "</td>" & "<td style='padding:7px 10px;text-align:center;font-family:Consolas,monospace'>" & ltf & " Días" & "</td>" & "<td style='padding:7px 10px;text-align:center'><span style='display:inline-block;padding:3px 10px;border-radius:8px;font-size:12.6px;font-weight:700;color:var(--c);background:color-mix(in srgb, var(--c) 14%, transparent);border:1px solid color-mix(in srgb, var(--c) 45%, transparent)'>↗ Simular</span></td>" & "</tr>",
+			    "", Bodega[SKU], ASC)
+			RETURN
+			"<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);display:flex;flex-direction:column;padding:16px 18px'><div style='font-size:15.6px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--b)'><span style='color:var(--c)'>▤</span> Inventario consolidado de repuestos</div><div style='margin:12px 0;padding:10px 14px;border-radius:10px;border:1px solid color-mix(in srgb, var(--c) 35%, transparent);background:color-mix(in srgb, var(--c) 8%, transparent);font-size:14.4px;font-weight:700;color:var(--c);display:flex;justify-content:space-between;align-items:center'><span>Equipo: " & eqSel & " — repuestos del catálogo asociados" & "</span><span style='font-size:12.6px;padding:3px 10px;border-radius:8px;border:1px solid var(--b2);background:var(--b);color:var(--t)'>Ver todo el catálogo</span></div><div style='flex:1;min-height:0;overflow:auto;border:1px solid var(--b);border-radius:12px'><table style='width:100%;border-collapse:collapse;font-size:14.4px'><thead><tr style='position:sticky;top:0;background:var(--p);border-bottom:1px solid var(--b)'><th style='text-align:left;padding:10px;font-size:13.2px;font-weight:700;color:var(--t)'>Código Part Number</th><th style='text-align:left;padding:10px;font-size:13.2px;font-weight:700;color:var(--t)'>Nombre Repuesto / Componente</th><th style='text-align:left;padding:10px;font-size:13.2px;font-weight:700;color:var(--t)'>Equipo FLS Asociado</th><th style='text-align:left;padding:10px;font-size:13.2px;font-weight:700;color:var(--t)'>Pañol Local</th><th style='text-align:left;padding:10px;font-size:13.2px;font-weight:700;color:var(--t)'>CD Santiago</th><th style='text-align:left;padding:10px;font-size:13.2px;font-weight:700;color:var(--t)'>Lead Time Fábrica</th><th style='text-align:left;padding:10px;font-size:13.2px;font-weight:700;color:var(--t)'>Acción</th></tr></thead><tbody>" & filas &
+			"</tbody></table></div><div style='display:flex;justify-content:space-between;padding-top:12px;font-family:Consolas,monospace;font-size:13.2px;color:var(--m)'><span>Mostrando " & shown & " de " & total & " SKUs registrados</span><span>Nodos: Pañol Faena &amp; Central FLS Santiago</span></div></div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: a7f8bd32-c6ec-4550-836a-76da251462cf
+
+	measure 'HTML Flujo Tránsito' = ```
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR nPlanta = COUNTROWS(FILTER(Transito, Transito[Etapa] = "planta")) + 0
+			VAR nT1 = COUNTROWS(FILTER(Transito, Transito[Etapa] = "t1")) + 0
+			VAR nCd = COUNTROWS(FILTER(Transito, Transito[Etapa] = "cd")) + 0
+			VAR nT2 = COUNTROWS(FILTER(Transito, Transito[Etapa] = "t2")) + 0
+			VAR nSinCd = COUNTROWS(FILTER(Bodega, Bodega[StockSantiago] = 0)) + 0
+			VAR nSinPan = COUNTROWS(FILTER(Bodega, Bodega[StockPanol] = 0)) + 0
+			VAR c1 = CONCATENATEX(
+			    FILTER(Transito, Transito[Etapa] = "planta"),
+			    VAR eta = Transito[ETADias]
+			    VAR late = FALSE()
+			    VAR cuando = "Despacha en " & Transito[DiasDespacho] & " d"
+			    VAR pct = 0
+			    VAR bc = IF(late, "var(--bad)", "var(--b)")
+			    RETURN "<div style='border:1px solid " & bc & ";background:var(--bg);border-radius:10px;padding:9px 11px;margin-bottom:9px'>" &
+			      "<div style='display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:13.2px'><span style='color:var(--c);font-weight:700'>" & Transito[OC] & "</span><span style='background:var(--b);padding:0 7px;border-radius:5px'>" & Transito[Cantidad] & " un</span></div>" &
+			      "<div style='font-size:14.4px;font-weight:700;margin-top:5px;line-height:1.3'>" & RELATED(DimRepuesto[Repuesto]) & "</div>" &
+			      "<div style='font-size:12.6px;color:var(--m);font-family:Consolas,monospace'>" & Transito[SKU] & " · " & Transito[Via] & "</div>" &
+			      "<div style='font-size:13.8px;font-family:Consolas,monospace;margin-top:5px;font-weight:700;color:" & IF(late, "var(--bad)", "var(--t)") & "'>" & IF(late, "⚠ ", "") & cuando & "</div>" &
+			      
+			      "<div style='margin-top:8px;text-align:center;padding:4px;border-radius:8px;background:var(--b);border:1px solid var(--b2);font-size:13.2px;font-weight:700;color:var(--c)'>🚚 Despachar</div></div>",
+			    "", Transito[ETADias], ASC)
+			VAR c2 = CONCATENATEX(
+			    FILTER(Transito, Transito[Etapa] = "t1"),
+			    VAR eta = Transito[ETADias]
+			    VAR late = eta < 0
+			    VAR cuando = IF(eta < 0, "Atrasada " & -eta & " d", IF(eta = 0, "Llega hoy", "Llega en " & eta & " d"))
+			    VAR pct = MAX(4, MIN(100, ROUND((1 - MAX(0, eta) / 30) * 100, 0)))
+			    VAR bc = IF(late, "var(--bad)", "var(--b)")
+			    RETURN "<div style='border:1px solid " & bc & ";background:var(--bg);border-radius:10px;padding:9px 11px;margin-bottom:9px'>" &
+			      "<div style='display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:13.2px'><span style='color:var(--c);font-weight:700'>" & Transito[OC] & "</span><span style='background:var(--b);padding:0 7px;border-radius:5px'>" & Transito[Cantidad] & " un</span></div>" &
+			      "<div style='font-size:14.4px;font-weight:700;margin-top:5px;line-height:1.3'>" & RELATED(DimRepuesto[Repuesto]) & "</div>" &
+			      "<div style='font-size:12.6px;color:var(--m);font-family:Consolas,monospace'>" & Transito[SKU] & " · " & Transito[Via] & "</div>" &
+			      "<div style='font-size:13.8px;font-family:Consolas,monospace;margin-top:5px;font-weight:700;color:" & IF(late, "var(--bad)", "var(--t)") & "'>" & IF(late, "⚠ ", "") & cuando & "</div>" &
+			      "<div style='height:6px;border-radius:3px;background:var(--b);margin-top:7px;overflow:hidden'><div style='height:100%;width:" & pct & "%;background:" & IF(late, "var(--bad)", "var(--c)") & "'></div></div>" &
+			      "<div style='margin-top:8px;text-align:center;padding:4px;border-radius:8px;background:var(--b);border:1px solid var(--b2);font-size:13.2px;font-weight:700;color:var(--c)'>Recibir</div></div>",
+			    "", Transito[ETADias], ASC)
+			VAR c3a = CONCATENATEX(
+			    FILTER(Transito, Transito[Etapa] = "cd"),
+			    VAR eta = Transito[ETADias]
+			    VAR late = FALSE()
+			    VAR cuando = "Envío al pañol en " & Transito[DiasDespacho] & " d"
+			    VAR pct = 0
+			    VAR bc = IF(late, "var(--bad)", "var(--b)")
+			    RETURN "<div style='border:1px solid " & bc & ";background:var(--bg);border-radius:10px;padding:9px 11px;margin-bottom:9px'>" &
+			      "<div style='display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:13.2px'><span style='color:var(--c);font-weight:700'>" & Transito[OC] & "</span><span style='background:var(--b);padding:0 7px;border-radius:5px'>" & Transito[Cantidad] & " un</span></div>" &
+			      "<div style='font-size:14.4px;font-weight:700;margin-top:5px;line-height:1.3'>" & RELATED(DimRepuesto[Repuesto]) & "</div>" &
+			      "<div style='font-size:12.6px;color:var(--m);font-family:Consolas,monospace'>" & Transito[SKU] & " · " & Transito[Via] & "</div>" &
+			      "<div style='font-size:13.8px;font-family:Consolas,monospace;margin-top:5px;font-weight:700;color:" & IF(late, "var(--bad)", "var(--t)") & "'>" & IF(late, "⚠ ", "") & cuando & "</div>" &
+			      
+			      "<div style='margin-top:8px;text-align:center;padding:4px;border-radius:8px;background:var(--b);border:1px solid var(--b2);font-size:13.2px;font-weight:700;color:var(--c)'>Despachar</div></div>",
+			    "", Transito[ETADias], ASC)
+			VAR c3b = CONCATENATEX(
+			    FILTER(Bodega, Bodega[StockSantiago] = 0),
+			    VAR en = CALCULATE(SUM(Transito[Cantidad]), Transito[Flujo] = "A", Transito[Etapa] = "t1") + 0
+			    VAR eta = CALCULATE(MIN(Transito[ETADias]), Transito[Flujo] = "A", Transito[Etapa] = "t1")
+			    VAR lt = RELATED(DimRepuesto[LeadTimeSantiagoDias])
+			    RETURN "<div style='border:1px solid var(--b);background:var(--bg);border-radius:10px;padding:9px 11px;margin-bottom:9px'>" &
+			      "<div style='display:flex;justify-content:space-between;align-items:center;font-family:Consolas,monospace;font-size:13.2px'><span style='color:var(--c);font-weight:700'>" & Bodega[SKU] & "</span><span style='font-family:Segoe UI,Arial;font-size:12.6px;font-weight:700;padding:1px 9px;border-radius:999px;border:1px solid var(--bad);color:var(--bad)'>Sin stock</span></div>" &
+			      "<div style='font-size:14.4px;font-weight:700;margin-top:5px;line-height:1.3'>" & RELATED(DimRepuesto[Repuesto]) & "</div>" &
+			      "<div style='display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px'><span style='font-family:Consolas,monospace;font-size:18px;font-weight:800'>0 un</span><span style='font-family:Consolas,monospace;font-size:12.6px;color:var(--m)'>lead time " & lt & " d</span></div>" &
+			      "<div style='height:6px;border-radius:3px;background:var(--b);margin-top:6px'></div>" &
+			      IF(en > 0, "<div style='font-family:Consolas,monospace;font-size:12.6px;margin-top:6px;color:var(--ok)'>+" & en & " un en camino · " & IF(eta < 0, "atrasado", IF(eta = 0, "llega hoy", "llega en " & eta & " d")) & "</div>", "") & "</div>",
+			    "", Bodega[SKU], ASC)
+			VAR c4 = CONCATENATEX(
+			    FILTER(Transito, Transito[Etapa] = "t2"),
+			    VAR eta = Transito[ETADias]
+			    VAR late = eta < 0
+			    VAR cuando = IF(eta < 0, "Atrasada " & -eta & " d", IF(eta = 0, "Llega hoy", "Llega en " & eta & " d"))
+			    VAR pct = MAX(4, MIN(100, ROUND((1 - MAX(0, eta) / 8) * 100, 0)))
+			    VAR bc = IF(late, "var(--bad)", "var(--b)")
+			    RETURN "<div style='border:1px solid " & bc & ";background:var(--bg);border-radius:10px;padding:9px 11px;margin-bottom:9px'>" &
+			      "<div style='display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:13.2px'><span style='color:var(--c);font-weight:700'>" & Transito[OC] & "</span><span style='background:var(--b);padding:0 7px;border-radius:5px'>" & Transito[Cantidad] & " un</span></div>" &
+			      "<div style='font-size:14.4px;font-weight:700;margin-top:5px;line-height:1.3'>" & RELATED(DimRepuesto[Repuesto]) & "</div>" &
+			      "<div style='font-size:12.6px;color:var(--m);font-family:Consolas,monospace'>" & Transito[SKU] & " · " & Transito[Via] & "</div>" &
+			      "<div style='font-size:13.8px;font-family:Consolas,monospace;margin-top:5px;font-weight:700;color:" & IF(late, "var(--bad)", "var(--t)") & "'>" & IF(late, "⚠ ", "") & cuando & "</div>" &
+			      "<div style='height:6px;border-radius:3px;background:var(--b);margin-top:7px;overflow:hidden'><div style='height:100%;width:" & pct & "%;background:" & IF(late, "var(--bad)", "var(--c)") & "'></div></div>" &
+			      "<div style='margin-top:8px;text-align:center;padding:4px;border-radius:8px;background:var(--b);border:1px solid var(--b2);font-size:13.2px;font-weight:700;color:var(--c)'>Recibir</div></div>",
+			    "", Transito[ETADias], ASC)
+			VAR c5 = CONCATENATEX(
+			    FILTER(Bodega, Bodega[StockPanol] = 0),
+			    VAR en = CALCULATE(SUM(Transito[Cantidad]), Transito[Flujo] = "B", Transito[Etapa] = "t2") + 0
+			    VAR eta = CALCULATE(MIN(Transito[ETADias]), Transito[Flujo] = "B", Transito[Etapa] = "t2")
+			    VAR lt = RELATED(DimRepuesto[LeadTimePanolDias])
+			    RETURN "<div style='border:1px solid var(--b);background:var(--bg);border-radius:10px;padding:9px 11px;margin-bottom:9px'>" &
+			      "<div style='display:flex;justify-content:space-between;align-items:center;font-family:Consolas,monospace;font-size:13.2px'><span style='color:var(--c);font-weight:700'>" & Bodega[SKU] & "</span><span style='font-family:Segoe UI,Arial;font-size:12.6px;font-weight:700;padding:1px 9px;border-radius:999px;border:1px solid var(--bad);color:var(--bad)'>Sin stock</span></div>" &
+			      "<div style='font-size:14.4px;font-weight:700;margin-top:5px;line-height:1.3'>" & RELATED(DimRepuesto[Repuesto]) & "</div>" &
+			      "<div style='display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px'><span style='font-family:Consolas,monospace;font-size:18px;font-weight:800'>0 un</span><span style='font-family:Consolas,monospace;font-size:12.6px;color:var(--m)'>lead time " & lt & " d</span></div>" &
+			      "<div style='height:6px;border-radius:3px;background:var(--b);margin-top:6px'></div>" &
+			      IF(en > 0, "<div style='font-family:Consolas,monospace;font-size:12.6px;margin-top:6px;color:var(--ok)'>+" & en & " un en camino · " & IF(eta < 0, "atrasado", IF(eta = 0, "llega hoy", "llega en " & eta & " d")) & "</div>", "") & "</div>",
+			    "", Bodega[SKU], ASC)
+			RETURN
+			"<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);display:flex;flex-direction:column;padding:16px 18px'><div style='font-size:15.6px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding-bottom:12px'><span style='color:var(--c)'>▶</span> Flujo de abastecimiento: Planta FLS → CD Santiago → Pañol de la faena</div><div style='flex:1;min-height:0;display:flex;gap:12px'>" &
+			"<div style='flex:1;min-width:0;display:flex;flex-direction:column;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px'><div style='display:flex;justify-content:space-between;align-items:center'><span style='font-size:15.6px;font-weight:800;color:var(--bad)'>Planta FLS</span><span style='font-family:Consolas,monospace;font-size:13.2px;padding:1px 9px;border-radius:999px;background:var(--b);color:var(--t)'>" & nPlanta & "</span></div><div style='font-size:12.6px;color:var(--m);margin:2px 0 10px'>En fabricación · despacho a Santiago</div><div style='flex:1;min-height:0;overflow-y:auto'>" & c1 & "</div></div>" &
+			"<div style='flex:1;min-width:0;display:flex;flex-direction:column;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px'><div style='display:flex;justify-content:space-between;align-items:center'><span style='font-size:15.6px;font-weight:800;color:var(--c)'>En tránsito → CD Santiago</span><span style='font-family:Consolas,monospace;font-size:13.2px;padding:1px 9px;border-radius:999px;background:var(--b);color:var(--t)'>" & nT1 & "</span></div><div style='font-size:12.6px;color:var(--m);margin:2px 0 10px'>Planta → CD</div><div style='flex:1;min-height:0;overflow-y:auto'>" & c2 & "</div></div>" &
+			"<div style='flex:1;min-width:0;display:flex;flex-direction:column;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px'><div style='display:flex;justify-content:space-between;align-items:center'><span style='font-size:15.6px;font-weight:800;color:var(--w)'>CD FLS Santiago</span><span style='font-family:Consolas,monospace;font-size:13.2px;padding:1px 9px;border-radius:999px;background:var(--b);color:var(--t)'>" & nCd + nSinCd & "</span></div><div style='font-size:12.6px;color:var(--m);margin:2px 0 10px'>Stock y envíos por preparar</div><div style='flex:1;min-height:0;overflow-y:auto'>" & c3a & c3b & "</div></div>" &
+			"<div style='flex:1;min-width:0;display:flex;flex-direction:column;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px'><div style='display:flex;justify-content:space-between;align-items:center'><span style='font-size:15.6px;font-weight:800;color:var(--c)'>En tránsito → Pañol</span><span style='font-family:Consolas,monospace;font-size:13.2px;padding:1px 9px;border-radius:999px;background:var(--b);color:var(--t)'>" & nT2 & "</span></div><div style='font-size:12.6px;color:var(--m);margin:2px 0 10px'>CD → faena</div><div style='flex:1;min-height:0;overflow-y:auto'>" & c4 & "</div></div>" &
+			"<div style='flex:1;min-width:0;display:flex;flex-direction:column;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px'><div style='display:flex;justify-content:space-between;align-items:center'><span style='font-size:15.6px;font-weight:800;color:var(--ok)'>Pañol de la faena</span><span style='font-family:Consolas,monospace;font-size:13.2px;padding:1px 9px;border-radius:999px;background:var(--b);color:var(--t)'>" & nSinPan & "</span></div><div style='font-size:12.6px;color:var(--m);margin:2px 0 10px'>Stock disponible en mina</div><div style='flex:1;min-height:0;overflow-y:auto'>" & c5 & "</div></div>" &
+			"</div><div style='padding-top:10px;font-size:12.6px;color:var(--m)'>Órdenes en tránsito generadas de forma sintética. «Despachar» y «Recibir» simulan el avance de la orden (no son funcionales todavía).</div></div>"
+			) & "</div>"
+			```
+		displayFolder: HTML
+		lineageTag: b7af6f30-74e6-4c6a-8e69-f07522db95ec
+
+	measure 'HTML Esquema Equipo' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR tag = MIN(Flota[Tag])
+			VAR modelo = CALCULATE(MAX(Flota[Modelo]), Flota[Tag] = tag)
+			VAR eqk = LOOKUPVALUE(DimModelo[Equipo_Key], DimModelo[Modelo], modelo)
+			VAR esq = LOOKUPVALUE(DimEquipo[Esquema], DimEquipo[Equipo_Key], eqk)
+			RETURN
+			"<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:#0a1526;border:1px solid #1e3a8a;border-radius:10px;padding:4px'><style>@keyframes an-rise{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(var(--rise,-40px));opacity:0}}@keyframes an-dash{to{stroke-dashoffset:-20}}@keyframes an-sweep{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}@keyframes an-spin{to{transform:rotate(360deg)}}@keyframes an-pulse{0%,100%{opacity:1}50%{opacity:.4}}@keyframes an-vib{0%,100%{transform:translateX(-.6px)}50%{transform:translateX(.6px)}}.an-rise{animation:an-rise 2.4s ease-in infinite}.an-flow{animation:an-dash .7s linear infinite}.an-sweep,.an-spin,.an-pulse,.an-vib{transform-box:fill-box;transform-origin:center}.an-sweep{animation:an-sweep 1.8s ease-in-out infinite}.an-spin{animation:an-spin 1s linear infinite}.an-pulse{animation:an-pulse 1.4s ease-in-out infinite}.an-vib{animation:an-vib .12s linear infinite}</style>" & esq & "</div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: 8355ccab-28bd-4ab2-beac-07b2f7afcbca
+
+	measure 'HTML Estado Sistema' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			"<div style='height:100vh;width:100%;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:13.2px;color:var(--m);white-space:nowrap;background:var(--p);border:1px solid var(--b);border-radius:12px;box-sizing:border-box'>Estado:&nbsp;<b style='color:var(--ok)'>Sistema Activo</b></div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: 75226d3a-c7e3-4da1-8198-a9c566db30a2
+
+	measure 'Tema Claro' = SELECTEDVALUE(Tema[Modo], "☾") = "☀"
+		displayFolder: Tema
+		lineageTag: 185a7448-6877-483c-80fe-3975b1eb6182
+
+	measure 'Tema Vars' = IF([Tema Claro], "--bg:#eef2f7;--p:#ffffff;--b:#cbd5e1;--b2:#94a3b8;--t:#0f172a;--t2:#334155;--m:#475569;--mu:#64748b;--c:#0e7490;--ok:#047857;--w:#b45309;--bad:#be123c", "--bg:#020617;--p:#0f172a;--b:#1e293b;--b2:#334155;--t:#e2e8f0;--t2:#cbd5e1;--m:#94a3b8;--mu:#64748b;--c:#22d3ee;--ok:#34d399;--w:#fbbf24;--bad:#fb7185")
+		displayFolder: Tema
+		lineageTag: c292fd0b-4fe3-4a1a-80bc-bf0d8fb60ee2
+
+	measure 'Tema Texto' = IF(COUNTROWS(Flota) > 0, IF([Tema Claro], "claro", "oscuro"))
+		displayFolder: Tema
+		lineageTag: 5da7447c-ddcd-400c-b58c-429a54ef35eb
+
+	measure 'Btn tab Fill' = IF([Tema Claro], "#e2e8f0", "#0b1220")
+		displayFolder: Tema
+		lineageTag: 18c97b05-54bc-435c-8cc4-07334f01c021
+
+	measure 'Btn tab Line' = IF([Tema Claro], "#cbd5e1", "#1e293b")
+		displayFolder: Tema
+		lineageTag: 775881cc-a39c-4891-ba9e-d9d95e98adc2
+
+	measure 'Btn tab Text' = IF([Tema Claro], "#475569", "#94a3b8")
+		displayFolder: Tema
+		lineageTag: 509ceb89-3ab1-4a70-9997-f3d791966483
+
+	measure 'Btn tabOn Fill' = IF([Tema Claro], "#cffafe", "#0e3a4a")
+		displayFolder: Tema
+		lineageTag: ca1d7018-2fb3-4c54-bea7-66ca7a19260b
+
+	measure 'Btn tabOn Line' = IF([Tema Claro], "#0e7490", "#22d3ee")
+		displayFolder: Tema
+		lineageTag: f20ebbe3-30a2-4df8-862e-5dd33bfd3566
+
+	measure 'Btn tabOn Text' = IF([Tema Claro], "#0f172a", "#e2e8f0")
+		displayFolder: Tema
+		lineageTag: cd8af423-dba3-4be7-8822-76dc3b206f63
+
+	measure 'Btn util Fill' = IF([Tema Claro], "#ffffff", "#0f172a")
+		displayFolder: Tema
+		lineageTag: f02c1984-0825-4c90-afee-dbafe3452f9a
+
+	measure 'Btn util Line' = IF([Tema Claro], "#cbd5e1", "#334155")
+		displayFolder: Tema
+		lineageTag: 98e8a1b7-4522-45cb-8efb-7745756319cb
+
+	measure 'Btn util Text' = IF([Tema Claro], "#0f172a", "#e2e8f0")
+		displayFolder: Tema
+		lineageTag: 7d7bb630-2f87-438a-ae56-0c324fcc6dae
+
+	measure 'Btn amber Fill' = IF([Tema Claro], "#fef3c7", "#3a2a0a")
+		displayFolder: Tema
+		lineageTag: 1cba7ac2-81b3-49d1-a87b-12bf813b4cb0
+
+	measure 'Btn amber Line' = IF([Tema Claro], "#b45309", "#92660a")
+		displayFolder: Tema
+		lineageTag: 880b7d9a-ad51-4caf-aeaf-02f80560ebc1
+
+	measure 'Btn amber Text' = IF([Tema Claro], "#92400e", "#fbbf24")
+		displayFolder: Tema
+		lineageTag: b594db98-be73-4e60-8d72-79c2d5f03808
+
+	measure 'Btn cyan Fill' = IF([Tema Claro], "#cffafe", "#0b3340")
+		displayFolder: Tema
+		lineageTag: 1be38d1f-3d11-4ffd-b2b6-1b112462c0e7
+
+	measure 'Btn cyan Line' = IF([Tema Claro], "#0e7490", "#0e7490")
+		displayFolder: Tema
+		lineageTag: a291833f-87cc-42ba-862f-a36b253db580
+
+	measure 'Btn cyan Text' = IF([Tema Claro], "#0e7490", "#22d3ee")
+		displayFolder: Tema
+		lineageTag: c836550d-b0a3-405d-ab32-97d7adea4825
+
+	measure 'Btn blue Fill' = IF([Tema Claro], "#dbeafe", "#0c2a55")
+		displayFolder: Tema
+		lineageTag: 988e7e10-5b1f-4c41-9201-94b9004a4416
+
+	measure 'Btn blue Line' = IF([Tema Claro], "#2563eb", "#1e4fa8")
+		displayFolder: Tema
+		lineageTag: e55c3004-4a7c-4aa0-8c0c-2faa9ece11cc
+
+	measure 'Btn blue Text' = IF([Tema Claro], "#1e40af", "#7dd3fc")
+		displayFolder: Tema
+		lineageTag: a5d61590-4f87-4820-aee7-3837211cd704
+
+	measure 'Btn primary Fill' = IF([Tema Claro], "#1d4ed8", "#0f3d7a")
+		displayFolder: Tema
+		lineageTag: cefd0e63-6295-4b0d-86c8-e6c5140f8297
+
+	measure 'Btn primary Line' = IF([Tema Claro], "#1e40af", "#2563eb")
+		displayFolder: Tema
+		lineageTag: 27a2ae7d-8317-46af-b4f4-cb60447eca6e
+
+	measure 'Btn primary Text' = IF([Tema Claro], "#ffffff", "#e2e8f0")
+		displayFolder: Tema
+		lineageTag: 561c33f7-3a42-4c82-b4ff-d1b6404aba64
+
+	measure 'Btn tab Hover' = IF([Tema Claro], "#cbd5e1", "#1e293b")
+		displayFolder: Tema
+		lineageTag: 9a222aaf-c5aa-4094-8a96-b3944d65ec87
+
+	measure 'Btn tabOn Hover' = IF([Tema Claro], "#a5f3fc", "#155e75")
+		displayFolder: Tema
+		lineageTag: 75c3e80b-c4fc-4913-aca3-27a6caeb1241
+
+	measure 'Btn util Hover' = IF([Tema Claro], "#e2e8f0", "#1e293b")
+		displayFolder: Tema
+		lineageTag: 30da4add-1a2b-4468-bc07-e233a334bcda
+
+	measure 'Btn amber Hover' = IF([Tema Claro], "#fde68a", "#4a350c")
+		displayFolder: Tema
+		lineageTag: ebda8c85-45de-4f27-86eb-16b27e3842cd
+
+	measure 'Btn cyan Hover' = IF([Tema Claro], "#a5f3fc", "#0e4a5c")
+		displayFolder: Tema
+		lineageTag: 07b0b52f-84ed-4d6a-ae58-6fbf0a421f94
+
+	measure 'Btn blue Hover' = IF([Tema Claro], "#bfdbfe", "#123a7a")
+		displayFolder: Tema
+		lineageTag: 9abdbf95-ae97-411f-a92c-9e36b611af93
+
+	measure 'Btn primary Hover' = IF([Tema Claro], "#2563eb", "#1d4ed8")
+		displayFolder: Tema
+		lineageTag: 488cb2e4-cf5e-4287-a1b2-da56efe34965
+
+	measure 'HTML Carátula Base' = IF([Tema Claro], "<div style='font-family:Segoe UI,Arial,sans-serif;position:relative;width:1920px;height:1280px;overflow:hidden;box-sizing:border-box;background:linear-gradient(180deg,#9fd0f5 0%,#eaf5ff 100%)'><style>@keyframes an-rise{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(var(--rise,-40px));opacity:0}}@keyframes an-dash{to{stroke-dashoffset:-20}}@keyframes an-sweep{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}@keyframes an-spin{to{transform:rotate(360deg)}}@keyframes an-pulse{0%,100%{opacity:1}50%{opacity:.4}}@keyframes an-vib{0%,100%{transform:translateX(-.6px)}50%{transform:translateX(.6px)}}.an-rise{animation:an-rise 2.4s ease-in infinite}.an-flow{animation:an-dash .7s linear infinite}.an-sweep,.an-spin,.an-pulse,.an-vib{transform-box:fill-box;transform-origin:center}.an-sweep{animation:an-sweep 1.8s ease-in-out infinite}.an-spin{animation:an-spin 1s linear infinite}.an-pulse{animation:an-pulse 1.4s ease-in-out infinite}.an-vib{animation:an-vib .12s linear infinite}</style> <svg viewBox='0 0 1200 520' preserveAspectRatio='xMidYMax slice' xmlns='http://www.w3.org/2000/svg' style='position:absolute;left:0;bottom:0;width:100%;height:60%'> <defs><linearGradient id='cvShade' x1='0' x2='1'><stop offset='0' stop-color='#000' stop-opacity='.28'/><stop offset='.45' stop-color='#fff' stop-opacity='.08'/><stop offset='1' stop-color='#000' stop-opacity='.3'/></linearGradient></defs> <circle cx='10' cy='30' r='1.0' fill='#fff' opacity='0'/><circle cx='147' cy='83' r='1.5' fill='#fff' opacity='0'/><circle cx='284' cy='136' r='2.0' fill='#fff' opacity='0'/><circle cx='421' cy='189' r='1.0' fill='#fff' opacity='0'/><circle cx='558' cy='52' r='1.5' fill='#fff' opacity='0'/><circle cx='695' cy='105' r='2.0' fill='#fff' opacity='0'/><circle cx='832' cy='158' r='1.0' fill='#fff' opacity='0'/><circle cx='969' cy='211' r='1.5' fill='#fff' opacity='0'/><circle cx='1106' cy='74' r='2.0' fill='#fff' opacity='0'/><circle cx='63' cy='127' r='1.0' fill='#fff' opacity='0'/><circle cx='200' cy='180' r='1.5' fill='#fff' opacity='0'/><circle cx='337' cy='43' r='2.0' fill='#fff' opacity='0'/><circle cx='474' cy='96' r='1.0' fill='#fff' opacity='0'/><circle cx='611' cy='149' r='1.5' fill='#fff' opacity='0'/><circle cx='748' cy='202' r='2.0' fill='#fff' opacity='0'/><circle cx='885' cy='65' r='1.0' fill='#fff' opacity='0'/><circle cx='1022' cy='118' r='1.5' fill='#fff' opacity='0'/><circle cx='1159' cy='171' r='2.0' fill='#fff' opacity='0'/><circle cx='116' cy='34' r='1.0' fill='#fff' opacity='0'/><circle cx='253' cy='87' r='1.5' fill='#fff' opacity='0'/><circle cx='390' cy='140' r='2.0' fill='#fff' opacity='0'/><circle cx='527' cy='193' r='1.0' fill='#fff' opacity='0'/><circle cx='664' cy='56' r='1.5' fill='#fff' opacity='0'/><circle cx='801' cy='109' r='2.0' fill='#fff' opacity='0'/><circle cx='938' cy='162' r='1.0' fill='#fff' opacity='0'/><circle cx='1075' cy='215' r='1.5' fill='#fff' opacity='0'/><circle cx='32' cy='78' r='2.0' fill='#fff' opacity='0'/><circle cx='169' cy='131' r='1.0' fill='#fff' opacity='0'/><circle cx='306' cy='184' r='1.5' fill='#fff' opacity='0'/><circle cx='443' cy='47' r='2.0' fill='#fff' opacity='0'/><circle cx='580' cy='100' r='1.0' fill='#fff' opacity='0'/><circle cx='717' cy='153' r='1.5' fill='#fff' opacity='0'/><circle cx='854' cy='206' r='2.0' fill='#fff' opacity='0'/><circle cx='991' cy='69' r='1.0' fill='#fff' opacity='0'/><circle cx='1128' cy='122' r='1.5' fill='#fff' opacity='0'/><circle cx='85' cy='175' r='2.0' fill='#fff' opacity='0'/> <circle cx='1010' cy='120' r='36' fill='#fff3b0'/> <polygon points='0,330 90,250 170,300 260,200 350,290 430,230 540,310 640,215 740,300 840,235 940,305 1040,225 1130,290 1200,250 1200,520 0,520' fill='#8fb0d1'/> <polygon points='0,380 120,320 220,365 330,300 440,360 560,315 680,370 800,320 920,372 1040,325 1200,372 1200,520 0,520' fill='#6f93b8'/> <rect x='0' y='430' width='1200' height='90' fill='#44566d'/> <rect x='0' y='430' width='1200' height='3' fill='#00D8F6' opacity='.5'/> <path d='M40 430L330 300' stroke='#7c8794' stroke-width='10' stroke-linecap='round'/> <path d='M44 424L326 297' class='an-flow' style='stroke:#00D8F6;fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:5 5;stroke:#FFB703;stroke-width:3'/> <path d='M70 428v0' stroke='#7c8794' stroke-width='3'/><path d='M120 410v18' stroke='#7c8794' stroke-width='3'/><path d='M170 393v35' stroke='#7c8794' stroke-width='3'/><path d='M220 376v52' stroke='#7c8794' stroke-width='3'/><path d='M270 358v70' stroke='#7c8794' stroke-width='3'/><path d='M320 340v88' stroke='#7c8794' stroke-width='3'/> <rect x='90' y='300' width='290' height='130' fill='#2a5ba8'/> <polygon points='90,300 150,262 150,300 210,262 210,300 270,262 270,300 330,262 330,300 380,300' fill='#3b70c2'/> <rect x='110' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:0.00s'/><rect x='148' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:0.35s'/><rect x='186' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:0.70s'/><rect x='224' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:1.05s'/><rect x='262' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:1.40s'/><rect x='300' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:1.75s'/><rect x='338' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:2.10s'/> <rect x='330' y='215' width='22' height='85' fill='#7c8794'/><rect x='372' y='228' width='18' height='72' fill='#7c8794'/> <circle cx='350' cy='206' r='10' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:0.0s;animation-duration:4.2s;fill:#ffffff;stroke:none'/><circle cx='394' cy='206' r='14' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:0.7s;animation-duration:4.2s;fill:#ffffff;stroke:none'/><circle cx='358' cy='206' r='18' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:1.4s;animation-duration:4.2s;fill:#ffffff;stroke:none'/><circle cx='390' cy='206' r='10' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:2.1s;animation-duration:4.2s;fill:#ffffff;stroke:none'/><circle cx='354' cy='206' r='14' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:2.8s;animation-duration:4.2s;fill:#ffffff;stroke:none'/><circle cx='398' cy='206' r='18' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:3.5s;animation-duration:4.2s;fill:#ffffff;stroke:none'/><circle cx='350' cy='206' r='10' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:4.2s;animation-duration:4.2s;fill:#ffffff;stroke:none'/><circle cx='394' cy='206' r='14' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:4.9s;animation-duration:4.2s;fill:#ffffff;stroke:none'/> <path d='M392 350H500M500 350H1130' class='an-flow' style='stroke:#00D8F6;fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:5 5;stroke:#00D8F6;stroke-width:3'/> <path d='M392 350H1130' stroke='#7c8794' stroke-width='7' opacity='.45'/> <g> <rect x='500' y='318' width='104' height='112' rx='6' fill='#2f74c0'/> <rect x='500' y='318' width='104' height='112' rx='6' fill='url(#cvShade)'/> <ellipse cx='552' cy='318' rx='52' ry='9' fill='#e9fbff' opacity='.92'/> <circle cx='514' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.00s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='527' cy='314' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.23s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='540' cy='312' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.46s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='553' cy='316' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.69s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='566' cy='314' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.92s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='579' cy='312' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.15s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='592' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.38s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/> <path d='M496 306H608M500 306v12M604 306v12M552 306v12' stroke='#FFB703' stroke-width='3' fill='none'/> <rect x='536' y='268' width='32' height='38' rx='5' fill='#2e3a4a'/> <g class='an-spin' style='animation-duration:1.2s'><path d='M542 262h20M552 254v16' stroke='#e9fbff' stroke-width='3' stroke-linecap='round'/></g> <rect x='512' y='376' width='80' height='34' rx='4' fill='#00D8F6' opacity='.16'/> </g> <g> <rect x='635' y='318' width='104' height='112' rx='6' fill='#2f74c0'/> <rect x='635' y='318' width='104' height='112' rx='6' fill='url(#cvShade)'/> <ellipse cx='687' cy='318' rx='52' ry='9' fill='#e9fbff' opacity='.92'/> <circle cx='649' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.31s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='662' cy='314' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.54s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='675' cy='312' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.77s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='688' cy='316' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.00s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='701' cy='314' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.23s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='714' cy='312' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.46s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='727' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.69s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/> <path d='M631 306H743M635 306v12M739 306v12M687 306v12' stroke='#FFB703' stroke-width='3' fill='none'/> <rect x='671' y='268' width='32' height='38' rx='5' fill='#2e3a4a'/> <g class='an-spin' style='animation-duration:1.3499999999999999s'><path d='M677 262h20M687 254v16' stroke='#e9fbff' stroke-width='3' stroke-linecap='round'/></g> <rect x='647' y='376' width='80' height='34' rx='4' fill='#00D8F6' opacity='.16'/> </g> <g> <rect x='770' y='318' width='104' height='112' rx='6' fill='#2f74c0'/> <rect x='770' y='318' width='104' height='112' rx='6' fill='url(#cvShade)'/> <ellipse cx='822' cy='318' rx='52' ry='9' fill='#e9fbff' opacity='.92'/> <circle cx='784' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.62s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='797' cy='314' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.85s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='810' cy='312' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.08s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='823' cy='316' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.31s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='836' cy='314' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.54s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='849' cy='312' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.77s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='862' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:2.00s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/> <path d='M766 306H878M770 306v12M874 306v12M822 306v12' stroke='#FFB703' stroke-width='3' fill='none'/> <rect x='806' y='268' width='32' height='38' rx='5' fill='#2e3a4a'/> <g class='an-spin' style='animation-duration:1.5s'><path d='M812 262h20M822 254v16' stroke='#e9fbff' stroke-width='3' stroke-linecap='round'/></g> <rect x='782' y='376' width='80' height='34' rx='4' fill='#00D8F6' opacity='.16'/> </g> <g> <rect x='905' y='318' width='104' height='112' rx='6' fill='#2f74c0'/> <rect x='905' y='318' width='104' height='112' rx='6' fill='url(#cvShade)'/> <ellipse cx='957' cy='318' rx='52' ry='9' fill='#e9fbff' opacity='.92'/> <circle cx='919' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.93s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='932' cy='314' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.16s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='945' cy='312' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.39s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='958' cy='316' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.62s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='971' cy='314' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.85s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='984' cy='312' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:2.08s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='997' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:2.31s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/> <path d='M901 306H1013M905 306v12M1009 306v12M957 306v12' stroke='#FFB703' stroke-width='3' fill='none'/> <rect x='941' y='268' width='32' height='38' rx='5' fill='#2e3a4a'/> <g class='an-spin' style='animation-duration:1.65s'><path d='M947 262h20M957 254v16' stroke='#e9fbff' stroke-width='3' stroke-linecap='round'/></g> <rect x='917' y='376' width='80' height='34' rx='4' fill='#00D8F6' opacity='.16'/> </g> <g> <rect x='1040' y='318' width='104' height='112' rx='6' fill='#2f74c0'/> <rect x='1040' y='318' width='104' height='112' rx='6' fill='url(#cvShade)'/> <ellipse cx='1092' cy='318' rx='52' ry='9' fill='#e9fbff' opacity='.92'/> <circle cx='1054' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.24s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='1067' cy='314' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.47s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='1080' cy='312' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.70s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='1093' cy='316' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.93s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='1106' cy='314' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:2.16s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='1119' cy='312' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:2.39s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='1132' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:2.62s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/> <path d='M1036 306H1148M1040 306v12M1144 306v12M1092 306v12' stroke='#FFB703' stroke-width='3' fill='none'/> <rect x='1076' y='268' width='32' height='38' rx='5' fill='#2e3a4a'/> <g class='an-spin' style='animation-duration:1.7999999999999998s'><path d='M1082 262h20M1092 254v16' stroke='#e9fbff' stroke-width='3' stroke-linecap='round'/></g> <rect x='1052' y='376' width='80' height='34' rx='4' fill='#00D8F6' opacity='.16'/> </g> <g><rect x='1160' y='300' width='6' height='130' fill='#7c8794'/><circle cx='1163' cy='296' r='9' fill='#FFB703' class='an-pulse'/></g> <g><rect x='22' y='330' width='6' height='100' fill='#7c8794'/><circle cx='25' cy='326' r='9' fill='#FFB703' class='an-pulse' style='animation-delay:.6s'/></g> </svg><div style='position:relative;padding:56px 56px 0 56px;max-width:1100px'><div style='display:flex;align-items:center;gap:12px;height:48px;margin-bottom:20px'><div style='width:48px;height:48px;border-radius:10px;background:#003366;color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;letter-spacing:-.05em'>FLS</div><span style='font-size:14px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#0e7490'>Flotación · Predict+</span></div><div style='font-size:64px;font-weight:800;line-height:67px;height:134px;color:#0b2a55'>Del dato al pedido<br>a tiempo</div><div style='margin-top:16px;font-size:20px;line-height:28px;height:84px;max-width:700px;color:#1e3a5f'>El repuesto justo, en el momento justo: base instalada, bodegas, simulador, gemelo digital y pronóstico en un solo recorrido.</div><div style='margin-top:28px;height:48px;display:flex;align-items:center'><span style='margin-left:296px;font-family:Consolas,monospace;font-size:11px;color:#1e3a5f'>Prototipo con datos sintéticos</span></div><div style='margin-top:24px'><span style='display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#0b2a55;border:1px solid rgba(14,116,144,.4);background:rgba(255,255,255,.6);margin-right:8px'>Base Instalada</span><span style='display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#0b2a55;border:1px solid rgba(14,116,144,.4);background:rgba(255,255,255,.6);margin-right:8px'>Bodegas y Repuestos</span><span style='display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#0b2a55;border:1px solid rgba(14,116,144,.4);background:rgba(255,255,255,.6);margin-right:8px'>Simulador</span><span style='display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#0b2a55;border:1px solid rgba(14,116,144,.4);background:rgba(255,255,255,.6);margin-right:8px'>Gemelo Digital</span><span style='display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#0b2a55;border:1px solid rgba(14,116,144,.4);background:rgba(255,255,255,.6);margin-right:8px'>Pronóstico</span></div></div></div>", "<div style='font-family:Segoe UI,Arial,sans-serif;position:relative;width:1920px;height:1280px;overflow:hidden;box-sizing:border-box;background:linear-gradient(180deg,#050b1a 0%,#16407a 100%)'><style>@keyframes an-rise{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(var(--rise,-40px));opacity:0}}@keyframes an-dash{to{stroke-dashoffset:-20}}@keyframes an-sweep{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}@keyframes an-spin{to{transform:rotate(360deg)}}@keyframes an-pulse{0%,100%{opacity:1}50%{opacity:.4}}@keyframes an-vib{0%,100%{transform:translateX(-.6px)}50%{transform:translateX(.6px)}}.an-rise{animation:an-rise 2.4s ease-in infinite}.an-flow{animation:an-dash .7s linear infinite}.an-sweep,.an-spin,.an-pulse,.an-vib{transform-box:fill-box;transform-origin:center}.an-sweep{animation:an-sweep 1.8s ease-in-out infinite}.an-spin{animation:an-spin 1s linear infinite}.an-pulse{animation:an-pulse 1.4s ease-in-out infinite}.an-vib{animation:an-vib .12s linear infinite}</style> <svg viewBox='0 0 1200 520' preserveAspectRatio='xMidYMax slice' xmlns='http://www.w3.org/2000/svg' style='position:absolute;left:0;bottom:0;width:100%;height:60%'> <defs><linearGradient id='cvShade' x1='0' x2='1'><stop offset='0' stop-color='#000' stop-opacity='.28'/><stop offset='.45' stop-color='#fff' stop-opacity='.08'/><stop offset='1' stop-color='#000' stop-opacity='.3'/></linearGradient></defs> <circle cx='10' cy='30' r='1.0' fill='#fff' opacity='.85'/><circle cx='147' cy='83' r='1.5' fill='#fff' opacity='.85'/><circle cx='284' cy='136' r='2.0' fill='#fff' opacity='.85'/><circle cx='421' cy='189' r='1.0' fill='#fff' opacity='.85'/><circle cx='558' cy='52' r='1.5' fill='#fff' opacity='.85'/><circle cx='695' cy='105' r='2.0' fill='#fff' opacity='.85'/><circle cx='832' cy='158' r='1.0' fill='#fff' opacity='.85'/><circle cx='969' cy='211' r='1.5' fill='#fff' opacity='.85'/><circle cx='1106' cy='74' r='2.0' fill='#fff' opacity='.85'/><circle cx='63' cy='127' r='1.0' fill='#fff' opacity='.85'/><circle cx='200' cy='180' r='1.5' fill='#fff' opacity='.85'/><circle cx='337' cy='43' r='2.0' fill='#fff' opacity='.85'/><circle cx='474' cy='96' r='1.0' fill='#fff' opacity='.85'/><circle cx='611' cy='149' r='1.5' fill='#fff' opacity='.85'/><circle cx='748' cy='202' r='2.0' fill='#fff' opacity='.85'/><circle cx='885' cy='65' r='1.0' fill='#fff' opacity='.85'/><circle cx='1022' cy='118' r='1.5' fill='#fff' opacity='.85'/><circle cx='1159' cy='171' r='2.0' fill='#fff' opacity='.85'/><circle cx='116' cy='34' r='1.0' fill='#fff' opacity='.85'/><circle cx='253' cy='87' r='1.5' fill='#fff' opacity='.85'/><circle cx='390' cy='140' r='2.0' fill='#fff' opacity='.85'/><circle cx='527' cy='193' r='1.0' fill='#fff' opacity='.85'/><circle cx='664' cy='56' r='1.5' fill='#fff' opacity='.85'/><circle cx='801' cy='109' r='2.0' fill='#fff' opacity='.85'/><circle cx='938' cy='162' r='1.0' fill='#fff' opacity='.85'/><circle cx='1075' cy='215' r='1.5' fill='#fff' opacity='.85'/><circle cx='32' cy='78' r='2.0' fill='#fff' opacity='.85'/><circle cx='169' cy='131' r='1.0' fill='#fff' opacity='.85'/><circle cx='306' cy='184' r='1.5' fill='#fff' opacity='.85'/><circle cx='443' cy='47' r='2.0' fill='#fff' opacity='.85'/><circle cx='580' cy='100' r='1.0' fill='#fff' opacity='.85'/><circle cx='717' cy='153' r='1.5' fill='#fff' opacity='.85'/><circle cx='854' cy='206' r='2.0' fill='#fff' opacity='.85'/><circle cx='991' cy='69' r='1.0' fill='#fff' opacity='.85'/><circle cx='1128' cy='122' r='1.5' fill='#fff' opacity='.85'/><circle cx='85' cy='175' r='2.0' fill='#fff' opacity='.85'/> <circle cx='1010' cy='120' r='36' fill='#f4e9c4'/> <polygon points='0,330 90,250 170,300 260,200 350,290 430,230 540,310 640,215 740,300 840,235 940,305 1040,225 1130,290 1200,250 1200,520 0,520' fill='#12305a'/> <polygon points='0,380 120,320 220,365 330,300 440,360 560,315 680,370 800,320 920,372 1040,325 1200,372 1200,520 0,520' fill='#0c2142'/> <rect x='0' y='430' width='1200' height='90' fill='#081426'/> <rect x='0' y='430' width='1200' height='3' fill='#00D8F6' opacity='.5'/> <path d='M40 430L330 300' stroke='#7c8794' stroke-width='10' stroke-linecap='round'/> <path d='M44 424L326 297' class='an-flow' style='stroke:#00D8F6;fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:5 5;stroke:#FFB703;stroke-width:3'/> <path d='M70 428v0' stroke='#7c8794' stroke-width='3'/><path d='M120 410v18' stroke='#7c8794' stroke-width='3'/><path d='M170 393v35' stroke='#7c8794' stroke-width='3'/><path d='M220 376v52' stroke='#7c8794' stroke-width='3'/><path d='M270 358v70' stroke='#7c8794' stroke-width='3'/><path d='M320 340v88' stroke='#7c8794' stroke-width='3'/> <rect x='90' y='300' width='290' height='130' fill='#1d3e91'/> <polygon points='90,300 150,262 150,300 210,262 210,300 270,262 270,300 330,262 330,300 380,300' fill='#26509f'/> <rect x='110' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:0.00s'/><rect x='148' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:0.35s'/><rect x='186' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:0.70s'/><rect x='224' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:1.05s'/><rect x='262' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:1.40s'/><rect x='300' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:1.75s'/><rect x='338' y='352' width='20' height='14' rx='2' fill='#FFB703' class='an-pulse' style='animation-delay:2.10s'/> <rect x='330' y='215' width='22' height='85' fill='#7c8794'/><rect x='372' y='228' width='18' height='72' fill='#7c8794'/> <circle cx='350' cy='206' r='10' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:0.0s;animation-duration:4.2s;fill:#9fb3c8;stroke:none'/><circle cx='394' cy='206' r='14' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:0.7s;animation-duration:4.2s;fill:#9fb3c8;stroke:none'/><circle cx='358' cy='206' r='18' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:1.4s;animation-duration:4.2s;fill:#9fb3c8;stroke:none'/><circle cx='390' cy='206' r='10' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:2.1s;animation-duration:4.2s;fill:#9fb3c8;stroke:none'/><circle cx='354' cy='206' r='14' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:2.8s;animation-duration:4.2s;fill:#9fb3c8;stroke:none'/><circle cx='398' cy='206' r='18' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:3.5s;animation-duration:4.2s;fill:#9fb3c8;stroke:none'/><circle cx='350' cy='206' r='10' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:4.2s;animation-duration:4.2s;fill:#9fb3c8;stroke:none'/><circle cx='394' cy='206' r='14' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-50px;animation-delay:4.9s;animation-duration:4.2s;fill:#9fb3c8;stroke:none'/> <path d='M392 350H500M500 350H1130' class='an-flow' style='stroke:#00D8F6;fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:5 5;stroke:#00D8F6;stroke-width:3'/> <path d='M392 350H1130' stroke='#7c8794' stroke-width='7' opacity='.45'/> <g> <rect x='500' y='318' width='104' height='112' rx='6' fill='#1d5fa8'/> <rect x='500' y='318' width='104' height='112' rx='6' fill='url(#cvShade)'/> <ellipse cx='552' cy='318' rx='52' ry='9' fill='#e9fbff' opacity='.92'/> <circle cx='514' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.00s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='527' cy='314' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.23s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='540' cy='312' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.46s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='553' cy='316' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.69s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='566' cy='314' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.92s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='579' cy='312' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.15s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='592' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.38s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/> <path d='M496 306H608M500 306v12M604 306v12M552 306v12' stroke='#FFB703' stroke-width='3' fill='none'/> <rect x='536' y='268' width='32' height='38' rx='5' fill='#2e3a4a'/> <g class='an-spin' style='animation-duration:1.2s'><path d='M542 262h20M552 254v16' stroke='#e9fbff' stroke-width='3' stroke-linecap='round'/></g> <rect x='512' y='376' width='80' height='34' rx='4' fill='#00D8F6' opacity='.16'/> </g> <g> <rect x='635' y='318' width='104' height='112' rx='6' fill='#1d5fa8'/> <rect x='635' y='318' width='104' height='112' rx='6' fill='url(#cvShade)'/> <ellipse cx='687' cy='318' rx='52' ry='9' fill='#e9fbff' opacity='.92'/> <circle cx='649' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.31s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='662' cy='314' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.54s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='675' cy='312' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.77s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='688' cy='316' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.00s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='701' cy='314' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.23s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='714' cy='312' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.46s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='727' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.69s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/> <path d='M631 306H743M635 306v12M739 306v12M687 306v12' stroke='#FFB703' stroke-width='3' fill='none'/> <rect x='671' y='268' width='32' height='38' rx='5' fill='#2e3a4a'/> <g class='an-spin' style='animation-duration:1.3499999999999999s'><path d='M677 262h20M687 254v16' stroke='#e9fbff' stroke-width='3' stroke-linecap='round'/></g> <rect x='647' y='376' width='80' height='34' rx='4' fill='#00D8F6' opacity='.16'/> </g> <g> <rect x='770' y='318' width='104' height='112' rx='6' fill='#1d5fa8'/> <rect x='770' y='318' width='104' height='112' rx='6' fill='url(#cvShade)'/> <ellipse cx='822' cy='318' rx='52' ry='9' fill='#e9fbff' opacity='.92'/> <circle cx='784' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.62s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='797' cy='314' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.85s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='810' cy='312' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.08s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='823' cy='316' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.31s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='836' cy='314' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.54s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='849' cy='312' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.77s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='862' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:2.00s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/> <path d='M766 306H878M770 306v12M874 306v12M822 306v12' stroke='#FFB703' stroke-width='3' fill='none'/> <rect x='806' y='268' width='32' height='38' rx='5' fill='#2e3a4a'/> <g class='an-spin' style='animation-duration:1.5s'><path d='M812 262h20M822 254v16' stroke='#e9fbff' stroke-width='3' stroke-linecap='round'/></g> <rect x='782' y='376' width='80' height='34' rx='4' fill='#00D8F6' opacity='.16'/> </g> <g> <rect x='905' y='318' width='104' height='112' rx='6' fill='#1d5fa8'/> <rect x='905' y='318' width='104' height='112' rx='6' fill='url(#cvShade)'/> <ellipse cx='957' cy='318' rx='52' ry='9' fill='#e9fbff' opacity='.92'/> <circle cx='919' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:0.93s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='932' cy='314' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.16s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='945' cy='312' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.39s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='958' cy='316' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.62s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='971' cy='314' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.85s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='984' cy='312' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:2.08s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='997' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:2.31s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/> <path d='M901 306H1013M905 306v12M1009 306v12M957 306v12' stroke='#FFB703' stroke-width='3' fill='none'/> <rect x='941' y='268' width='32' height='38' rx='5' fill='#2e3a4a'/> <g class='an-spin' style='animation-duration:1.65s'><path d='M947 262h20M957 254v16' stroke='#e9fbff' stroke-width='3' stroke-linecap='round'/></g> <rect x='917' y='376' width='80' height='34' rx='4' fill='#00D8F6' opacity='.16'/> </g> <g> <rect x='1040' y='318' width='104' height='112' rx='6' fill='#1d5fa8'/> <rect x='1040' y='318' width='104' height='112' rx='6' fill='url(#cvShade)'/> <ellipse cx='1092' cy='318' rx='52' ry='9' fill='#e9fbff' opacity='.92'/> <circle cx='1054' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.24s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='1067' cy='314' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.47s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='1080' cy='312' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.70s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='1093' cy='316' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:1.93s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='1106' cy='314' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:2.16s;animation-duration:2.5s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='1119' cy='312' r='4' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:2.39s;animation-duration:3.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/><circle cx='1132' cy='316' r='3' class='an-rise' style='fill:none;stroke:#7DEBFF;stroke-width:1.2;--rise:-26px;animation-delay:2.62s;animation-duration:2.0s;fill:none;stroke:#e9fbff;stroke-width:1.3'/> <path d='M1036 306H1148M1040 306v12M1144 306v12M1092 306v12' stroke='#FFB703' stroke-width='3' fill='none'/> <rect x='1076' y='268' width='32' height='38' rx='5' fill='#2e3a4a'/> <g class='an-spin' style='animation-duration:1.7999999999999998s'><path d='M1082 262h20M1092 254v16' stroke='#e9fbff' stroke-width='3' stroke-linecap='round'/></g> <rect x='1052' y='376' width='80' height='34' rx='4' fill='#00D8F6' opacity='.16'/> </g> <g><rect x='1160' y='300' width='6' height='130' fill='#7c8794'/><circle cx='1163' cy='296' r='9' fill='#FFB703' class='an-pulse'/></g> <g><rect x='22' y='330' width='6' height='100' fill='#7c8794'/><circle cx='25' cy='326' r='9' fill='#FFB703' class='an-pulse' style='animation-delay:.6s'/></g> </svg><div style='position:relative;padding:56px 56px 0 56px;max-width:1100px'><div style='display:flex;align-items:center;gap:12px;height:48px;margin-bottom:20px'><div style='width:48px;height:48px;border-radius:10px;background:#003366;color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;letter-spacing:-.05em'>FLS</div><span style='font-size:14px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#00D8F6'>Flotación · Predict+</span></div><div style='font-size:64px;font-weight:800;line-height:67px;height:134px;color:#ffffff'>Del dato al pedido<br>a tiempo</div><div style='margin-top:16px;font-size:20px;line-height:28px;height:84px;max-width:700px;color:#cbd5e1'>El repuesto justo, en el momento justo: base instalada, bodegas, simulador, gemelo digital y pronóstico en un solo recorrido.</div><div style='margin-top:28px;height:48px;display:flex;align-items:center'><span style='margin-left:296px;font-family:Consolas,monospace;font-size:11px;color:#cbd5e1'>Prototipo con datos sintéticos</span></div><div style='margin-top:24px'><span style='display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#e2e8f0;border:1px solid rgba(0,216,246,.35);background:rgba(5,11,26,.45);margin-right:8px'>Base Instalada</span><span style='display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#e2e8f0;border:1px solid rgba(0,216,246,.35);background:rgba(5,11,26,.45);margin-right:8px'>Bodegas y Repuestos</span><span style='display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#e2e8f0;border:1px solid rgba(0,216,246,.35);background:rgba(5,11,26,.45);margin-right:8px'>Simulador</span><span style='display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#e2e8f0;border:1px solid rgba(0,216,246,.35);background:rgba(5,11,26,.45);margin-right:8px'>Gemelo Digital</span><span style='display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#e2e8f0;border:1px solid rgba(0,216,246,.35);background:rgba(5,11,26,.45);margin-right:8px'>Pronóstico</span></div></div></div>")
+		displayFolder: HTML
+		lineageTag: 13180832-10d0-4009-b8fc-9e1992675d26
+
+	measure 'HTML Carátula 1' = "<style>html,body{margin:0!important;padding:0!important;overflow:hidden!important}</style><div style='position:relative;width:1920px;height:1280px;overflow:hidden'><div style='position:absolute;left:-0px;top:-0px;width:1920px;height:1280px'>" & [HTML Carátula Base] & "</div></div>"
+		displayFolder: HTML
+		lineageTag: 0379403b-0204-4d53-b680-e3b28f674f84
+
+	measure 'HTML Hoja Gemelo' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			"<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;gap:14px'><div style='font-size:15.6px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--c)'>Gemelo Digital</div><div style='font-size:40.8px;font-weight:800'>Gemelo digital del equipo</div><div style='font-size:19.2px;max-width:760px;line-height:1.6;color:var(--t2)'>Aquí irá el gemelo digital 3D del equipo seleccionado, con sus partes, variables reales frente al modelo y alertas.</div><div style='margin-top:10px;padding:6px 16px;border-radius:999px;border:1px solid var(--b);font-size:14.4px;font-weight:700;color:var(--mu)'>Hoja en construcción</div></div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: 82510dfd-0c6e-48f3-8d48-b3fdd905747a
+
+	measure 'HTML Hoja Sensores' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			"<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;gap:14px'><div style='font-size:15.6px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--c)'>Dashboard Sensores</div><div style='font-size:40.8px;font-weight:800'>Dashboard de sensores</div><div style='font-size:19.2px;max-width:760px;line-height:1.6;color:var(--t2)'>Aquí irán las señales de los sensores del equipo (vibración, temperatura, presión) y su estado en el tiempo.</div><div style='margin-top:10px;padding:6px 16px;border-radius:999px;border:1px solid var(--b);font-size:14.4px;font-weight:700;color:var(--mu)'>Hoja en construcción</div></div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: 0c0603c8-dbed-4cff-b2b3-d0252c0e5807
+
+	measure 'HTML Hoja Pronostico' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			"<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;gap:14px'><div style='font-size:15.6px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--c)'>Pronóstico</div><div style='font-size:40.8px;font-weight:800'>Pronóstico de vida remanente</div><div style='font-size:19.2px;max-width:760px;line-height:1.6;color:var(--t2)'>Aquí irá el pronóstico probabilístico de vida remanente y de demanda de repuestos por faena y por equipo.</div><div style='margin-top:10px;padding:6px 16px;border-radius:999px;border:1px solid var(--b);font-size:14.4px;font-weight:700;color:var(--mu)'>Hoja en construcción</div></div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: 57593375-ccd9-43a7-a017-4df93b0349bc
+
+	measure 'HTML KPIs Flujo' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			"<div style='display:flex;gap:12px;height:100vh;box-sizing:border-box;padding:2px'>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,Arial,sans-serif;'><div><div style='font-size:12.6px;color:var(--t);text-transform:uppercase;letter-spacing:.04em'>Unidades en tránsito</div><div style='font-size:31.2px;font-weight:800;color:var(--c);font-family:Consolas,monospace;margin-top:2px'>" & FORMAT(COALESCE([Unidades En Tránsito], 0), "#,0") & "</div><div style='font-size:12px;color:var(--mu);margin-top:3px'>entre planta, CD Santiago y pañol</div></div><div style='width:46px;height:46px;border-radius:12px;background:color-mix(in srgb, var(--c) 14%, transparent);border:1px solid color-mix(in srgb, var(--c) 40%, transparent);display:flex;align-items:center;justify-content:center'><svg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M2 6h12v9H2zM14 9h4l3 3v3h-7z' fill='var(--c)'/><circle cx='7' cy='17.5' r='2' fill='var(--c)'/><circle cx='17' cy='17.5' r='2' fill='var(--c)'/></svg></div></div>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,Arial,sans-serif;'><div><div style='font-size:12.6px;color:var(--t);text-transform:uppercase;letter-spacing:.04em'>Órdenes en tránsito</div><div style='font-size:31.2px;font-weight:800;color:var(--ok);font-family:Consolas,monospace;margin-top:2px'>" & FORMAT(COALESCE([Órdenes En Tránsito], 0), "#,0") & "</div><div style='font-size:12px;color:var(--mu);margin-top:3px'>" & (COUNTROWS(FILTER(Transito, Transito[Etapa] IN {"planta", "cd"})) + 0) & " más por despachar</div></div><div style='width:46px;height:46px;border-radius:12px;background:color-mix(in srgb, var(--ok) 14%, transparent);border:1px solid color-mix(in srgb, var(--ok) 40%, transparent);display:flex;align-items:center;justify-content:center'><svg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M2 6h12v9H2zM14 9h4l3 3v3h-7z' fill='var(--c)'/><circle cx='7' cy='17.5' r='2' fill='var(--c)'/><circle cx='17' cy='17.5' r='2' fill='var(--c)'/></svg></div></div>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,Arial,sans-serif;'><div><div style='font-size:12.6px;color:var(--t);text-transform:uppercase;letter-spacing:.04em'>Órdenes atrasadas</div><div style='font-size:31.2px;font-weight:800;color:var(--bad);font-family:Consolas,monospace;margin-top:2px'>" & FORMAT(COALESCE([Órdenes Atrasadas], 0), "#,0") & "</div><div style='font-size:12px;color:var(--mu);margin-top:3px'>fecha de llegada vencida</div></div><div style='width:46px;height:46px;border-radius:12px;background:color-mix(in srgb, var(--bad) 14%, transparent);border:1px solid color-mix(in srgb, var(--bad) 40%, transparent);display:flex;align-items:center;justify-content:center'><svg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M2 6h12v9H2zM14 9h4l3 3v3h-7z' fill='var(--c)'/><circle cx='7' cy='17.5' r='2' fill='var(--c)'/><circle cx='17' cy='17.5' r='2' fill='var(--c)'/></svg></div></div>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Segoe UI,Arial,sans-serif;'><div><div style='font-size:12.6px;color:var(--t);text-transform:uppercase;letter-spacing:.04em'>Sin stock en pañol y sin reposición</div><div style='font-size:31.2px;font-weight:800;color:var(--w);font-family:Consolas,monospace;margin-top:2px'>" & FORMAT(COALESCE([SKU Sin Cobertura], 0), "#,0") & "</div><div style='font-size:12px;color:var(--mu);margin-top:3px'>repuestos con riesgo de quiebre</div></div><div style='width:46px;height:46px;border-radius:12px;background:color-mix(in srgb, var(--w) 14%, transparent);border:1px solid color-mix(in srgb, var(--w) 40%, transparent);display:flex;align-items:center;justify-content:center'><svg width='22' height='22' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M2.5 21.5V10.5l5.5 3.5v-3.5l5.5 3.5v-3.5l5.5 3.5V5h3v16.5z' fill='var(--bad)'/></svg></div></div>" & "</div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: d0b6ad6b-4e6d-4835-aa4b-75d8675dcf01
+
+	measure 'HTML Ficha SKU' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR sku = MIN(Bodega[SKU])
+			VAR pk = LOOKUPVALUE(DimRepuesto[Repuesto_Key], DimRepuesto[SKU], sku)
+			VAR nom = LOOKUPVALUE(DimRepuesto[Repuesto], DimRepuesto[SKU], sku)
+			VAR eqk = LOOKUPVALUE(DimRepuesto[Equipo_Key], DimRepuesto[SKU], sku)
+			VAR eq = LOOKUPVALUE(DimEquipo[Equipo], DimEquipo[Equipo_Key], eqk)
+			VAR pan = LOOKUPVALUE(Bodega[StockPanol], Bodega[SKU], sku)
+			VAR san = LOOKUPVALUE(Bodega[StockSantiago], Bodega[SKU], sku)
+			VAR ltp = LOOKUPVALUE(DimRepuesto[LeadTimePanolDias], DimRepuesto[SKU], sku)
+			VAR lts = LOOKUPVALUE(DimRepuesto[LeadTimeSantiagoDias], DimRepuesto[SKU], sku)
+			VAR ltf = LOOKUPVALUE(DimRepuesto[LeadTimeFabricaDias], DimRepuesto[SKU], sku)
+			VAR vida = LOOKUPVALUE(DimRepuesto[VidaBaseDias], DimRepuesto[SKU], sku)
+			VAR ordenes = CALCULATE(COUNTROWS(Transito), REMOVEFILTERS(Transito), Transito[SKU] = sku, Transito[Etapa] IN {"t1", "t2"}) + 0
+			VAR ordTxt = IF(ordenes = 0, "Sin órdenes en tránsito para este repuesto.", ordenes & " orden(es) en tránsito para este repuesto.")
+			RETURN
+			"<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);display:flex;flex-direction:column;padding:16px 18px;overflow:hidden'><div style='display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--b)'><span style='font-family:Consolas,monospace;font-size:13.2px;letter-spacing:.12em;color:var(--m)'>FICHA LOGÍSTICA SKU</span><span style='font-family:Consolas,monospace;display:none;font-weight:800;font-size:14.4px;color:var(--c);padding:3px 10px;border-radius:6px;border:1px solid color-mix(in srgb, var(--c) 55%, transparent);background:color-mix(in srgb, var(--c) 18%, transparent)'>" & sku & "</span></div><div style='padding:12px 0 6px;font-size:19.2px;font-weight:800'>" & sku & " · " & nom & "</div><div style='font-size:14.4px;color:var(--m);margin-bottom:12px'>Equipo: " & eq & "</div>" &
+			"<div style='margin-bottom:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--b);background:var(--bg)'><div style='font-size:12px;font-weight:700;color:var(--m);text-transform:uppercase;margin-bottom:4px'>1. Pañol local (faena minera)</div>" & "<div style='display:flex;justify-content:space-between;padding:3px 0;font-family:Consolas,monospace;font-size:14.4px'><span style='font-weight:700'>Stock Físico:</span><span style='font-weight:700;color:" & IF(pan > 0, "var(--ok)", "var(--mu)") & "'>" & pan & " Unidades" & "</span></div>" & "<div style='display:flex;justify-content:space-between;padding:3px 0;font-family:Consolas,monospace;font-size:14.4px'><span style='font-weight:700'>Lead Time Despacho:</span><span style='font-weight:700;color:" & "var(--t)" & "'>" & ltp & " Días" & "</span></div>" & "</div>" &
+			"<div style='margin-bottom:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--b);background:var(--bg)'><div style='font-size:12px;font-weight:700;color:var(--m);text-transform:uppercase;margin-bottom:4px'>2. Centro de distribución Santiago</div>" & "<div style='display:flex;justify-content:space-between;padding:3px 0;font-family:Consolas,monospace;font-size:14.4px'><span style='font-weight:700'>Stock Físico:</span><span style='font-weight:700;color:" & IF(san > 0, "var(--w)", "var(--mu)") & "'>" & san & " Unidades" & "</span></div>" & "<div style='display:flex;justify-content:space-between;padding:3px 0;font-family:Consolas,monospace;font-size:14.4px'><span style='font-weight:700'>Lead Time Transit:</span><span style='font-weight:700;color:" & "var(--t)" & "'>" & lts & " Días" & "</span></div>" & "</div>" &
+			"<div style='margin-bottom:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--b);background:var(--bg)'><div style='font-size:12px;font-weight:700;color:var(--m);text-transform:uppercase;margin-bottom:4px'>3. Planta de manufactura FLS</div>" & "<div style='display:flex;justify-content:space-between;padding:3px 0;font-family:Consolas,monospace;font-size:14.4px'><span style='font-weight:700'>Modalidad:</span><span style='font-weight:700;color:" & "var(--c)" & "'>" & "Bajo Pedido (MTO)" & "</span></div>" & "<div style='display:flex;justify-content:space-between;padding:3px 0;font-family:Consolas,monospace;font-size:14.4px'><span style='font-weight:700'>Lead Time Producción:</span><span style='font-weight:700;color:" & "var(--t)" & "'>" & ltf & " Días" & "</span></div>" & "</div>" &
+			"<div style='margin-bottom:12px;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb, var(--c) 35%, transparent);background:color-mix(in srgb, var(--c) 8%, transparent)'><div style='font-size:12px;font-weight:700;color:var(--c);text-transform:uppercase;margin-bottom:4px'>Vida útil nominal de catálogo:</div><div style='display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:14.4px;font-weight:700'><span>Duración Base Teórica:</span><span>" & vida & " Días</span></div></div>" &
+			"<div style='font-size:13.2px;color:var(--m)'>" & ordTxt & "</div></div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: b02dd82c-f96e-4003-890d-56703ab7c221
+
+	measure 'Tema Texto Inv' = IF(COUNTROWS(Bodega) > 0, IF([Tema Claro], "claro", "oscuro"))
+		displayFolder: Tema
+		lineageTag: 71990ae9-b4e0-4835-817d-308dd9ac769d
+
+	measure 'Btn Flujo Texto' = "Flujo de abastecimiento  " & (COALESCE([Órdenes En Tránsito], 0))
+		displayFolder: Tema
+		lineageTag: 4395d957-2458-4455-b84d-098fe9749f80
+
+	measure 'Tema Texto Ag' = IF(COUNTROWS(Agenda) > 0, IF([Tema Claro], "claro", "oscuro"))
+		displayFolder: Tema
+		lineageTag: 4618c1f3-53fc-4067-b974-7615689d8ef0
+
+	measure 'Agenda Total' = IF(COUNTROWS(Agenda) > 0, CALCULATE(COUNTROWS(Agenda), ALL(Agenda)))
+		displayFolder: Agenda
+		lineageTag: 5261872a-0ab7-4fc4-81c4-f0cb564bb780
+
+	measure 'HTML Agenda Cabecera' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			"<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;padding:16px 18px;background:var(--p);border:1px solid var(--b);border-radius:16px'><div style='font-size:19.2px;font-weight:800;color:var(--t)'><svg width='18' height='18' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' style='vertical-align:-3px;margin-right:8px'><rect x='3' y='4' width='18' height='17' rx='2' fill='var(--c)'/><rect x='3' y='4' width='18' height='5' fill='var(--c)'/><g fill='var(--p)'><rect x='6' y='11' width='3' height='3'/><rect x='10.5' y='11' width='3' height='3'/><rect x='15' y='11' width='3' height='3'/><rect x='6' y='16' width='3' height='3'/><rect x='10.5' y='16' width='3' height='3'/></g></svg>Agenda de mantenciones</div><div style='font-size:14.4px;color:var(--mu);margin-top:6px;max-width:760px;line-height:1.35'>Fecha sugerida para cambiar el repuesto principal de cada equipo: se calcula con el pronóstico de vida remanente (escenario prudente, menos 5 días de margen) y se ajusta a día hábil. <span style='color:var(--w)'>Datos sintéticos.</span></div></div>"
+			) & "</div>"
+		displayFolder: HTML
+		lineageTag: ab66c589-eb16-4288-954a-44b213074c9e
+
+	measure 'HTML KPIs Agenda' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR n = COUNTROWS(Agenda) + 0
+			VAR t30 = FILTER(Agenda, Agenda[Dias] <= 30)
+			VAR n30 = COUNTROWS(t30) + 0
+			VAR h30 = SUMX(t30, Agenda[DuracionH]) + 0
+			VAR urg = COUNTROWS(FILTER(Agenda, Agenda[Prioridad] = "Urgente")) + 0
+			VAR late = SUMX(Agenda, Agenda[PedidoAtrasado]) + 0
+			RETURN "<div style='display:flex;gap:12px;height:100vh;box-sizing:border-box;padding:2px'>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:12px;padding:10px 14px;font-family:Segoe UI,Arial,sans-serif;'><div style='font-size:12px;color:var(--m);text-transform:uppercase'>Mantenciones programadas</div><div style='font-size:31.2px;line-height:1.15;font-weight:800;font-family:Consolas,monospace;margin-top:2px;color:" & "var(--c)" & "'>" & FORMAT(n, "#,0") & "</div><div style='font-size:12px;color:var(--mu);font-family:Consolas,monospace;margin-top:4px'>" & "con los filtros actuales" & "</div></div>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:12px;padding:10px 14px;font-family:Segoe UI,Arial,sans-serif;'><div style='font-size:12px;color:var(--m);text-transform:uppercase'>Próximos 30 días</div><div style='font-size:31.2px;line-height:1.15;font-weight:800;font-family:Consolas,monospace;margin-top:2px;color:" & IF(n30 > 0, "var(--w)", "var(--ok)") & "'>" & FORMAT(n30, "#,0") & "</div><div style='font-size:12px;color:var(--mu);font-family:Consolas,monospace;margin-top:4px'>" & FORMAT(h30, "#,0") & " h de trabajo estimadas" & "</div></div>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:12px;padding:10px 14px;font-family:Segoe UI,Arial,sans-serif;'><div style='font-size:12px;color:var(--m);text-transform:uppercase'>Urgentes (≤ 7 días)</div><div style='font-size:31.2px;line-height:1.15;font-weight:800;font-family:Consolas,monospace;margin-top:2px;color:" & IF(urg > 0, "var(--bad)", "var(--ok)") & "'>" & FORMAT(urg, "#,0") & "</div><div style='font-size:12px;color:var(--mu);font-family:Consolas,monospace;margin-top:4px'>" & "prioridad máxima" & "</div></div>" & "<div style='flex:1;min-width:0;background:var(--p);border:1px solid var(--b);border-radius:12px;padding:10px 14px;font-family:Segoe UI,Arial,sans-serif;'><div style='font-size:12px;color:var(--m);text-transform:uppercase'>Pedidos de repuesto atrasados</div><div style='font-size:31.2px;line-height:1.15;font-weight:800;font-family:Consolas,monospace;margin-top:2px;color:" & IF(late > 0, "var(--bad)", "var(--ok)") & "'>" & FORMAT(late, "#,0") & "</div><div style='font-size:12px;color:var(--mu);font-family:Consolas,monospace;margin-top:4px'>" & "la fecha de pedido ya pasó" & "</div></div>" & "</div>"
+			) & "</div>"
+		displayFolder: Agenda
+		lineageTag: d786395b-6d8b-492b-ba9a-9aa1d0412d9f
+
+	measure 'Tema Slicer Texto' = IF([Tema Claro], "#0f172a", "#ffffff")
+		displayFolder: Tema
+		lineageTag: c38e9366-c966-40f3-b238-73b4ecbe7ccf
+
+	measure 'Tema Slicer Fondo' = IF([Tema Claro], "#f1f5f9", "#020617")
+		displayFolder: Tema
+		lineageTag: d24c4f03-8902-4312-8986-656ca0bed658
+
+	measure 'HTML Sim Banner' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			"<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);position:relative;border-radius:14px'><span style='position:absolute;left:22px;top:24px;font-size:14.4px;font-weight:800;letter-spacing:.06em;color:var(--t)'><span style='color:var(--c)'>▮</span> EQUIPO:</span><span style='position:absolute;left:438px;top:24px;font-size:14.4px;font-weight:800;letter-spacing:.06em;color:var(--t)'><span style='color:var(--c)'>⚙</span> REPUESTO:</span><span style='position:absolute;left:1212px;top:25px;font-size:14.4px;font-weight:700;color:var(--mu)'>Escenario Stock:</span></div>"
+			) & "</div>"
+		displayFolder: Simulador
+		lineageTag: 0baaf16c-3642-4ed1-af66-e3b429861df1
+
+	measure 'HTML Sim Fórmula' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR sku = IFERROR(MINX(VALUES(DimRepuesto[SKU]), DimRepuesto[SKU]), "SKU-FLS-001")
+			VAR base = LOOKUPVALUE(DimRepuesto[VidaBaseDias], DimRepuesto[SKU], sku)
+			VAR ltP = LOOKUPVALUE(DimRepuesto[LeadTimePanolDias], DimRepuesto[SKU], sku)
+			VAR ltS = LOOKUPVALUE(DimRepuesto[LeadTimeSantiagoDias], DimRepuesto[SKU], sku)
+			VAR ltF = LOOKUPVALUE(DimRepuesto[LeadTimeFabricaDias], DimRepuesto[SKU], sku)
+			VAR nom = LOOKUPVALUE(DimRepuesto[Repuesto], DimRepuesto[SKU], sku)
+			VAR pkey = LOOKUPVALUE(DimRepuesto[Repuesto_Key], DimRepuesto[SKU], sku)
+			VAR ekey = LOOKUPVALUE(DimRepuesto[Equipo_Key], DimRepuesto[SKU], sku)
+			VAR aiPct = SELECTEDVALUE(SimAbrasion[Abrasividad], 100)
+			VAR carga = SELECTEDVALUE(SimCarga[Carga], 100)
+			VAR eff = MAX(5, ROUND(base / ((aiPct / 100) * carga / 100), 0))
+			VAR eid = IF(HASONEVALUE(Flota[EquipoId]), VALUES(Flota[EquipoId]), MINX(FILTER(ALL(Flota), Flota[Repuesto_Key] = pkey), Flota[EquipoId]))
+			VAR tag = CALCULATE(MAX(Flota[Tag]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR faena = CALCULATE(MAX(Flota[Faena]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR tr0 = COALESCE(CALCULATE(MAX(Flota[TRPct]), ALL(Flota), Flota[EquipoId] = eid), 100)
+			VAR org = IF(tr0 < 100, POWER(MAX(0, 1 - tr0 / 100), 2 / 3) * eff, 0)
+			VAR span = MAX(1, eff - org)
+			VAR av = SELECTEDVALUE(SimAvance[Avance], 0) / 100
+			VAR cur = org + av * span
+			VAR trN = MAX(0, (1 - POWER(MIN(1, cur / eff), 1.5)) * 100)
+			VAR rem = MAX(0, eff - cur)
+			VAR esc = LEFT(SELECTEDVALUE(SimEscenario[Escenario], "A"), 1)
+			VAR pan = esc = "A"
+			VAR san = esc <> "C"
+			VAR lvl = IF(pan, 1, IF(san, 2, 3))
+			VAR lt = IF(lvl = 1, ltP, IF(lvl = 2, ltS, ltF))
+			VAR src = IF(lvl = 1, "Pañol Local", IF(lvl = 2, "CD Santiago", "Planta FLS"))
+			VAR deficit = eff <= lt
+			VAR trig = NOT deficit && rem <= lt
+			VAR st = IF(deficit, "d", IF(trig, "t", "n"))
+			VAR ccol = IF(st = "d", "var(--bad)", IF(st = "t", IF(lvl = 1, "var(--ok)", IF(lvl = 2, "var(--w)", "var(--bad)")), "var(--ok)"))
+			RETURN "<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);padding:14px 16px'><div style='display:flex;justify-content:space-between;align-items:center;font-size:14.4px;font-weight:800;color:var(--c);letter-spacing:.04em;text-transform:uppercase'><span>▦ Etiqueta de cálculo dinámico de días de vida útil</span><span style='font-family:Consolas,monospace;font-size:13.2px;font-weight:400;color:var(--mu);text-transform:none;letter-spacing:0'>Ajuste Continuo en Tiempo Real</span></div><div style='border-top:1px solid var(--b);margin:10px 0 12px'></div><div style='display:flex;gap:12px'><div style='flex:1;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:12px 14px'><div style='font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--mu);text-transform:uppercase'>Ecuación Teórica:</div><div style='font-family:Consolas,monospace;font-weight:700;font-size:16.8px;margin-top:8px'>Días Efec. = Vida Base / [ Ai × (Carga / 100) ]</div></div><div style='flex:1;background:color-mix(in srgb, var(--c) 10%, var(--bg));border:1px solid color-mix(in srgb, var(--c) 45%, transparent);border-radius:12px;padding:12px 14px'><div style='font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--c);text-transform:uppercase'>Sustitución Dinámica con Datos Reales:</div><div style='font-family:Consolas,monospace;font-weight:700;font-size:16.8px;margin-top:8px;color:var(--c)'>" & "Días Efec. = " & base & " / [ " & FORMAT(aiPct / 100, "0.0", "en-US") & " × (" & carga & " / 100) ] = " & eff & " d" & "</div></div></div></div>"
+			) & "</div>"
+		displayFolder: Simulador
+		lineageTag: e9cd0015-d301-42d6-a2e0-022bef9a38a6
+
+	measure 'HTML Sim Curva' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR sku = IFERROR(MINX(VALUES(DimRepuesto[SKU]), DimRepuesto[SKU]), "SKU-FLS-001")
+			VAR base = LOOKUPVALUE(DimRepuesto[VidaBaseDias], DimRepuesto[SKU], sku)
+			VAR ltP = LOOKUPVALUE(DimRepuesto[LeadTimePanolDias], DimRepuesto[SKU], sku)
+			VAR ltS = LOOKUPVALUE(DimRepuesto[LeadTimeSantiagoDias], DimRepuesto[SKU], sku)
+			VAR ltF = LOOKUPVALUE(DimRepuesto[LeadTimeFabricaDias], DimRepuesto[SKU], sku)
+			VAR nom = LOOKUPVALUE(DimRepuesto[Repuesto], DimRepuesto[SKU], sku)
+			VAR pkey = LOOKUPVALUE(DimRepuesto[Repuesto_Key], DimRepuesto[SKU], sku)
+			VAR ekey = LOOKUPVALUE(DimRepuesto[Equipo_Key], DimRepuesto[SKU], sku)
+			VAR aiPct = SELECTEDVALUE(SimAbrasion[Abrasividad], 100)
+			VAR carga = SELECTEDVALUE(SimCarga[Carga], 100)
+			VAR eff = MAX(5, ROUND(base / ((aiPct / 100) * carga / 100), 0))
+			VAR eid = IF(HASONEVALUE(Flota[EquipoId]), VALUES(Flota[EquipoId]), MINX(FILTER(ALL(Flota), Flota[Repuesto_Key] = pkey), Flota[EquipoId]))
+			VAR tag = CALCULATE(MAX(Flota[Tag]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR faena = CALCULATE(MAX(Flota[Faena]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR tr0 = COALESCE(CALCULATE(MAX(Flota[TRPct]), ALL(Flota), Flota[EquipoId] = eid), 100)
+			VAR org = IF(tr0 < 100, POWER(MAX(0, 1 - tr0 / 100), 2 / 3) * eff, 0)
+			VAR span = MAX(1, eff - org)
+			VAR av = SELECTEDVALUE(SimAvance[Avance], 0) / 100
+			VAR cur = org + av * span
+			VAR trN = MAX(0, (1 - POWER(MIN(1, cur / eff), 1.5)) * 100)
+			VAR rem = MAX(0, eff - cur)
+			VAR esc = LEFT(SELECTEDVALUE(SimEscenario[Escenario], "A"), 1)
+			VAR pan = esc = "A"
+			VAR san = esc <> "C"
+			VAR lvl = IF(pan, 1, IF(san, 2, 3))
+			VAR lt = IF(lvl = 1, ltP, IF(lvl = 2, ltS, ltF))
+			VAR src = IF(lvl = 1, "Pañol Local", IF(lvl = 2, "CD Santiago", "Planta FLS"))
+			VAR deficit = eff <= lt
+			VAR trig = NOT deficit && rem <= lt
+			VAR st = IF(deficit, "d", IF(trig, "t", "n"))
+			VAR ccol = IF(st = "d", "var(--bad)", IF(st = "t", IF(lvl = 1, "var(--ok)", IF(lvl = 2, "var(--w)", "var(--bad)")), "var(--ok)"))
+			VAR cx = 60 + av * 1080
+			VAR cy = 35 + 235 - trN / 100 * 235
+			VAR ptsAll = CONCATENATEX(GENERATESERIES(0, 100, 2), VAR t = MAX(0, (1 - POWER((org + span * [Value] / 100) / eff, 1.5)) * 100) RETURN FORMAT(60 + [Value] / 100 * 1080, "0.0", "en-US") & "," & FORMAT(270 - t / 100 * 235, "0.0", "en-US"), " ", [Value], ASC)
+			VAR ptsDone = CONCATENATEX(FILTER(GENERATESERIES(0, 100, 2), [Value] <= av * 100), VAR t = MAX(0, (1 - POWER((org + span * [Value] / 100) / eff, 1.5)) * 100) RETURN FORMAT(60 + [Value] / 100 * 1080, "0.0", "en-US") & "," & FORMAT(270 - t / 100 * 235, "0.0", "en-US"), " ", [Value], ASC) & " " & FORMAT(cx, "0.0", "en-US") & "," & FORMAT(cy, "0.0", "en-US")
+			VAR badgeCol = IF(tr0 >= 40, "var(--ok)", IF(tr0 >= 20, "var(--w)", "var(--bad)"))
+			VAR stTxt = IF(st = "d", "DÉFICIT LOGÍSTICO (VIDA < LT)", IF(st = "t", "REQUISICIÓN: " & UPPER(src), "Estado Normal (" & src & ")"))
+			VAR mark = IF(trN < 20, "var(--bad)", "var(--c)")
+			RETURN "<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);padding:14px 16px'><div style='display:flex;justify-content:space-between;align-items:center'><div style='display:flex;align-items:center;gap:10px'><span style='color:var(--c);font-size:18px'>⌁</span><span style='font-size:16.8px;font-weight:800;text-transform:uppercase;letter-spacing:.03em'>Curva de desgaste - " & UPPER(nom) & "</span>" & "<span style='font-family:Consolas,monospace;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;color:" & badgeCol & ";border:1px solid " & badgeCol & ";background:color-mix(in srgb, " & badgeCol & " 14%, transparent)'>" & tag & " · " & faena & " · TR inicial " & tr0 & "%</span></div><span style='font-size:14.4px;font-weight:700;padding:4px 12px;border-radius:999px;color:" & ccol & ";border:1px solid color-mix(in srgb, " & ccol & " 45%, transparent);background:color-mix(in srgb, " & ccol & " 12%, " & "var(--bg)" & ")'>● " & stTxt & "</span></div>" &
+			"<div style='margin-top:10px;background:var(--bg);border:1px solid var(--b);border-radius:12px;overflow:hidden'><svg viewBox='0 0 1180 320' preserveAspectRatio='xMidYMid meet' style='width:100%;height:330px;display:block' xmlns='http://www.w3.org/2000/svg'><text x='600' y='170' text-anchor='middle' style='fill:var(--c);opacity:.08;font-size:132px;font-weight:900'>FLS</text><line x1='60' y1='35' x2='1140' y2='35' style='stroke:var(--b)'/><text x='52' y='38' text-anchor='end' style='fill:var(--mu);font-size:12px;font-family:Consolas,monospace'>100%</text><line x1='60' y1='93.75' x2='1140' y2='93.75' style='stroke:var(--b)'/><text x='52' y='96.75' text-anchor='end' style='fill:var(--mu);font-size:12px;font-family:Consolas,monospace'>75%</text><line x1='60' y1='152.5' x2='1140' y2='152.5' style='stroke:var(--b)'/><text x='52' y='155.5' text-anchor='end' style='fill:var(--mu);font-size:12px;font-family:Consolas,monospace'>50%</text><line x1='60' y1='211.25' x2='1140' y2='211.25' style='stroke:var(--b)'/><text x='52' y='214.25' text-anchor='end' style='fill:var(--mu);font-size:12px;font-family:Consolas,monospace'>25%</text><line x1='60' y1='270' x2='1140' y2='270' style='stroke:var(--b)'/><text x='52' y='273' text-anchor='end' style='fill:var(--mu);font-size:12px;font-family:Consolas,monospace'>0%</text>" & "<line x1='60' y1='35' x2='60' y2='270' style='stroke:var(--b)'/><text x='60' y='288' text-anchor='middle' style='fill:var(--mu);font-size:12px;font-family:Consolas,monospace'>" & FORMAT(span * 0 / 4, "0") & "d</text>" & "<line x1='330' y1='35' x2='330' y2='270' style='stroke:var(--b)'/><text x='330' y='288' text-anchor='middle' style='fill:var(--mu);font-size:12px;font-family:Consolas,monospace'>" & FORMAT(span * 1 / 4, "0") & "d</text>" & "<line x1='600' y1='35' x2='600' y2='270' style='stroke:var(--b)'/><text x='600' y='288' text-anchor='middle' style='fill:var(--mu);font-size:12px;font-family:Consolas,monospace'>" & FORMAT(span * 2 / 4, "0") & "d</text>" & "<line x1='870' y1='35' x2='870' y2='270' style='stroke:var(--b)'/><text x='870' y='288' text-anchor='middle' style='fill:var(--mu);font-size:12px;font-family:Consolas,monospace'>" & FORMAT(span * 3 / 4, "0") & "d</text>" & "<line x1='1140' y1='35' x2='1140' y2='270' style='stroke:var(--b)'/><text x='1140' y='288' text-anchor='middle' style='fill:var(--mu);font-size:12px;font-family:Consolas,monospace'>" & FORMAT(span * 4 / 4, "0") & "d</text>" &
+			"<text transform='translate(18,152) rotate(-90)' text-anchor='middle' style='fill:var(--mu);font-size:13.2px;font-weight:700'>TR - TIEMPO RESTANTE (%)</text><text x='600' y='312' text-anchor='middle' style='fill:var(--mu);font-size:13.2px;font-weight:700'>" & IF(org > 0, "DÍAS DESDE EL TR INICIAL (" & FORMAT(span, "0") & "d RESTANTES)", "DÍAS ÚTILES AJUSTADOS POR PARÁMETROS (TOTAL: " & FORMAT(span, "0") & "d)") & "</text>" &
+			IF(eff - ltF - org > 0 && eff - ltF - org < span,
+			    VAR x = 60 + (eff - ltF - org) / span * 1080
+			    VAR act = (lvl = 3)
+			    RETURN "<line x1='" & FORMAT(x, "0.0", "en-US") & "' y1='35' x2='" & FORMAT(x, "0.0", "en-US") & "' y2='270' style='stroke:var(--bad);stroke-width:" & IF(act, 2, 1) & "'" & IF(act, "", " stroke-dasharray='3 3'") & "/><text x='" & FORMAT(x - 4, "0.0", "en-US") & "' y='83' text-anchor='end' style='fill:var(--bad);font-size:12px;font-weight:" & IF(act, "700", "400") & ";font-family:Consolas,monospace'>" & ltF & "d (FÁBRICA)</text>",
+			    "") & IF(eff - ltS - org > 0 && eff - ltS - org < span,
+			    VAR x = 60 + (eff - ltS - org) / span * 1080
+			    VAR act = (lvl = 2)
+			    RETURN "<line x1='" & FORMAT(x, "0.0", "en-US") & "' y1='35' x2='" & FORMAT(x, "0.0", "en-US") & "' y2='270' style='stroke:var(--w);stroke-width:" & IF(act, 2, 1) & "'" & IF(act, "", " stroke-dasharray='3 3'") & "/><text x='" & FORMAT(x - 4, "0.0", "en-US") & "' y='67' text-anchor='end' style='fill:var(--w);font-size:12px;font-weight:" & IF(act, "700", "400") & ";font-family:Consolas,monospace'>" & ltS & "d (SANTIAGO)</text>",
+			    "") & IF(eff - ltP - org > 0 && eff - ltP - org < span,
+			    VAR x = 60 + (eff - ltP - org) / span * 1080
+			    VAR act = (lvl = 1)
+			    RETURN "<line x1='" & FORMAT(x, "0.0", "en-US") & "' y1='35' x2='" & FORMAT(x, "0.0", "en-US") & "' y2='270' style='stroke:var(--ok);stroke-width:" & IF(act, 2, 1) & "'" & IF(act, "", " stroke-dasharray='3 3'") & "/><text x='" & FORMAT(x - 4, "0.0", "en-US") & "' y='51' text-anchor='end' style='fill:var(--ok);font-size:12px;font-weight:" & IF(act, "700", "400") & ";font-family:Consolas,monospace'>" & ltP & "d (PAÑOL)</text>",
+			    "") &
+			"<polyline points='" & ptsAll & "' style='fill:none;stroke:var(--b2);stroke-width:3'/><polyline points='" & ptsDone & "' style='fill:none;stroke:" & mark & ";stroke-width:4'/><circle cx='" & FORMAT(cx, "0.0", "en-US") & "' cy='" & FORMAT(cy, "0.0", "en-US") & "' r='13' style='fill:" & mark & ";opacity:.22'/><circle cx='" & FORMAT(cx, "0.0", "en-US") & "' cy='" & FORMAT(cy, "0.0", "en-US") & "' r='8' style='fill:var(--bg);stroke:" & mark & ";stroke-width:2.5'/><text x='" & FORMAT(cx + 14, "0.0", "en-US") & "' y='" & FORMAT(cy - 8, "0.0", "en-US") & "' style='fill:var(--t);font-size:13.2px;font-weight:700;font-family:Consolas,monospace'>" & FORMAT(trN, "0.0", "en-US") & "% TR (" & FORMAT(rem, "0") & "d rest.)</text><text x='" & FORMAT(cx + 14, "0.0", "en-US") & "' y='" & FORMAT(cy + 5, "0.0", "en-US") & "' style='fill:var(--mu);font-size:10.8px'>Día Op: " & FORMAT(cur - org, "0") & "d / " & FORMAT(span, "0") & "d (Ai: " & FORMAT(aiPct / 100, "0.0", "en-US") & ")</text></svg></div>" &
+			"<div style='display:flex;gap:12px;margin-top:10px'>" & "<div style='flex:1;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:8px;text-align:center'><div style='font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase'>Vida restante (TR)</div><div style='font-size:24px;font-weight:900;font-family:Consolas,monospace;color:" & "var(--c)" & "'>" & FORMAT(trN, "0.0", "en-US") & " %" & "</div></div>" & "<div style='flex:1;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:8px;text-align:center'><div style='font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase'>Días restantes reales</div><div style='font-size:24px;font-weight:900;font-family:Consolas,monospace;color:" & "var(--bad)" & "'>" & FORMAT(rem, "0") & " d" & "</div></div>" & "<div style='flex:1;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:8px;text-align:center'><div style='font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase'>Vida útil ajustada</div><div style='font-size:24px;font-weight:900;font-family:Consolas,monospace;color:" & "var(--ok)" & "'>" & eff & " d" & "</div></div>" & "<div style='flex:1;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:8px;text-align:center'><div style='font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase'>Días operados</div><div style='font-size:24px;font-weight:900;font-family:Consolas,monospace;color:" & "var(--t2)" & "'>" & FORMAT(cur - org, "0") & " d" & "</div></div>" & "</div></div>"
+			) & "</div>"
+		displayFolder: Simulador
+		lineageTag: 4bd21bff-5765-412b-9604-8f79c2c4d6ca
+
+	measure 'HTML Sim Parámetros' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR sku = IFERROR(MINX(VALUES(DimRepuesto[SKU]), DimRepuesto[SKU]), "SKU-FLS-001")
+			VAR base = LOOKUPVALUE(DimRepuesto[VidaBaseDias], DimRepuesto[SKU], sku)
+			VAR ltP = LOOKUPVALUE(DimRepuesto[LeadTimePanolDias], DimRepuesto[SKU], sku)
+			VAR ltS = LOOKUPVALUE(DimRepuesto[LeadTimeSantiagoDias], DimRepuesto[SKU], sku)
+			VAR ltF = LOOKUPVALUE(DimRepuesto[LeadTimeFabricaDias], DimRepuesto[SKU], sku)
+			VAR nom = LOOKUPVALUE(DimRepuesto[Repuesto], DimRepuesto[SKU], sku)
+			VAR pkey = LOOKUPVALUE(DimRepuesto[Repuesto_Key], DimRepuesto[SKU], sku)
+			VAR ekey = LOOKUPVALUE(DimRepuesto[Equipo_Key], DimRepuesto[SKU], sku)
+			VAR aiPct = SELECTEDVALUE(SimAbrasion[Abrasividad], 100)
+			VAR carga = SELECTEDVALUE(SimCarga[Carga], 100)
+			VAR eff = MAX(5, ROUND(base / ((aiPct / 100) * carga / 100), 0))
+			VAR eid = IF(HASONEVALUE(Flota[EquipoId]), VALUES(Flota[EquipoId]), MINX(FILTER(ALL(Flota), Flota[Repuesto_Key] = pkey), Flota[EquipoId]))
+			VAR tag = CALCULATE(MAX(Flota[Tag]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR faena = CALCULATE(MAX(Flota[Faena]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR tr0 = COALESCE(CALCULATE(MAX(Flota[TRPct]), ALL(Flota), Flota[EquipoId] = eid), 100)
+			VAR org = IF(tr0 < 100, POWER(MAX(0, 1 - tr0 / 100), 2 / 3) * eff, 0)
+			VAR span = MAX(1, eff - org)
+			VAR av = SELECTEDVALUE(SimAvance[Avance], 0) / 100
+			VAR cur = org + av * span
+			VAR trN = MAX(0, (1 - POWER(MIN(1, cur / eff), 1.5)) * 100)
+			VAR rem = MAX(0, eff - cur)
+			VAR esc = LEFT(SELECTEDVALUE(SimEscenario[Escenario], "A"), 1)
+			VAR pan = esc = "A"
+			VAR san = esc <> "C"
+			VAR lvl = IF(pan, 1, IF(san, 2, 3))
+			VAR lt = IF(lvl = 1, ltP, IF(lvl = 2, ltS, ltF))
+			VAR src = IF(lvl = 1, "Pañol Local", IF(lvl = 2, "CD Santiago", "Planta FLS"))
+			VAR deficit = eff <= lt
+			VAR trig = NOT deficit && rem <= lt
+			VAR st = IF(deficit, "d", IF(trig, "t", "n"))
+			VAR ccol = IF(st = "d", "var(--bad)", IF(st = "t", IF(lvl = 1, "var(--ok)", IF(lvl = 2, "var(--w)", "var(--bad)")), "var(--ok)"))
+			RETURN "<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);padding:14px 16px'><div style='display:flex;justify-content:space-between;align-items:center;font-size:14.4px;font-weight:800;color:var(--c);letter-spacing:.04em;text-transform:uppercase'><span>☰ Parámetros modificadores de vida útil</span><span style='font-family:Consolas,monospace;font-size:13.2px;font-weight:400;color:var(--mu);text-transform:none;letter-spacing:0'>Simulación Dinámica</span></div><div style='border-top:1px solid var(--b);margin:10px 0 12px'></div><div style='display:flex;gap:14px'>" &
+			"<div style='flex:1;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:12px 14px;box-sizing:border-box;height:116px;position:relative'><div style='display:flex;justify-content:space-between;font-size:15.6px'><b style='color:var(--t)'>Abrasividad Mineral (Ai):</b><b style='font-family:Consolas,monospace;color:var(--c)'>" & aiPct & " %</b></div><div style='position:absolute;left:14px;right:14px;bottom:10px;font-size:12px;color:var(--mu)'>100 % = abrasividad nominal. Un valor mayor acelera el desgaste y reduce los días totales.</div></div>" &
+			"<div style='flex:1;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:12px 14px;box-sizing:border-box;height:116px;position:relative'><div style='display:flex;justify-content:space-between;font-size:15.6px'><b style='color:var(--t)'>Carga / Tonelaje Planta:</b><b style='font-family:Consolas,monospace;color:var(--w)'>" & carga & " %</b></div><div style='position:absolute;left:14px;right:14px;bottom:10px;font-size:12px;color:var(--mu)'>Operar sobre 100% incrementa la tasa de consumo operacional.</div></div></div></div>"
+			) & "</div>"
+		displayFolder: Simulador
+		lineageTag: 54e3d19d-90e1-4a07-bba4-84d461a7cd9b
+
+	measure 'HTML Sim Avance' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			"<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t)'></div>"
+			) & "</div>"
+		displayFolder: Simulador
+		lineageTag: 4b381cc6-e35c-4ab0-9a79-de84e17f5bad
+
+	measure 'HTML Sim Inventario' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR sku = IFERROR(MINX(VALUES(DimRepuesto[SKU]), DimRepuesto[SKU]), "SKU-FLS-001")
+			VAR base = LOOKUPVALUE(DimRepuesto[VidaBaseDias], DimRepuesto[SKU], sku)
+			VAR ltP = LOOKUPVALUE(DimRepuesto[LeadTimePanolDias], DimRepuesto[SKU], sku)
+			VAR ltS = LOOKUPVALUE(DimRepuesto[LeadTimeSantiagoDias], DimRepuesto[SKU], sku)
+			VAR ltF = LOOKUPVALUE(DimRepuesto[LeadTimeFabricaDias], DimRepuesto[SKU], sku)
+			VAR nom = LOOKUPVALUE(DimRepuesto[Repuesto], DimRepuesto[SKU], sku)
+			VAR pkey = LOOKUPVALUE(DimRepuesto[Repuesto_Key], DimRepuesto[SKU], sku)
+			VAR ekey = LOOKUPVALUE(DimRepuesto[Equipo_Key], DimRepuesto[SKU], sku)
+			VAR aiPct = SELECTEDVALUE(SimAbrasion[Abrasividad], 100)
+			VAR carga = SELECTEDVALUE(SimCarga[Carga], 100)
+			VAR eff = MAX(5, ROUND(base / ((aiPct / 100) * carga / 100), 0))
+			VAR eid = IF(HASONEVALUE(Flota[EquipoId]), VALUES(Flota[EquipoId]), MINX(FILTER(ALL(Flota), Flota[Repuesto_Key] = pkey), Flota[EquipoId]))
+			VAR tag = CALCULATE(MAX(Flota[Tag]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR faena = CALCULATE(MAX(Flota[Faena]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR tr0 = COALESCE(CALCULATE(MAX(Flota[TRPct]), ALL(Flota), Flota[EquipoId] = eid), 100)
+			VAR org = IF(tr0 < 100, POWER(MAX(0, 1 - tr0 / 100), 2 / 3) * eff, 0)
+			VAR span = MAX(1, eff - org)
+			VAR av = SELECTEDVALUE(SimAvance[Avance], 0) / 100
+			VAR cur = org + av * span
+			VAR trN = MAX(0, (1 - POWER(MIN(1, cur / eff), 1.5)) * 100)
+			VAR rem = MAX(0, eff - cur)
+			VAR esc = LEFT(SELECTEDVALUE(SimEscenario[Escenario], "A"), 1)
+			VAR pan = esc = "A"
+			VAR san = esc <> "C"
+			VAR lvl = IF(pan, 1, IF(san, 2, 3))
+			VAR lt = IF(lvl = 1, ltP, IF(lvl = 2, ltS, ltF))
+			VAR src = IF(lvl = 1, "Pañol Local", IF(lvl = 2, "CD Santiago", "Planta FLS"))
+			VAR deficit = eff <= lt
+			VAR trig = NOT deficit && rem <= lt
+			VAR st = IF(deficit, "d", IF(trig, "t", "n"))
+			VAR ccol = IF(st = "d", "var(--bad)", IF(st = "t", IF(lvl = 1, "var(--ok)", IF(lvl = 2, "var(--w)", "var(--bad)")), "var(--ok)"))
+			RETURN "<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);padding:14px 16px'><div style='display:flex;justify-content:space-between;align-items:center;font-size:14.4px;font-weight:800;color:var(--c);letter-spacing:.04em;text-transform:uppercase'><span>▤ Estado del inventario</span></div>" & "<div style='display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:12px 14px;margin-top:10px'><div><div style='font-size:14.4px;font-weight:700'>1. Pañol Local (Faena)</div><div style='font-size:12px;color:var(--mu);margin-top:3px'>Lead Time: " & ltP & " Días</div></div>" & IF(pan, "<span style='font-size:14.4px;font-weight:700;padding:5px 14px;border-radius:8px;color:var(--ok);border:1px solid color-mix(in srgb, var(--ok) 40%, transparent);background:color-mix(in srgb, var(--ok) 14%, transparent)'>✓ Disponible</span>", "<span style='font-size:14.4px;font-weight:700;padding:5px 14px;border-radius:8px;color:var(--bad);border:1px solid color-mix(in srgb, var(--bad) 40%, transparent);background:color-mix(in srgb, var(--bad) 14%, transparent)'>✕ Agotado</span>") & "</div>" & "<div style='display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:12px 14px;margin-top:10px'><div><div style='font-size:14.4px;font-weight:700'>2. CD FLS Santiago</div><div style='font-size:12px;color:var(--mu);margin-top:3px'>Lead Time: " & ltS & " Días</div></div>" & IF(san, "<span style='font-size:14.4px;font-weight:700;padding:5px 14px;border-radius:8px;color:var(--ok);border:1px solid color-mix(in srgb, var(--ok) 40%, transparent);background:color-mix(in srgb, var(--ok) 14%, transparent)'>✓ Disponible</span>", "<span style='font-size:14.4px;font-weight:700;padding:5px 14px;border-radius:8px;color:var(--bad);border:1px solid color-mix(in srgb, var(--bad) 40%, transparent);background:color-mix(in srgb, var(--bad) 14%, transparent)'>✕ Agotado</span>") & "</div>" & "<div style='display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:12px 14px;margin-top:10px'><div><div style='font-size:14.4px;font-weight:700'>3. Planta / Fábrica FLS</div><div style='font-size:12px;color:var(--mu);margin-top:3px'>Lead Time: " & ltF & " Días</div></div>" & "<span style='font-size:14.4px;font-weight:700;padding:5px 14px;border-radius:8px;color:var(--c);border:1px solid color-mix(in srgb, var(--c) 40%, transparent);background:color-mix(in srgb, var(--c) 14%, transparent)'>Bajo Pedido</span>" & "</div>" & "</div>"
+			) & "</div>"
+		displayFolder: Simulador
+		lineageTag: b70438af-3e84-4ee8-80e9-22ffd05718ff
+
+	measure 'HTML Sim Decisión' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR sku = IFERROR(MINX(VALUES(DimRepuesto[SKU]), DimRepuesto[SKU]), "SKU-FLS-001")
+			VAR base = LOOKUPVALUE(DimRepuesto[VidaBaseDias], DimRepuesto[SKU], sku)
+			VAR ltP = LOOKUPVALUE(DimRepuesto[LeadTimePanolDias], DimRepuesto[SKU], sku)
+			VAR ltS = LOOKUPVALUE(DimRepuesto[LeadTimeSantiagoDias], DimRepuesto[SKU], sku)
+			VAR ltF = LOOKUPVALUE(DimRepuesto[LeadTimeFabricaDias], DimRepuesto[SKU], sku)
+			VAR nom = LOOKUPVALUE(DimRepuesto[Repuesto], DimRepuesto[SKU], sku)
+			VAR pkey = LOOKUPVALUE(DimRepuesto[Repuesto_Key], DimRepuesto[SKU], sku)
+			VAR ekey = LOOKUPVALUE(DimRepuesto[Equipo_Key], DimRepuesto[SKU], sku)
+			VAR aiPct = SELECTEDVALUE(SimAbrasion[Abrasividad], 100)
+			VAR carga = SELECTEDVALUE(SimCarga[Carga], 100)
+			VAR eff = MAX(5, ROUND(base / ((aiPct / 100) * carga / 100), 0))
+			VAR eid = IF(HASONEVALUE(Flota[EquipoId]), VALUES(Flota[EquipoId]), MINX(FILTER(ALL(Flota), Flota[Repuesto_Key] = pkey), Flota[EquipoId]))
+			VAR tag = CALCULATE(MAX(Flota[Tag]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR faena = CALCULATE(MAX(Flota[Faena]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR tr0 = COALESCE(CALCULATE(MAX(Flota[TRPct]), ALL(Flota), Flota[EquipoId] = eid), 100)
+			VAR org = IF(tr0 < 100, POWER(MAX(0, 1 - tr0 / 100), 2 / 3) * eff, 0)
+			VAR span = MAX(1, eff - org)
+			VAR av = SELECTEDVALUE(SimAvance[Avance], 0) / 100
+			VAR cur = org + av * span
+			VAR trN = MAX(0, (1 - POWER(MIN(1, cur / eff), 1.5)) * 100)
+			VAR rem = MAX(0, eff - cur)
+			VAR esc = LEFT(SELECTEDVALUE(SimEscenario[Escenario], "A"), 1)
+			VAR pan = esc = "A"
+			VAR san = esc <> "C"
+			VAR lvl = IF(pan, 1, IF(san, 2, 3))
+			VAR lt = IF(lvl = 1, ltP, IF(lvl = 2, ltS, ltF))
+			VAR src = IF(lvl = 1, "Pañol Local", IF(lvl = 2, "CD Santiago", "Planta FLS"))
+			VAR deficit = eff <= lt
+			VAR trig = NOT deficit && rem <= lt
+			VAR st = IF(deficit, "d", IF(trig, "t", "n"))
+			VAR ccol = IF(st = "d", "var(--bad)", IF(st = "t", IF(lvl = 1, "var(--ok)", IF(lvl = 2, "var(--w)", "var(--bad)")), "var(--ok)"))
+			VAR titulo = IF(st = "d", "ALERTA CRÍTICA: DÉFICIT LOGÍSTICO EXTREMO", IF(st = "t", SWITCH(lvl, 1, "REQUISICIÓN DE PAÑOL LOCAL", 2, "DISPARO DE REORDEN (SANTIAGO)", "EMISIÓN DE ORDEN A FÁBRICA FLS"), "OPERACIÓN NORMAL"))
+			VAR dtxt = IF(st = "d", "[DÉFICIT ESTRUCTURAL] La vida útil ajustada (" & eff & "d) es menor al Lead Time de " & src & " (" & lt & "d). Se requiere rediseño urgente de material.", IF(st = "t", "[REORDEN PREVENTIVO] Los días restantes (" & FORMAT(rem, "0") & "d) alcanzaron el Lead Time de " & src & " (" & lt & "d). Emitir solicitud.", "Componente " & nom & " operando con " & FORMAT(rem, "0") & "d restantes sobre el margen de reposición (" & src & ")."))
+			VAR trigTxt = IF(st = "d", "Vida Útil (" & eff & "d) ≤ LT (" & lt & "d)", IF(st = "t", "Días Rest. (" & FORMAT(rem, "0") & "d) ≤ LT (" & lt & "d)", "Aviso cuando Días Rest. ≤ " & lt & " Días"))
+			VAR ico = IF(st = "d", "⚠", IF(st = "t", SWITCH(lvl, 1, "▣", 2, "➜", "▲"), "◆"))
+			RETURN "<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);padding:16px 18px;" & "background:" & IF(st = "n", "var(--p)", "color-mix(in srgb, " & ccol & " 10%, var(--p))") & ";border-color:" & IF(st = "n", "var(--b)", "color-mix(in srgb, " & ccol & " 55%, transparent)") & "'>" &
+			"<div style='display:flex;justify-content:space-between;align-items:center'><span style='font-family:Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mu);text-transform:uppercase'>Decisión Automática Predict+</span><span style='width:12px;height:12px;border-radius:50%;background:" & ccol & "'></span></div>" &
+			"<div style='display:flex;gap:12px;margin-top:14px'><div style='width:44px;height:44px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;color:" & ccol & ";border:1px solid color-mix(in srgb, " & ccol & " 40%, transparent);background:color-mix(in srgb, " & ccol & " 16%, transparent)'>" & ico & "</div><div><div style='font-size:16.8px;font-weight:800;color:" & IF(st = "n", "var(--t)", ccol) & "'>" & titulo & "</div><div style='font-size:14.4px;line-height:1.45;margin-top:4px;color:var(--t)'>" & dtxt & "</div></div></div>" &
+			"<div style='border-top:1px solid var(--b);margin-top:16px;padding-top:12px;font-size:14.4px'><div style='display:flex;justify-content:space-between;margin-bottom:8px'><span style='color:var(--mu)'>Punto de Disparo Requerido:</span><b style='font-family:Consolas,monospace;color:var(--c)'>" & trigTxt & "</b></div><div style='display:flex;justify-content:space-between'><span style='color:var(--mu)'>Origen de Cumplimiento:</span><b style='font-family:Consolas,monospace;color:" & ccol & "'>" & src & "</b></div></div></div>"
+			) & "</div>"
+		displayFolder: Simulador
+		lineageTag: 478ef019-5b09-41d6-9917-583f335497b2
+
+	measure 'HTML Sim Bitácora' =
+			"<style>html,body{margin:0!important;padding:0!important}</style><div style='" & [Tema Vars] & ";height:100vh'>" & (
+			VAR sku = IFERROR(MINX(VALUES(DimRepuesto[SKU]), DimRepuesto[SKU]), "SKU-FLS-001")
+			VAR base = LOOKUPVALUE(DimRepuesto[VidaBaseDias], DimRepuesto[SKU], sku)
+			VAR ltP = LOOKUPVALUE(DimRepuesto[LeadTimePanolDias], DimRepuesto[SKU], sku)
+			VAR ltS = LOOKUPVALUE(DimRepuesto[LeadTimeSantiagoDias], DimRepuesto[SKU], sku)
+			VAR ltF = LOOKUPVALUE(DimRepuesto[LeadTimeFabricaDias], DimRepuesto[SKU], sku)
+			VAR nom = LOOKUPVALUE(DimRepuesto[Repuesto], DimRepuesto[SKU], sku)
+			VAR pkey = LOOKUPVALUE(DimRepuesto[Repuesto_Key], DimRepuesto[SKU], sku)
+			VAR ekey = LOOKUPVALUE(DimRepuesto[Equipo_Key], DimRepuesto[SKU], sku)
+			VAR aiPct = SELECTEDVALUE(SimAbrasion[Abrasividad], 100)
+			VAR carga = SELECTEDVALUE(SimCarga[Carga], 100)
+			VAR eff = MAX(5, ROUND(base / ((aiPct / 100) * carga / 100), 0))
+			VAR eid = IF(HASONEVALUE(Flota[EquipoId]), VALUES(Flota[EquipoId]), MINX(FILTER(ALL(Flota), Flota[Repuesto_Key] = pkey), Flota[EquipoId]))
+			VAR tag = CALCULATE(MAX(Flota[Tag]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR faena = CALCULATE(MAX(Flota[Faena]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR tr0 = COALESCE(CALCULATE(MAX(Flota[TRPct]), ALL(Flota), Flota[EquipoId] = eid), 100)
+			VAR org = IF(tr0 < 100, POWER(MAX(0, 1 - tr0 / 100), 2 / 3) * eff, 0)
+			VAR span = MAX(1, eff - org)
+			VAR av = SELECTEDVALUE(SimAvance[Avance], 0) / 100
+			VAR cur = org + av * span
+			VAR trN = MAX(0, (1 - POWER(MIN(1, cur / eff), 1.5)) * 100)
+			VAR rem = MAX(0, eff - cur)
+			VAR esc = LEFT(SELECTEDVALUE(SimEscenario[Escenario], "A"), 1)
+			VAR pan = esc = "A"
+			VAR san = esc <> "C"
+			VAR lvl = IF(pan, 1, IF(san, 2, 3))
+			VAR lt = IF(lvl = 1, ltP, IF(lvl = 2, ltS, ltF))
+			VAR src = IF(lvl = 1, "Pañol Local", IF(lvl = 2, "CD Santiago", "Planta FLS"))
+			VAR deficit = eff <= lt
+			VAR trig = NOT deficit && rem <= lt
+			VAR st = IF(deficit, "d", IF(trig, "t", "n"))
+			VAR ccol = IF(st = "d", "var(--bad)", IF(st = "t", IF(lvl = 1, "var(--ok)", IF(lvl = 2, "var(--w)", "var(--bad)")), "var(--ok)"))
+			VAR eq = LOOKUPVALUE(DimEquipo[Equipo], DimEquipo[Equipo_Key], ekey)
+			VAR qP = LOOKUPVALUE(Bodega[StockPanol], Bodega[SKU], sku)
+			VAR qS = LOOKUPVALUE(Bodega[StockSantiago], Bodega[SKU], sku)
+			RETURN "<div style='font-family:Segoe UI,Arial,sans-serif;height:100vh;box-sizing:border-box;background:var(--p);border:1px solid var(--b);border-radius:16px;color:var(--t);padding:14px 16px'><div style='display:flex;justify-content:space-between;align-items:center;font-size:14.4px;font-weight:800;color:var(--c);letter-spacing:.04em;text-transform:uppercase'><span>◷ Bitácora IoT</span></div><div style='margin-top:10px;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:10px 12px;font-family:Consolas,monospace;font-size:12px;line-height:1.55;color:var(--mu)'>" &
+			"<div>[Día " & FORMAT(cur - org, "0") & "] Cargado " & tag & " (" & faena & "), TR inicial " & tr0 & "%. Stock: Pañol " & COALESCE(qP, 0) & " un, CD Santiago " & COALESCE(qS, 0) & " un.</div>" &
+			"<div>[Día 0] Repuesto seleccionado: " & nom & " (" & base & "d nominal).</div><div>[Día 0] Equipo FLS seleccionado: " & eq & ".</div>" &
+			IF(st = "d", "<div style='color:var(--bad)'>[ALERTA ROJA] Déficit estructural para " & nom & ": vida útil (" & eff & "d) menor al Lead Time (" & lt & "d) de " & src & ".</div>", IF(st = "t", "<div style='color:" & ccol & "'>[REORDEN] Disparo preventivo de reposición desde " & src & " (" & FORMAT(rem, "0") & "d rest.).</div>", "")) & "</div></div>"
+			) & "</div>"
+		displayFolder: Simulador
+		lineageTag: 04b4e2b1-02b0-40f3-9364-43c7e539e82b
+
+	measure 'Tema Sim Span' =
+			VAR sku = IFERROR(MINX(VALUES(DimRepuesto[SKU]), DimRepuesto[SKU]), "SKU-FLS-001")
+			VAR base = LOOKUPVALUE(DimRepuesto[VidaBaseDias], DimRepuesto[SKU], sku)
+			VAR ltP = LOOKUPVALUE(DimRepuesto[LeadTimePanolDias], DimRepuesto[SKU], sku)
+			VAR ltS = LOOKUPVALUE(DimRepuesto[LeadTimeSantiagoDias], DimRepuesto[SKU], sku)
+			VAR ltF = LOOKUPVALUE(DimRepuesto[LeadTimeFabricaDias], DimRepuesto[SKU], sku)
+			VAR nom = LOOKUPVALUE(DimRepuesto[Repuesto], DimRepuesto[SKU], sku)
+			VAR pkey = LOOKUPVALUE(DimRepuesto[Repuesto_Key], DimRepuesto[SKU], sku)
+			VAR ekey = LOOKUPVALUE(DimRepuesto[Equipo_Key], DimRepuesto[SKU], sku)
+			VAR aiPct = SELECTEDVALUE(SimAbrasion[Abrasividad], 100)
+			VAR carga = SELECTEDVALUE(SimCarga[Carga], 100)
+			VAR eff = MAX(5, ROUND(base / ((aiPct / 100) * carga / 100), 0))
+			VAR eid = IF(HASONEVALUE(Flota[EquipoId]), VALUES(Flota[EquipoId]), MINX(FILTER(ALL(Flota), Flota[Repuesto_Key] = pkey), Flota[EquipoId]))
+			VAR tag = CALCULATE(MAX(Flota[Tag]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR faena = CALCULATE(MAX(Flota[Faena]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR tr0 = COALESCE(CALCULATE(MAX(Flota[TRPct]), ALL(Flota), Flota[EquipoId] = eid), 100)
+			VAR org = IF(tr0 < 100, POWER(MAX(0, 1 - tr0 / 100), 2 / 3) * eff, 0)
+			VAR span = MAX(1, eff - org)
+			VAR av = SELECTEDVALUE(SimAvance[Avance], 0) / 100
+			VAR cur = org + av * span
+			VAR trN = MAX(0, (1 - POWER(MIN(1, cur / eff), 1.5)) * 100)
+			VAR rem = MAX(0, eff - cur)
+			VAR esc = LEFT(SELECTEDVALUE(SimEscenario[Escenario], "A"), 1)
+			VAR pan = esc = "A"
+			VAR san = esc <> "C"
+			VAR lvl = IF(pan, 1, IF(san, 2, 3))
+			VAR lt = IF(lvl = 1, ltP, IF(lvl = 2, ltS, ltF))
+			VAR src = IF(lvl = 1, "Pañol Local", IF(lvl = 2, "CD Santiago", "Planta FLS"))
+			VAR deficit = eff <= lt
+			VAR trig = NOT deficit && rem <= lt
+			VAR st = IF(deficit, "d", IF(trig, "t", "n"))
+			VAR ccol = IF(st = "d", "var(--bad)", IF(st = "t", IF(lvl = 1, "var(--ok)", IF(lvl = 2, "var(--w)", "var(--bad)")), "var(--ok)"))
+			RETURN ROUND(span, 0)
+		displayFolder: Simulador
+		lineageTag: 5d84f9ca-105b-46c3-87fe-68548311a5f6
+
+	measure 'Tema Texto Sen' = IF(COUNTROWS(SenLectura) > 0, IF([Tema Claro], "claro", "oscuro"))
+		displayFolder: Tema
+		lineageTag: 019b89a9-132b-4ed3-801f-a5f8d69a58e7
+
+	measure 'Tema Texto Pron' = IF(COUNTROWS(PronEquipo) > 0, IF([Tema Claro], "claro", "oscuro"))
+		displayFolder: Tema
+		lineageTag: ca6fe01e-9f16-4849-83b9-ec16d5d3d1d3
+
+	measure 'Tema Pron Equipo' = IF(COUNTROWS(PronEquipo) > 0, IF(HASONEVALUE(Flota[Tag]), VALUES(Flota[Tag]), "-"))
+		displayFolder: Tema
+		lineageTag: b947903a-04bc-4b9d-8095-a714e8770dd9
+
+	measure 'Tema Sen Equipo' = IF(COUNTROWS(SenLectura) > 0, CALCULATE(IF(HASONEVALUE(Flota[Tag]), VALUES(Flota[Tag]), "-"), REMOVEFILTERS(DimFaena)))
+		displayFolder: Tema
+		lineageTag: a4eed181-9305-4f0e-90db-12b692a4d59e
+
+	measure 'Tema Gem Equipo' =
+			IF(HASONEVALUE(Flota[Tag]),
+			    VAR k = LOOKUPVALUE(DimModelo[Equipo_Key], DimModelo[Modelo], SELECTEDVALUE(Flota[Modelo]))
+			    RETURN VALUES(Flota[Tag]) & "|" & SELECTEDVALUE(Flota[Faena]) & "|" & SELECTEDVALUE(Flota[TRPct]) & "|" & k, "-")
+		displayFolder: Tema
+		lineageTag: 92d880a4-ee59-495f-8ef0-0f26b5e454a8
+
+	measure 'Tema Texto Gem' = IF([Tema Claro], "claro", "oscuro")
+		displayFolder: Tema
+		lineageTag: 6b143947-d8dd-4b2d-910c-3ddc69205ca7
+
+	measure 'Btn go Fill' = IF(HASONEVALUE(Flota[Tag]), [Btn primary Fill], [Btn tab Fill])
+		displayFolder: Tema
+		lineageTag: 219b4653-56d2-4a44-bd55-738fe139a8d9
+
+	measure 'Btn go Line' = IF(HASONEVALUE(Flota[Tag]), [Btn primary Line], [Btn tab Line])
+		displayFolder: Tema
+		lineageTag: 56a2673b-26fc-4b13-8ab5-1f6970eee012
+
+	measure 'Btn go Text' = IF(HASONEVALUE(Flota[Tag]), [Btn primary Text], [Btn tab Text])
+		displayFolder: Tema
+		lineageTag: d9fd4b3e-6199-44a0-a37a-d97d71c39f06
+
+	measure 'Btn go Hover' = IF(HASONEVALUE(Flota[Tag]), [Btn primary Hover], [Btn tab Hover])
+		displayFolder: Tema
+		lineageTag: 638c81df-d05e-42f3-a8b8-4c311da38415
+
+	measure 'Btn Simular Texto' = IF(HASONEVALUE(Flota[Tag]), "↗ Simular " & VALUES(Flota[Tag]), "Elige un equipo")
+		displayFolder: Tema
+		lineageTag: 2793490a-67db-4a3d-8355-72d9d6bd5afd
+
+	measure 'Btn Simular SKU Texto' = IF(HASONEVALUE(Flota[Tag]), "↗ SIMULAR EN PREDICT+ · " & VALUES(Flota[Tag]) & " (TR " & SELECTEDVALUE(Flota[TRPct]) & "%)", "Elige un equipo de la lista para simular")
+		displayFolder: Tema
+		lineageTag: 2d56fb91-cf78-4f76-8d04-982dcad415ce
+
+	measure 'Tema Ag Equipo' = IF(COUNTROWS(Agenda) > 0, IF(HASONEVALUE(Flota[Tag]), VALUES(Flota[Tag]), "-"))
+		displayFolder: Tema
+		lineageTag: 6db1d2bc-77f1-46d9-abf9-6afce234d09e
+
+	measure 'Tema Sim Equipo' =
+			VAR sku = IFERROR(MINX(VALUES(DimRepuesto[SKU]), DimRepuesto[SKU]), "SKU-FLS-001")
+			VAR base = LOOKUPVALUE(DimRepuesto[VidaBaseDias], DimRepuesto[SKU], sku)
+			VAR ltP = LOOKUPVALUE(DimRepuesto[LeadTimePanolDias], DimRepuesto[SKU], sku)
+			VAR ltS = LOOKUPVALUE(DimRepuesto[LeadTimeSantiagoDias], DimRepuesto[SKU], sku)
+			VAR ltF = LOOKUPVALUE(DimRepuesto[LeadTimeFabricaDias], DimRepuesto[SKU], sku)
+			VAR nom = LOOKUPVALUE(DimRepuesto[Repuesto], DimRepuesto[SKU], sku)
+			VAR pkey = LOOKUPVALUE(DimRepuesto[Repuesto_Key], DimRepuesto[SKU], sku)
+			VAR ekey = LOOKUPVALUE(DimRepuesto[Equipo_Key], DimRepuesto[SKU], sku)
+			VAR aiPct = SELECTEDVALUE(SimAbrasion[Abrasividad], 100)
+			VAR carga = SELECTEDVALUE(SimCarga[Carga], 100)
+			VAR eff = MAX(5, ROUND(base / ((aiPct / 100) * carga / 100), 0))
+			VAR eid = IF(HASONEVALUE(Flota[EquipoId]), VALUES(Flota[EquipoId]), MINX(FILTER(ALL(Flota), Flota[Repuesto_Key] = pkey), Flota[EquipoId]))
+			VAR tag = CALCULATE(MAX(Flota[Tag]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR faena = CALCULATE(MAX(Flota[Faena]), ALL(Flota), Flota[EquipoId] = eid)
+			VAR tr0 = COALESCE(CALCULATE(MAX(Flota[TRPct]), ALL(Flota), Flota[EquipoId] = eid), 100)
+			VAR org = IF(tr0 < 100, POWER(MAX(0, 1 - tr0 / 100), 2 / 3) * eff, 0)
+			VAR span = MAX(1, eff - org)
+			VAR av = SELECTEDVALUE(SimAvance[Avance], 0) / 100
+			VAR cur = org + av * span
+			VAR trN = MAX(0, (1 - POWER(MIN(1, cur / eff), 1.5)) * 100)
+			VAR rem = MAX(0, eff - cur)
+			VAR esc = LEFT(SELECTEDVALUE(SimEscenario[Escenario], "A"), 1)
+			VAR pan = esc = "A"
+			VAR san = esc <> "C"
+			VAR lvl = IF(pan, 1, IF(san, 2, 3))
+			VAR lt = IF(lvl = 1, ltP, IF(lvl = 2, ltS, ltF))
+			VAR src = IF(lvl = 1, "Pañol Local", IF(lvl = 2, "CD Santiago", "Planta FLS"))
+			VAR deficit = eff <= lt
+			VAR trig = NOT deficit && rem <= lt
+			VAR st = IF(deficit, "d", IF(trig, "t", "n"))
+			VAR ccol = IF(st = "d", "var(--bad)", IF(st = "t", IF(lvl = 1, "var(--ok)", IF(lvl = 2, "var(--w)", "var(--bad)")), "var(--ok)"))
+			RETURN tag & "|" & sku
+		displayFolder: Simulador
+		lineageTag: 600db254-ec98-4879-ad5b-5e2b50d0e03a
+
+	column Id
+		lineageTag: 51add22f-d9bf-4a88-aa5a-466cfe79fb55
+		isNameInferred
+		sourceColumn: [Id]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW("Id", 1)
+

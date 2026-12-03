@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>harness7</title><link rel="stylesheet" href="visual.css"><style>body{background:#1e293b;margin:0}.v{position:relative;width:1300px;height:60px}#tabla{height:400px}</style></head><body>
+<script>window.powerbi={visuals:{plugins:{}}};</script><script src="visual.js"></script>
+<script>
+// simula Base Instalada (tabla + emisor + limpiador + etiqueta) y otra hoja con etiqueta, con filtros, interacciones y sincronizacion
+(async()=>{
+const t=await(await fetch('/tools/tables.json')).json(),o=n=>t[n].rows.map(r=>Object.fromEntries(t[n].cols.map((c,i)=>[c[0],r[i]])));
+const fl=o('Flota'),fa=Object.fromEntries(o('DimFaena').map(f=>[f.Faena,f])),rep=Object.fromEntries(o('DimRepuesto').map(r=>[r.Repuesto_Key,r]));
+const P=powerbi.visuals.plugins.flotaInteractiva96CF46AD9F2A491C8DF074BEE36EFC3A;
+const roles=['tag','modelo','componente','faena','region','mineral','estado','tr','mapax','mapay','lado','etqy','contrato'];
+const full=f=>[f.Tag,f.Modelo,rep[f.Repuesto_Key].Repuesto,f.Faena,fa[f.Faena].Region,fa[f.Faena].Mineral,f.Estado,f.TRPct,1,1,'R',1,true];
+const DEF={p1:{tabla:['tabla',false],tx:['synctx',true],cl:['synccl',false],rx1:['syncrx',true]},p2:{rx2:['syncrx',true]}};
+const LLEGA={tabla:['tx'],tx:['cl'],cl:['tabla'],rx1:[],rx2:[]};
+window.F={};window.LOG=[];let page=null,V={};
+const upd=k=>setTimeout(()=>{const x=V[k];if(!x)return;let rows=fl;for(const s in F)if(F[s]&&V[s]&&LLEGA[s].includes(k))rows=rows.filter(r=>F[s].includes(r.Tag));
+  const tab=x.m==='tabla',rr=tab?roles:['tag'];
+  x.v.update({viewport:{width:1300,height:400},type:2,jsonFilters:F[k]?[{target:{table:'Flota',column:'Tag'},values:F[k]}]:[],dataViews:[{metadata:{columns:[],objects:{vista:{modo:x.m}}},table:{columns:rr.map(r=>({displayName:r,roles:{[r]:true}})),rows:rows.map(r=>tab?full(r):[r.Tag]),identity:rows.map((r,i)=>i)}}]})},60+Math.random()*60);
+const set=(k,v)=>{LOG.push(k+'='+(v||'-'));const sync=Object.values(DEF).some(p=>p[k]&&p[k][1]);const ks=sync?['tx','rx1','rx2']:[k];for(const q of ks)F[q]=v;for(const q of ks){upd(q);LLEGA[q].forEach(upd)}};
+const host=k=>({applyJsonFilter:(f,a,b,c)=>{const g=Array.isArray(f)?f[0]:f;set(k,c===1||!g?null:g.values)},createSelectionIdBuilder(){const b={withTable:(t,i)=>{b.k=t.rows[i][0];return b},createSelectionId:()=>({getKey:()=>b.k})};return b},createSelectionManager:()=>({registerOnSelectCallback(){},select:()=>Promise.resolve([]),clear:()=>Promise.resolve(),getSelectionIds:()=>[]}),tooltipService:{enabled:()=>false},persistProperties(){},eventService:{renderingStarted(){},renderingFinished(){}}});
+window.ir=p=>{for(const k in V){V[k].v.destroy&&V[k].v.destroy();V[k].e.remove()}V={};page=p;for(const k in DEF[p]){const e=document.createElement('div');e.className='v';e.id=k;document.body.appendChild(e);V[k]={m:DEF[p][k][0],e,v:P.create({element:e,host:host(k)})}}for(const k in V)upd(k)};
+window.est=()=>({F:JSON.stringify(F),filas:document.querySelectorAll('#tabla tbody tr').length,sel:document.querySelectorAll('#tabla tr.sel').length,rx:(document.querySelector('.rx')||{}).textContent});
+window.esp=ms=>new Promise(r=>setTimeout(r,ms));
+ir('p1');window.listo=true})();
+</script></body></html>

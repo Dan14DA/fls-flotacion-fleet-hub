@@ -1,0 +1,496 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Tag",
+            "name": "tag",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Modelo",
+            "name": "modelo",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Componente",
+            "name": "componente",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Faena",
+            "name": "faena",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Región",
+            "name": "region",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Mineral",
+            "name": "mineral",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Estado",
+            "name": "estado",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "TR %",
+            "name": "tr",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Mapa X",
+            "name": "mapaX",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Mapa Y",
+            "name": "mapaY",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Mapa lado",
+            "name": "mapaLado",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Mapa etiqueta Y",
+            "name": "mapaEtiquetaY",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Con contrato",
+            "name": "contrato",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Tema",
+            "name": "tema",
+            "kind": "Measure"
+        },
+        {
+            "displayName": "SKU",
+            "name": "sku",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Repuesto",
+            "name": "repuesto",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Equipo",
+            "name": "equipo",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Stock pañol",
+            "name": "stockPanol",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Stock CD",
+            "name": "stockCD",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Lead time pañol",
+            "name": "ltPanol",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Lead time CD",
+            "name": "ltCD",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Lead time fábrica",
+            "name": "ltFab",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Fecha",
+            "name": "fecha",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Pedir antes del",
+            "name": "pedir",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Días",
+            "name": "dias",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Duración h",
+            "name": "dur",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Repuesto en",
+            "name": "nodo",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Pedido atrasado",
+            "name": "atrasado",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Mes (índice)",
+            "name": "mesIdx",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Total",
+            "name": "total",
+            "kind": "Measure"
+        },
+        {
+            "displayName": "Sen: equipo id",
+            "name": "snId",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Sen: datos del equipo",
+            "name": "snEq",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Sen: datos del sensor",
+            "name": "snLec",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Id de fila (agenda)",
+            "name": "agId",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Equipo en seguimiento",
+            "name": "seg",
+            "kind": "Measure"
+        }
+    ],
+    "objects": {
+        "general": {
+            "properties": {
+                "filter": {
+                    "type": {
+                        "filter": true
+                    }
+                }
+            }
+        },
+        "vista": {
+            "displayName": "Vista",
+            "properties": {
+                "modo": {
+                    "displayName": "Modo",
+                    "type": {
+                        "enumeration": [
+                            {
+                                "value": "mapa",
+                                "displayName": "Mapa de faenas"
+                            },
+                            {
+                                "value": "tabla",
+                                "displayName": "Tabla de flota"
+                            },
+                            {
+                                "value": "inventario",
+                                "displayName": "Inventario de repuestos"
+                            },
+                            {
+                                "value": "calendario",
+                                "displayName": "Calendario de mantenciones"
+                            },
+                            {
+                                "value": "meses",
+                                "displayName": "Carga por mes"
+                            },
+                            {
+                                "value": "programa",
+                                "displayName": "Programa de mantenciones"
+                            },
+                            {
+                                "value": "buscar",
+                                "displayName": "Buscador"
+                            },
+                            {
+                                "value": "filtros",
+                                "displayName": "Filtros de agenda"
+                            },
+                            {
+                                "value": "simctl",
+                                "displayName": "Simulador: controles"
+                            },
+                            {
+                                "value": "simabr",
+                                "displayName": "Simulador: abrasividad"
+                            },
+                            {
+                                "value": "simcar",
+                                "displayName": "Simulador: carga"
+                            },
+                            {
+                                "value": "simavc",
+                                "displayName": "Simulador: avance"
+                            },
+                            {
+                                "value": "simpar",
+                                "displayName": "Simulador: deslizadores"
+                            },
+                            {
+                                "value": "simanim",
+                                "displayName": "Simulador: animación"
+                            },
+                            {
+                                "value": "simall",
+                                "displayName": "Simulador: deslizadores y animación"
+                            },
+                            {
+                                "value": "sensores",
+                                "displayName": "Dashboard de sensores"
+                            },
+                            {
+                                "value": "syncrx",
+                                "displayName": "Receptor de filtro sincronizado"
+                            },
+                            {
+                                "value": "synctx",
+                                "displayName": "Emisor de equipo en seguimiento"
+                            },
+                            {
+                                "value": "syncrt",
+                                "displayName": "Etiqueta de seguimiento que publica"
+                            },
+                            {
+                                "value": "pronostico",
+                                "displayName": "Pronóstico"
+                            },
+                            {
+                                "value": "synccl",
+                                "displayName": "Limpiador de selección"
+                            },
+                            {
+                                "value": "agexp",
+                                "displayName": "Agenda: exportar"
+                            },
+                            {
+                                "value": "dia",
+                                "displayName": "Agenda: mantenciones del día"
+                            },
+                            {
+                                "value": "eqsku",
+                                "displayName": "Bodegas: equipos del repuesto"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "table": {
+                "rows": {
+                    "select": [
+                        {
+                            "for": {
+                                "in": "tag"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "modelo"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "componente"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "faena"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "region"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "mineral"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "estado"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "tr"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "mapaX"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "mapaY"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "mapaLado"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "mapaEtiquetaY"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "contrato"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "tema"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "sku"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "repuesto"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "equipo"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "stockPanol"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "stockCD"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "ltPanol"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "ltCD"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "ltFab"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "fecha"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "pedir"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "dias"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "dur"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "nodo"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "atrasado"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "mesIdx"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "total"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "snId"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "snEq"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "snLec"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "agId"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "seg"
+                            }
+                        }
+                    ],
+                    "dataReductionAlgorithm": {
+                        "window": {
+                            "count": 1000
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "supportsMultiVisualSelection": true,
+    "privileges": [
+        {
+            "name": "ExportContent",
+            "essential": false
+        }
+    ],
+    "supportsSynchronizingFilterState": true
+}

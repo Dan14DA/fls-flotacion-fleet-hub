@@ -1,0 +1,52 @@
+table DimSLA
+	lineageTag: 4286737b-d93d-4b9f-9524-79c35de29975
+
+	column Nivel
+		dataType: string
+		lineageTag: a000ff89-970c-4461-82d7-4f99b75ed389
+		sourceColumn: Nivel
+
+	column OrdenNivel
+		dataType: int64
+		lineageTag: dea7453c-acc4-461d-8b39-789e71aa3d0a
+		sourceColumn: OrdenNivel
+
+	column Respuesta
+		dataType: string
+		lineageTag: 3823db7e-b0e0-46b6-9828-c79bea510d68
+		sourceColumn: Respuesta
+
+	column Resolucion
+		dataType: string
+		lineageTag: d169097b-ef60-4551-8450-980c8d9888a8
+		sourceColumn: Resolucion
+
+	column Entrega
+		dataType: string
+		lineageTag: 4e20d712-2983-42b7-ab05-db6306419d0e
+		sourceColumn: Entrega
+
+	column Disponibilidad
+		dataType: string
+		lineageTag: 144dc15f-47b0-4ee8-85d6-f289892135b4
+		sourceColumn: Disponibilidad
+
+	column StockSeguridad
+		dataType: string
+		lineageTag: d08a49bc-ecc5-4793-b549-1eb145d1e1f4
+		sourceColumn: StockSeguridad
+
+	column Visitas
+		dataType: string
+		lineageTag: deda1f67-73b5-4b78-81c7-cba52ad88f5d
+		sourceColumn: Visitas
+
+	column Soporte
+		dataType: string
+		lineageTag: 6b1d1fcb-ecfd-40b2-bb45-164d68b0aa0b
+		sourceColumn: Soporte
+
+	partition DimSLA = m
+		mode: import
+		source = let Origen = #table( type table [Nivel = text, OrdenNivel = Int64.Type, Respuesta = text, Resolucion = text, Entrega = text, Disponibilidad = text, StockSeguridad = text, Visitas = text, Soporte = text], { {"Platinum", 1, "2 h", "24 h", "≤ 48 h (pañol de consignación)", "99 %", "2 un por repuesto crítico", "12 al año", "24/7 en faena"}, {"Gold", 2, "4 h", "48 h", "≤ 72 h", "97 %", "1 un por repuesto crítico", "6 al año", "24/7 telefónico"}, {"Silver", 3, "8 h", "96 h", "≤ 7 días", "95 %", "Stock en CD Santiago", "4 al año", "Horario hábil"} } ) in Origen
+

@@ -1,0 +1,13 @@
+table SimEscenario
+	lineageTag: 5cd9923f-7eb9-e108-6fd9-5eb857b203a8
+
+	column Escenario
+		dataType: string
+		lineageTag: bd0cf1b1-c78b-c5d1-dd60-1121405112bf
+		summarizeBy: none
+		sourceColumn: [Escenario]
+
+	partition SimEscenario = calculated
+		mode: import
+		source = DATATABLE("Escenario", STRING, {{"A (Pañol Local)"}, {"B (CD Santiago)"}, {"C (Sin Stock / Fábrica)"}})
+
